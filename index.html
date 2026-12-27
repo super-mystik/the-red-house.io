@@ -546,6 +546,348 @@
     --font-body: ui-monospace, Menlo, monospace;
   }
 
+  /* ============================================================
+     AJOUT 1 — BOUTON DARK MODE DANS LA MENUBAR
+     ============================================================ */
+  .theme-toggle {
+    margin-left: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,.14);
+    color: #f2f2f2;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .theme-toggle:hover { background: rgba(255,255,255,.26); transform: scale(1.1); }
+
+  /* ============================================================
+     AJOUT 2 — DARK MODE DES FENÊTRES
+     ============================================================ */
+  body.dark .titlebar {
+    background: rgba(40,40,40,.82);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  body.dark .titlebar .title { color: #e8e8e8; }
+  body.dark .dots i { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.15); }
+  body.dark .dots i { color: rgba(255,255,255,.55); }
+
+  body.dark .theme-swiss { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #ff5a4f; }
+  body.dark .theme-swiss .about-grid h4 { border-top-color: #f0f0f0; }
+  body.dark .theme-swiss .about-grid p,
+  body.dark .theme-swiss .about-grid li { color: #f0f0f0; }
+  body.dark .theme-swiss .titlebar { background: rgba(30,30,30,.85); }
+  body.dark .theme-swiss .title { color: #f0f0f0; }
+
+  body.dark .theme-tabloid { --bg: #141414; --fg: #f0f0f0; --accent: #ff4d5e; }
+  body.dark .theme-tabloid .about-grid p { color: #f0f0f0; }
+  body.dark .theme-tabloid .titlebar { background: rgba(20,20,20,.88); }
+  body.dark .theme-tabloid .title { color: #f0f0f0; }
+
+  body.dark .theme-gallery { --bg: #1c1c1c; --fg: #f0f0f0; --accent: #f0f0f0; }
+  body.dark .theme-gallery .proj-card span { color: #f0f0f0; }
+  body.dark .theme-gallery .about-grid h4 { color: #f0f0f0; }
+  body.dark .theme-gallery .about-grid p { color: #ccc; }
+  body.dark .theme-gallery .titlebar { background: rgba(28,28,28,.88); }
+  body.dark .theme-gallery .title { color: #f0f0f0; }
+
+  body.dark .theme-form { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #f0f0f0; }
+  body.dark .theme-form .win-body a { color: #f0f0f0; border-bottom-color: #f0f0f0; }
+  body.dark .theme-form .titlebar { background: rgba(26,26,26,.88); }
+  body.dark .theme-form .title { color: #f0f0f0; }
+
+  /* ============================================================
+     AJOUT 3 — GALLERY FAÇON iD MAGAZINE
+     ============================================================ */
+  .theme-gallery-apple {
+    --bg: #0b0b0c;
+    --fg: #f5f5f7;
+    --accent: #ffffff;
+    --pad: 0;
+  }
+  .theme-gallery-apple .win-body {
+    padding: 0;
+    background: #0b0b0c;
+    color: #f5f5f7;
+  }
+  .theme-gallery-apple .titlebar {
+    background: rgba(28,28,30,.82);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .theme-gallery-apple .title { color: #f5f5f7; }
+
+  .gal-head {
+    padding: 34px 40px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .gal-kicker {
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #8e8e93;
+    margin-bottom: 10px;
+  }
+  .gal-title {
+    font-size: clamp(34px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: .95;
+    color: #fff;
+  }
+  .gal-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #a1a1a6;
+    max-width: 46ch;
+  }
+  .gal-grid {
+    columns: 3 260px;
+    column-gap: 10px;
+    padding: 10px;
+  }
+  .gal-item {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1c1c1e;
+    cursor: pointer;
+    transform: translateZ(0);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  }
+  .gal-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s ease;
+  }
+  .gal-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55);
+  }
+  .gal-item:hover img { transform: scale(1.06); filter: brightness(.82); }
+  .gal-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75));
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+  }
+  .gal-item:hover::after { opacity: 1; }
+  .gal-meta {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+  }
+  .gal-item:hover .gal-meta { opacity: 1; transform: translateY(0); }
+  .gal-meta strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -.01em;
+  }
+  .gal-meta span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.72);
+  }
+  .gal-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .gal-item:hover .gal-badge { opacity: 1; }
+
+  /* ============================================================
+     AJOUT 4 — PROJECTS FAÇON PUNK / ALT
+     ============================================================ */
+  .theme-punk {
+    --bg: #0d0d0d;
+    --fg: #f4f4f4;
+    --accent: #ff2d2d;
+    --pad: 0;
+  }
+  .theme-punk .win-body {
+    padding: 0;
+    background: #0d0d0d;
+    color: #f4f4f4;
+  }
+  .theme-punk .titlebar {
+    background: rgba(20,20,20,.85);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .theme-punk .title { color: #f4f4f4; }
+
+  .pk-head {
+    padding: 32px 36px 20px;
+    border-bottom: 2px solid #f4f4f4;
+  }
+  .pk-kicker {
+    font-size: 10px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .pk-title {
+    font-size: clamp(40px, 8vw, 84px);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: .88;
+    text-transform: uppercase;
+    color: #f4f4f4;
+  }
+  .pk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+    padding: 26px 36px 40px;
+  }
+  .theme-punk .proj-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #151515;
+    border: 2px solid #f4f4f4;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease;
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .theme-punk .proj-card:nth-child(even) { box-shadow: 6px 6px 0 #f4f4f4; }
+  .theme-punk .proj-card:hover {
+    transform: translate(-3px, -3px) rotate(-.6deg);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+  .theme-punk .proj-card:nth-child(even):hover { box-shadow: 10px 10px 0 #f4f4f4; }
+  .theme-punk .proj-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 0;
+    background: #222;
+    filter: contrast(1.05) saturate(1.05);
+    transition: filter .3s ease;
+  }
+  .theme-punk .proj-card:hover img { filter: contrast(1.15) saturate(1.15); }
+  .theme-punk .proj-card span {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #f4f4f4;
+    border-top: 2px solid #f4f4f4;
+    background: #0d0d0d;
+  }
+  .theme-punk .proj-card::before {
+    content: attr(data-date);
+    position: absolute;
+    top: 10px;
+    right: -8px;
+    z-index: 2;
+    padding: 3px 8px;
+    background: var(--accent);
+    color: #0d0d0d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    transform: rotate(3deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+
+  /* stickers */
+ .theme-punk .proj-card .pk-sticker {
+    position: absolute;
+    bottom: 46px;
+    left: -10px;
+    z-index: 2;
+    padding: 4px 10px;
+    background: #f4f4f4;
+    color: #0d0d0d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+
+  /* détail projet punk */
+  .theme-punk .about-grid {
+    padding: 28px 36px 0;
+    grid-template-columns: 140px 1fr;
+    gap: 18px 28px;
+  }
+  .theme-punk .about-grid h4 {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-top: 2px solid #f4f4f4;
+    padding-top: 8px;
+  }
+  .theme-punk .about-grid p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d8d8d8;
+  }
+  .theme-punk .project-grid--detail {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 24px 36px 40px;
+    margin-top: 0;
+  }
+  .theme-punk .project-grid--detail img {
+    border: 2px solid #f4f4f4;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: contrast(1.05);
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), filter .3s ease;
+  }
+  .theme-punk .project-grid--detail figure:hover img {
+    transform: scale(1.03) rotate(-.8deg);
+    filter: contrast(1.15) saturate(1.1);
+  }
+
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
     .note { width: 150px; font-size: 10px; }
@@ -554,6 +896,11 @@
     .about-grid { grid-template-columns: 1fr; gap: 18px; }
     .win-body { padding: 20px 18px 28px; }
     .project-grid--detail { grid-template-columns: repeat(2, 1fr); }
+    .gal-head, .pk-head { padding: 24px 20px 16px; }
+    .gal-grid { columns: 2 140px; padding: 8px; }
+    .pk-grid { padding: 18px 20px 30px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .theme-punk .about-grid { padding: 20px 20px 0; }
+    .theme-punk .project-grid--detail { padding: 18px 20px 30px; }
   }
 </style>
 </head>
@@ -571,6 +918,7 @@
     <div class="menubar">
       <span class="brand">Super.mystik.no_corp</span>
       <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
+      <button class="theme-toggle" id="theme-toggle" title="Dark mode" aria-label="Basculer le dark mode">◐</button>
       <span class="spacer" id="clock">Tuesday December 22</span>
     </div>
 
@@ -645,13 +993,18 @@
   </dialog>
 
   <!-- Fenêtre Gallery -->
-  <dialog id="win-gallery" class="mac-window theme-contactsheet">
+  <dialog id="win-gallery" class="mac-window theme-gallery-apple">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Gallery</span>
     </div>
     <div class="win-body">
-      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
+      <div class="gal-head">
+        <div class="gal-kicker">Selected work</div>
+        <h2 class="gal-title">Gallery</h2>
+        <p class="gal-sub">A collection of visuals, experiments and things I made. Hover to see more.</p>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
     </div>
   </dialog>
 
@@ -727,18 +1080,22 @@
   </dialog>
 
   <!-- Fenêtre liste des projets -->
-  <dialog id="win-projects-list" class="mac-window theme-gallery">
+  <dialog id="win-projects-list" class="mac-window theme-punk">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Project</span>
     </div>
     <div class="win-body">
-      <div class="project-grid" id="proj-grid"></div>
+      <div class="pk-head">
+        <div class="pk-kicker">Archive / 2023—2025</div>
+        <h2 class="pk-title">Projects</h2>
+      </div>
+      <div class="pk-grid" id="proj-grid"></div>
     </div>
   </dialog>
 
   <!-- Fenêtre détail projet -->
-  <dialog id="win-projects" class="mac-window theme-gallery">
+  <dialog id="win-projects" class="mac-window theme-punk">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title" id="proj-title">Graphism</span>
@@ -783,6 +1140,13 @@ document.addEventListener("DOMContentLoaded", () => {
 setTimeout(() => {
   document.getElementById("splash").classList.add("hidden");
 }, 6000);
+
+/* --- Dark mode --- */
+const themeBtn = document.getElementById("theme-toggle");
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  themeBtn.textContent = document.body.classList.contains("dark") ? "☀" : "◐";
+});
 
 /* --- Données des projets --- */
 const PROJECTS = {
@@ -843,8 +1207,33 @@ Object.entries(PROJECTS).forEach(([id, p]) => {
   const btn = document.createElement("button");
   btn.className = "proj-card";
   btn.dataset.project = id;
+  btn.dataset.date = p.date;
   btn.innerHTML = `<img src="${p.images[0]}" alt=""><span>${p.title}</span>`;
   grid.appendChild(btn);
+});
+
+/* --- Construction de la gallery --- */
+const galGrid = document.getElementById("gal-grid");
+const GALLERY = [
+  { src: "images/GRAPHISM/SCK/RULE01.01.jpg", title: "SCK", tag: "Graphism" },
+  { src: "images/GRAPHISM/SCK/RULE02.01.jpg", title: "SCK", tag: "Graphism" },
+  { src: "images/GRAPHISM/SCK/RULE03.01.jpg", title: "SCK", tag: "Graphism" },
+  { src: "images/GRAPHISM/FUSE/FUSE1.jpg", title: "FUSE 1", tag: "Graphism" },
+  { src: "images/LOGOS/ordi png1.png", title: "SUPERHERO", tag: "Logo" },
+  { src: "images/LOGOS/cri.jpg", title: "Portrait", tag: "Photo" }
+];
+GALLERY.forEach(item => {
+  const el = document.createElement("div");
+  el.className = "gal-item";
+  el.innerHTML = `
+    <span class="gal-badge">${item.tag}</span>
+    <img src="${item.src}" alt="">
+    <div class="gal-meta">
+      <strong>${item.title}</strong>
+      <span>${item.tag}</span>
+    </div>
+  `;
+  galGrid.appendChild(el);
 });
 
 /* --- Ouverture des fenêtres --- */
