@@ -462,7 +462,7 @@
 
     <div class="note">
       <strong>HELLO</strong>
-     Thanks for being where first //.//
+     Thanks for being where first //.// <br>
      I will be happy if you like this style as well ! &lt;3
     </div>
 
@@ -549,8 +549,8 @@
       <div class="about-grid">
         <h4>Contact</h4>
         <p>
-          20 Charles Rou street<br>
-          Nevers city, 58 000, FRANCE<br>
+          Charles roy 20 street<br>
+          Nevers city, 58000, FRANCE<br>
           +33 7 49 54 67 75<br><br>
           <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a><br>
           @super.mystik
@@ -630,18 +630,29 @@
     <div class="win-body" id="proj-body"></div>
   </dialog>
 
-  <!-- Fenêtre Contact -->
-  <dialog id="win-contact" class="mac-window">
-    <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Contact</span>
-    </div>
-    <div class="win-body">
-      <p style="font-size:15px;">
-        <a href="mailto:theoaoudiagraphicorp@gmail.com" style="color:#0071e3;text-decoration:none;">theoaoudiagraphicorp@gmail.com</a>
-      </p>
-    </div>
-  </dialog>
+<!-- Fenêtre Contact -->
+<dialog id="win-contact" class="mac-window">
+  <div class="titlebar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="title">Contact</span>
+  </div>
+  <div class="win-body">
+    <form class="contact-form" id="contact-form">
+      <label>Ton nom
+        <input type="text" name="name" required autocomplete="name" placeholder="Ton nom">
+      </label>
+      <label>Ton email
+        <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.com">
+      </label>
+      <label>Message
+        <textarea name="message" required placeholder="Dis-moi ce que tu as en tête…"></textarea>
+      </label>
+      <button type="submit">Envoyer le message</button>
+      <p class="hint">Ça ouvre ton application mail avec le message pré-rempli — il ne reste qu'à cliquer sur Envoyer.</p>
+      <p class="sent" id="contact-sent" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
 
 <script>
  setTimeout(() => document.getElementById("splash").classList.add("hidden"), 1200);
@@ -800,6 +811,24 @@ document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   const red = dlg.querySelector(".dots i");
   if (red) red.addEventListener("click", () => closeDialog(dlg));
 });
+
+ /* --- Formulaire de contact : ouvre le client mail pré-rempli --- */
+const contactForm = document.getElementById("contact-form");
+const contactSent = document.getElementById("contact-sent");
+if (contactForm) {
+  contactForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(contactForm);
+    const nom = String(f.get("name") || "").trim();
+    const mail = String(f.get("email") || "").trim();
+    const msg = String(f.get("message") || "").trim();
+    const sujet = `Contact portfolio — ${nom}`;
+    const corps = `${msg}\n\n—\n${nom}\n${mail}`;
+    const lien = `mailto:theoaoudiagraphicorp@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    window.location.href = lien;
+    contactSent.textContent = "Ton application mail s'ouvre — il ne reste qu'à envoyer.";
+  });
+}
 </script>
 </body>
 </html>
