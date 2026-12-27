@@ -287,10 +287,14 @@ dialog.mac-window::backdrop {
 #win-cv           { width: min(780px, 92vw); }
 #win-news         { width: min(560px, 92vw); }
 #win-archive      { width: min(680px, 92vw); }
-#win-projects     { width: auto; max-width: min(92vw, 940px); }
 #win-projects-list{ width: min(940px, 92vw); }
 #win-contact      { width: min(420px, 92vw); }
-#win-gif, #win-flag, #win-gallery {
+
+/* fenêtres à média : elles s'adaptent au format de la vidéo / des images */
+#win-gif,
+#win-flag,
+#win-gallery,
+#win-projects {
   width: auto;
   max-width: min(92vw, 860px);
 }
@@ -426,9 +430,10 @@ dialog.mac-window::backdrop {
   }
   .proj-card:hover { transform: translateY(-4px); }
 
- .win-body video {
+.win-body video {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   max-height: 70vh;
   object-fit: contain;
