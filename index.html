@@ -284,15 +284,16 @@ dialog.mac-window::backdrop {
 }
 
 /* tailles variées selon la fenêtre */
-#win-gif          { width: min(620px, 92vw); }
-#win-flag         { width: min(860px, 92vw); }
 #win-cv           { width: min(780px, 92vw); }
 #win-news         { width: min(560px, 92vw); }
 #win-archive      { width: min(680px, 92vw); }
-#win-projects     { width: min(940px, 92vw); }
+#win-projects     { width: auto; max-width: min(92vw, 940px); }
 #win-projects-list{ width: min(940px, 92vw); }
 #win-contact      { width: min(420px, 92vw); }
-#win-gallery      { width: min(620px, 92vw); }
+#win-gif, #win-flag, #win-gallery {
+  width: auto;
+  max-width: min(92vw, 860px);
+}
 
 /* barre de titre translucide type macOS */
 .titlebar {
@@ -341,7 +342,7 @@ dialog.mac-window::backdrop {
   padding: 28px 32px 36px;
   background: var(--modal-bg);
   color: var(--modal-text);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.5;
   letter-spacing: -.01em;
 }
@@ -353,7 +354,7 @@ dialog.mac-window::backdrop {
     gap: 28px 40px;
   }
   .about-grid h4 {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .04em;
@@ -361,7 +362,7 @@ dialog.mac-window::backdrop {
   }
   .about-grid p,
   .about-grid li {
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.55;
     color: var(--modal-text);
   }
@@ -388,13 +389,19 @@ dialog.mac-window::backdrop {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: var(--modal-img-bg);
-    border-radius: 12px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
+    background: var(--modal-img-bg)
     display: block;
     box-shadow: 0 4px 14px rgba(0,0,0,.12);
     transition: transform .2s ease, box-shadow .2s ease;
   }
-  .project-grid img:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+  .project-grid img:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,.10), 0 18px 44px rgba(0,0,0,.18); }
+#win-projects .project-grid img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: 60vh;
+}
   .project-grid figcaption,
   .proj-card span {
     font-size: 12px;
@@ -419,14 +426,16 @@ dialog.mac-window::backdrop {
   }
   .proj-card:hover { transform: translateY(-4px); }
 
-  .win-body video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    background: #000;
-    box-shadow: 0 8px 24px rgba(0,0,0,.20);
-  }
+ .win-body video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
+}
 
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
