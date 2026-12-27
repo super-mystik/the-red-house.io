@@ -676,8 +676,10 @@ function isDark() {
     (!root.dataset.theme && darkQuery.matches);
 }
 function applyTheme() {
-  themeIcon.textContent = "◐";
+  themeIcon.textContent = isDark() ? "◐" : "☀";
   themeBtn.setAttribute("aria-pressed", String(isDark()));
+}
+
 }
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
