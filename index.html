@@ -721,15 +721,13 @@ dialog.mac-window::backdrop {
 
       <span class="spacer"></span>
 
-      <button id="lang-toggle" class="lang-btn" type="button"
-              data-i18n-aria="aria.lang" aria-label="Changer la langue / Switch language"
-              title="Français / English">
+       <button id="lang-toggle" class="lang-btn" type="button" aria-label="Français / English" title="Français / English">
+
         <span class="lang-code">FR</span>
       </button>
 
-      <button id="theme-toggle" class="theme-btn" data-i18n-aria="aria.theme"
-              aria-label="Basculer le thème des fenêtres" aria-pressed="false"
-              title="Thème clair / sombre">
+     <button id="theme-toggle" class="theme-btn" type="button" aria-label="Thème clair / sombre" aria-pressed="false" title="Thème clair / sombre">
+
         <span id="theme-icon" aria-hidden="true">◐</span>
       </button>
       <span id="clock"></span>
@@ -1200,8 +1198,7 @@ dialog.mac-window::backdrop {
       $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
       const code = $(".lang-code");
       if (code) code.textContent = lang.toUpperCase();
-      const btn = $("#lang-toggle");
-      if (btn) btn.title = lang === "fr" ? "Switch to English" : "Passer en français";
+     
       renderProjects();
       if (currentProject) {
         const p = PROJECTS.find((x) => x.id === currentProject);
