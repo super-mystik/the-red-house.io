@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REDHOUSE</title>
+<title>PORTFOLIOO</title>
 <link rel="icon" type="image/png" href="images/LOGOS/pxl_plumbob.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 
   :root {
     --win-bg: #ffffff;
-    --win-radius: 22px;
-    --titlebar-h: 44px;
+    --win-radius: 16px;
+    --titlebar-h: 40px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
     --dot-green: #28c840;
@@ -36,7 +36,7 @@
     color: var(--text);
   }
 
-  /* ---------- Écran d'accueil façon macOS ---------- */
+  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
   #splash {
     position: fixed;
     inset: 0;
@@ -45,77 +45,22 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    background: #000;
-    overflow: hidden;
-    transition: opacity .8s ease, visibility .8s ease, transform .8s ease;
+    gap: 10px;
+    background: #111;
+    color: #fff;
+    font-family: "VT323", monospace;
+    font-size: 40px;
+    letter-spacing: 1px;
+    transition: opacity .9s ease, visibility .9s ease;
   }
-
-  #splash::before {
-    content: "";
-    position: absolute;
-    inset: -10%;
-    background:
-      radial-gradient(circle at 50% 45%, rgba(255,255,255,.10), transparent 55%),
-      radial-gradient(circle at 50% 55%, rgba(120,160,255,.08), transparent 60%);
-    filter: blur(40px);
-    animation: halo 6s ease-in-out infinite alternate;
+  #splash small {
+    font-family: "VT323", monospace;
+    font-size: 16px;
+    letter-spacing: 3px;
+    opacity: .55;
+    text-transform: uppercase;
   }
-  @keyframes halo {
-    from { transform: scale(1);    opacity: .8; }
-    to   { transform: scale(1.08); opacity: 1; }
-  }
-
-  .boot-video {
-    position: relative;
-    width: min(360px, 60vw);
-    aspect-ratio: 1 / 1;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow:
-      0 30px 80px rgba(0,0,0,.7),
-      0 0 0 1px rgba(255,255,255,.08),
-      inset 0 1px 0 rgba(255,255,255,.15);
-    animation: boot-pop .6s cubic-bezier(.2,.8,.2,1) both;
-  }
-  .boot-video video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  @keyframes boot-pop {
-    from { opacity: 0; transform: scale(.9); filter: blur(8px); }
-    to   { opacity: 1; transform: scale(1);  filter: blur(0); }
-  }
-
-  .boot-bar {
-    position: relative;
-    width: min(220px, 50vw);
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255,255,255,.12);
-    overflow: hidden;
-  }
-  .boot-bar i {
-    position: absolute;
-    inset: 0;
-    width: 0%;
-    border-radius: inherit;
-    background: #fff;
-    animation: boot-fill 2.4s cubic-bezier(.4,0,.2,1) forwards;
-  }
-  @keyframes boot-fill {
-    from { width: 0%; }
-    to   { width: 100%; }
-  }
-
-  #splash.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: scale(1.04);
-  }
+  #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Fenêtre principale ---------- */
   .window {
@@ -222,7 +167,7 @@
   }
   .icon span {
     display: block;
-    margin-top: -6px;
+    margin-top: 6px;
     font-size: 11px;
     color: #fff;
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
@@ -238,7 +183,7 @@
   .i-contact    { top: 75%; left: 59%; }
   .i-gallery    { top: 83%; left: 86%; }
 
-  /* ---------- Fenêtres modales style macOS ---------- */
+  /* ---------- Fenêtres modales style macOS récent ---------- */
   dialog.mac-window {
     display: none;
     border: none;
@@ -254,49 +199,25 @@
       0 10px 30px rgba(0,0,0,.25),
       0 0 0 1px rgba(0,0,0,.10),
       inset 0 1px 0 rgba(255,255,255,.6);
-
-    --bg: #1C1C1C;
-    --fg: #f2f2f2;
-    --accent: #ffffff;
-    --pad: 28px 32px 36px;
-    --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
-
   dialog.mac-window[open] {
     display: flex;
     flex-direction: column;
     position: fixed;
     inset: 0;
     margin: auto;
-    animation: win-in .28s cubic-bezier(.2,.8,.2,1) both;
+    animation: win-in .22s cubic-bezier(.2,.8,.2,1);
   }
-
   @keyframes win-in {
-    from { opacity: 0; transform: scale(.92) translateY(12px); filter: blur(6px); }
-    to   { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
-  }
-
-  dialog.mac-window.closing {
-    animation: win-out .2s cubic-bezier(.4,0,1,1) both;
-    pointer-events: none;
-  }
-
-  @keyframes win-out {
-    from { opacity: 1; transform: scale(1) translateY(0);     filter: blur(0); }
-    to   { opacity: 0; transform: scale(.94) translateY(8px); filter: blur(4px); }
+    from { opacity: 0; transform: scale(.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   dialog.mac-window::backdrop {
     background: rgba(0,0,0,.35);
     backdrop-filter: blur(0px) saturate(1.2);
     -webkit-backdrop-filter: blur(0px) saturate(1.2);
-    animation: backdrop-in .28s ease both;
   }
-  dialog.mac-window.closing::backdrop {
-    animation: backdrop-out .2s ease both;
-  }
-  @keyframes backdrop-in  { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 
   /* tailles variées selon la fenêtre */
   #win-gif          { width: min(620px, 92vw); }
@@ -307,20 +228,7 @@
   #win-projects     { width: min(940px, 92vw); }
   #win-projects-list{ width: min(940px, 92vw); }
   #win-contact      { width: min(420px, 92vw); }
-  #win-gallery      { width: min(680px, 92vw); }
-
-  /* vidéo SSS plein cadre */
-  #win-flag .win-body {
-    padding: 0;
-    display: flex;
-    background: #000;
-  }
-  #win-flag video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  #win-gallery      { width: min(620px, 92vw); }
 
   /* barre de titre translucide type macOS */
   .titlebar {
@@ -341,24 +249,9 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 700;
-    color: rgba(0,0,0,.55);
+    display: block;
     box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15);
   }
-  .dots i::before {
-    opacity: 0;
-    transition: opacity .12s ease;
-    line-height: 1;
-  }
-  .dots:hover i::before { opacity: 1; }
-  .dots i:nth-child(1)::before { content: "×"; }
-  .dots i:nth-child(2)::before { content: "−"; }
-  .dots i:nth-child(3)::before { content: "+"; }
-
   .dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; transition: background .15s ease; }
   .dots i:nth-child(1):hover { background: #d93b34; }
   .dots i:nth-child(2) { background: var(--dot-yellow); }
@@ -376,10 +269,8 @@
   .win-body {
     flex: 1 1 auto;
     overflow-y: auto;
-    padding: var(--pad);
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
+    padding: 28px 32px 36px;
+    background: #fff;
   }
 
   /* contenu type "About me" */
@@ -388,24 +279,37 @@
     grid-template-columns: 180px 1fr;
     gap: 28px 40px;
   }
-  .about-grid h4 { font-size: 13px; font-weight: 600; color: #222; }
-  .about-grid p, .about-grid li { font-size: 13px; line-height: 1.55; color: #333; }
+  .about-grid h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+  }
+  .about-grid p,
+  .about-grid li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #333;
+  }
   .about-grid ul { list-style: none; }
   .about-grid li + li { margin-top: 14px; }
   .about-grid em { font-style: italic; }
 
-  /* grille de projets */
+  /* grille de projets / expérimentations */
   .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 22px 18px;
     margin-top: 24px;
   }
-  .project-grid figure { display: flex; flex-direction: column; gap: 8px; }
+  .project-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .project-grid img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     background: #eee;
     border-radius: 6px;
     display: block;
@@ -416,23 +320,7 @@
     text-align: center;
   }
 
-  .project-grid--detail {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    margin-top: 24px;
-  }
-  .project-grid--detail figure { margin: 0; gap: 0; }
-  .project-grid--detail img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 0;
-    background: #eee;
-    display: block;
-  }
-  .project-grid--detail figcaption { display: none; }
-
+  /* cartes cliquables de la liste de projets */
   .proj-card {
     display: flex;
     flex-direction: column;
@@ -449,8 +337,8 @@
   .proj-card:hover { transform: translateY(-4px); }
   .proj-card img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     border-radius: 6px;
     background: #eee;
     display: block;
@@ -460,389 +348,10 @@
   .win-body video {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 0;
+    height: auto;
+    border-radius: 8px;
     background: #000;
   }
-
-  /* ---------- THÈMES ---------- */
-
-  .theme-swiss {
-    --bg: #f4f2ec; --fg: #111; --accent: #e63329;
-    --pad: 40px 48px;
-    --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  .theme-swiss .win-body { font-size: 13px; line-height: 1.5; }
-  .theme-swiss .about-grid h4 {
-    text-transform: uppercase; letter-spacing: .1em;
-    font-size: 10px; font-weight: 700; color: var(--accent);
-    border-top: 1px solid #111; padding-top: 8px;
-  }
-  .theme-swiss .about-grid p,
-  .theme-swiss .about-grid li { color: #111; }
-  .theme-swiss .titlebar { background: rgba(244,242,236,.82); }
-  .theme-swiss .title { color: #111; }
-
-  .theme-tabloid {
-    --bg: #fffdf7; --fg: #111; --accent: #c8102e;
-    --pad: 32px 40px;
-    --font-body: Georgia, "Times New Roman", serif;
-  }
-  .theme-tabloid .about-grid h4 {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    text-transform: uppercase; letter-spacing: .06em;
-    font-size: 11px; color: var(--accent);
-  }
-  .theme-tabloid .about-grid p { color: #111; }
-  .theme-tabloid .titlebar { background: rgba(255,253,247,.85); }
-  .theme-tabloid .title { color: #111; }
-
-  .theme-index {
-    --bg: #0f0f0f; --fg: #d8d8d8; --accent: #6ee7b7;
-    --pad: 24px 28px;
-    --font-body: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  .theme-index .win-body { font-size: 12px; line-height: 1.8; }
-
-  .theme-gallery {
-    --bg: #ffffff; --fg: #111; --accent: #111;
-    --pad: 36px 40px;
-  }
-  .theme-gallery .project-grid img,
-  .theme-gallery .proj-card img { background: #f0f0f0; border-radius: 0; }
-  .theme-gallery .proj-card span {
-    color: #111; letter-spacing: .06em;
-    text-transform: uppercase; font-size: 10px;
-  }
-  .theme-gallery .about-grid h4 { color: #111; }
-  .theme-gallery .about-grid p { color: #333; }
-  .theme-gallery .titlebar { background: rgba(255,255,255,.85); }
-  .theme-gallery .title { color: #111; }
-
-  .theme-form {
-    --bg: #fafafa; --fg: #1b1b1b; --accent: #1b1b1b;
-    --pad: 32px;
-  }
-  .theme-form .win-body a {
-    display: inline-block; border-bottom: 1px solid #1b1b1b;
-    text-decoration: none; padding-bottom: 2px; color: #1b1b1b;
-  }
-  .theme-form .titlebar { background: rgba(250,250,250,.85); }
-  .theme-form .title { color: #111; }
-
-  .theme-pixel {
-    --bg: #111; --fg: #fff; --pad: 0;
-    --font-body: "VT323", monospace;
-  }
-
-  .theme-studio {
-    --bg: #0a0a0a; --fg: #bdbdbd; --pad: 24px;
-    --font-body: ui-monospace, Menlo, monospace;
-  }
-
-  .theme-contactsheet {
-    --bg: #000; --fg: #ddd; --pad: 16px;
-    --font-body: ui-monospace, Menlo, monospace;
-  }
-
-  /* ============================================================
-     AJOUT 1 — BOUTON DARK MODE (discret, style macOS)
-     ============================================================ */
-  .theme-toggle {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 0;
-    background: rgba(255,255,255,.16);
-    color: #f2f2f2;
-    font-size: 11px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background .15s ease, transform .15s ease;
-  }
-  .theme-toggle:hover { background: rgba(255,255,255,.28); transform: scale(1.08); }
-
-  /* ============================================================
-     AJOUT 2 — DARK MODE DES FENÊTRES (verre sombre macOS)
-     ============================================================ */
-  body.dark .titlebar {
-    background: rgba(40,40,40,.78);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-  body.dark .titlebar .title { color: #e8e8e8; }
-  body.dark .dots i { color: rgba(255,255,255,.55); }
-
-  body.dark .theme-swiss { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #ff5a4f; }
-  body.dark .theme-swiss .about-grid h4 { border-top-color: #f0f0f0; }
-  body.dark .theme-swiss .about-grid p,
-  body.dark .theme-swiss .about-grid li { color: #f0f0f0; }
-  body.dark .theme-swiss .titlebar { background: rgba(30,30,30,.82); }
-  body.dark .theme-swiss .title { color: #f0f0f0; }
-
-  body.dark .theme-tabloid { --bg: #141414; --fg: #f0f0f0; --accent: #ff4d5e; }
-  body.dark .theme-tabloid .about-grid p { color: #f0f0f0; }
-  body.dark .theme-tabloid .titlebar { background: rgba(20,20,20,.86); }
-  body.dark .theme-tabloid .title { color: #f0f0f0; }
-
-  body.dark .theme-gallery { --bg: #1c1c1c; --fg: #f0f0f0; --accent: #f0f0f0; }
-  body.dark .theme-gallery .proj-card span { color: #f0f0f0; }
-  body.dark .theme-gallery .about-grid h4 { color: #f0f0f0; }
-  body.dark .theme-gallery .about-grid p { color: #ccc; }
-  body.dark .theme-gallery .titlebar { background: rgba(28,28,28,.86); }
-  body.dark .theme-gallery .title { color: #f0f0f0; }
-
-  body.dark .theme-form { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #f0f0f0; }
-  body.dark .theme-form .win-body a { color: #f0f0f0; border-bottom-color: #f0f0f0; }
-  body.dark .theme-form .titlebar { background: rgba(26,26,26,.86); }
-  body.dark .theme-form .title { color: #f0f0f0; }
-
-  /* ============================================================
-     AJOUT 3 — GALLERY FAÇON macOS PHOTOS
-     ============================================================ */
-  .theme-gallery-apple {
-    --bg: #ffffff;
-    --fg: #1b1b1b;
-    --accent: #0a84ff;
-    --pad: 0;
-  }
-  .theme-gallery-apple .win-body {
-    padding: 0;
-    background: var(--bg);
-    color: var(--fg);
-  }
-  .theme-gallery-apple .titlebar {
-    background: rgba(246,246,246,.78);
-    border-bottom: 1px solid rgba(0,0,0,.08);
-  }
-  .theme-gallery-apple .title { color: #333; }
-
-  .gal-head {
-    padding: 28px 32px 18px;
-  }
-  .gal-title {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    line-height: 1.1;
-    color: #1b1b1b;
-  }
-  .gal-sub {
-    margin-top: 6px;
-    font-size: 13px;
-    color: #6b6b6b;
-    max-width: 46ch;
-  }
-  .gal-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
-    padding: 0 32px 32px;
-  }
-  .gal-item {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #f0f0f0;
-    cursor: pointer;
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
-  }
-  .gal-item img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s ease;
-  }
-  .gal-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0,0,0,.18);
-  }
-  .gal-item:hover img { transform: scale(1.05); filter: brightness(.92); }
-  .gal-item::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
-    opacity: 0;
-    transition: opacity .3s ease;
-    pointer-events: none;
-  }
-  .gal-item:hover::after { opacity: 1; }
-  .gal-meta {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 10px;
-    z-index: 2;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity .3s ease, transform .3s ease;
-    pointer-events: none;
-  }
-  .gal-item:hover .gal-meta { opacity: 1; transform: translateY(0); }
-  .gal-meta strong {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: #fff;
-  }
-  .gal-meta span {
-    display: block;
-    margin-top: 2px;
-    font-size: 10px;
-    letter-spacing: .04em;
-    color: rgba(255,255,255,.78);
-  }
-
-  body.dark .theme-gallery-apple {
-    --bg: #1c1c1e;
-    --fg: #f5f5f7;
-  }
-  body.dark .theme-gallery-apple .titlebar {
-    background: rgba(28,28,30,.82);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-  body.dark .theme-gallery-apple .title { color: #f5f5f7; }
-  body.dark .gal-title { color: #f5f5f7; }
-  body.dark .gal-sub { color: #a1a1a6; }
-  body.dark .gal-item { background: #2c2c2e; }
-
-  /* ============================================================
-     AJOUT 4 — PROJECTS FAÇON macOS (sobre, arrondi)
-     ============================================================ */
-  .theme-macos {
-    --bg: #ffffff;
-    --fg: #1b1b1b;
-    --accent: #0a84ff;
-    --pad: 0;
-  }
-  .theme-macos .win-body {
-    padding: 0;
-    background: var(--bg);
-    color: var(--fg);
-  }
-  .theme-macos .titlebar {
-    background: rgba(246,246,246,.78);
-    border-bottom: 1px solid rgba(0,0,0,.08);
-  }
-  .theme-macos .title { color: #333; }
-
-  .pk-head {
-    padding: 28px 32px 18px;
-  }
-  .pk-title {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    line-height: 1.1;
-    color: #1b1b1b;
-  }
-  .pk-sub {
-    margin-top: 6px;
-    font-size: 13px;
-    color: #6b6b6b;
-  }
-  .pk-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 18px;
-    padding: 0 32px 32px;
-  }
-  .theme-macos .proj-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    transition: transform .22s cubic-bezier(.2,.8,.2,1);
-  }
-  .theme-macos .proj-card:hover { transform: translateY(-3px); }
-  .theme-macos .proj-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 12px;
-    background: #f0f0f0;
-    box-shadow: 0 4px 14px rgba(0,0,0,.10);
-    transition: box-shadow .22s ease;
-  }
-  .theme-macos .proj-card:hover img {
-    box-shadow: 0 12px 28px rgba(0,0,0,.18);
-  }
-  .theme-macos .proj-card span {
-    font-size: 12px;
-    font-weight: 500;
-    color: #1b1b1b;
-    letter-spacing: -.01em;
-  }
-  .theme-macos .proj-card .pk-date {
-    font-size: 11px;
-    color: #8e8e93;
-    font-weight: 400;
-  }
-
-  /* détail projet macOS */
-  .theme-macos .about-grid {
-    padding: 28px 32px 0;
-    grid-template-columns: 140px 1fr;
-    gap: 18px 28px;
-  }
-  .theme-macos .about-grid h4 {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #8e8e93;
-  }
-  .theme-macos .about-grid p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #1b1b1b;
-  }
-  .theme-macos .project-grid--detail {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 24px 32px 32px;
-    margin-top: 0;
-  }
-  .theme-macos .project-grid--detail img {
-    border-radius: 10px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    background: #f0f0f0;
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
-  }
-  .theme-macos .project-grid--detail figure:hover img {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,.16);
-  }
-
-   body.dark .theme-macos {
-    --bg: #1c1c1e;
-    --fg: #f5f5f7;
-  }
-  body.dark .theme-macos .titlebar {
-    background: rgba(28,28,30,.82);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-  body.dark .theme-macos .title { color: #f5f5f7; }
-  body.dark .pk-title { color: #f5f5f7; }
-  body.dark .pk-sub { color: #a1a1a6; }
-  body.dark .theme-macos .proj-card span { color: #f5f5f7; }
-  body.dark .theme-macos .proj-card img { background: #2c2c2e; }
-  body.dark .theme-macos .about-grid p { color: #f5f5f7; }
-  body.dark .theme-macos .about-grid h4 { color: #a1a1a6; }
 
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
@@ -851,30 +360,17 @@
     .icon span { font-size: 10px; }
     .about-grid { grid-template-columns: 1fr; gap: 18px; }
     .win-body { padding: 20px 18px 28px; }
-    .project-grid--detail { grid-template-columns: repeat(2, 1fr); }
-    .gal-head, .pk-head { padding: 22px 20px 14px; }
-    .gal-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; padding: 0 20px 24px; }
-    .pk-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 0 20px 24px; }
-    .theme-macos .about-grid { padding: 20px 20px 0; }
-    .theme-macos .project-grid--detail { padding: 18px 20px 24px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Écran d'accueil façon macOS -->
-  <div id="splash">
-    <div class="boot-video">
-      <video src="videos/GIFS/turn.tic_tac.gif" autoplay loop muted playsinline></video>
-    </div>
-    <div class="boot-bar"><i></i></div>
-  </div>
+  <div id="splash">Super.mystik.no_corp<small>loading…</small></div>
 
   <div class="window">
     <div class="menubar">
       <span class="brand">Super.mystik.no_corp</span>
       <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
-      <button class="theme-toggle" id="theme-toggle" title="Dark mode" aria-label="Basculer le dark mode">◐</button>
       <span class="spacer" id="clock">Tuesday December 22</span>
     </div>
 
@@ -882,7 +378,7 @@
 
     <div class="note">
       <strong>HELLO</strong>
-     Thanks for being where first //.// <br>
+     Thanks for being where first //.//
      I will be happy if you like this style as well ! &lt;3
     </div>
 
@@ -927,44 +423,40 @@
   </div>
 
   <!-- Fenêtre GIF -->
-  <dialog id="win-gif" class="mac-window theme-pixel">
+  <dialog id="win-gif" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">tic_tac.gif</span>
     </div>
     <div class="win-body">
-      <video src="videos/GIFS/turn.tic_tac.gif" autoplay loop muted playsinline></video>
+      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
     </div>
   </dialog>
 
-  <!-- Fenêtre Flag (SSS) -->
-  <dialog id="win-flag" class="mac-window theme-studio">
+  <!-- Fenêtre Flag -->
+  <dialog id="win-flag" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">SSS.bld</span>
     </div>
     <div class="win-body">
-      <video src="video/BLENDER/01.mp4" controls autoplay muted loop playsinline></video>
+      <video src="video/BLENDER/01.mp4" autoplay loop muted playsinline></video>
     </div>
   </dialog>
 
   <!-- Fenêtre Gallery -->
-  <dialog id="win-gallery" class="mac-window theme-gallery-apple">
+  <dialog id="win-gallery" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Gallery</span>
     </div>
     <div class="win-body">
-      <div class="gal-head">
-        <h2 class="gal-title">Gallery</h2>
-        <p class="gal-sub">Une sélection de visuels et d'expérimentations. Survole pour voir plus.</p>
-      </div>
-      <div class="gal-grid" id="gal-grid"></div>
+      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
     </div>
   </dialog>
 
   <!-- Fenêtre About / CV -->
-  <dialog id="win-cv" class="mac-window theme-swiss">
+  <dialog id="win-cv" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">About me</span>
@@ -973,8 +465,8 @@
       <div class="about-grid">
         <h4>Contact</h4>
         <p>
-          Charles roy street 20<br>
-          Nevers city, 58000, FRANCE<br>
+          20 Charles Rou street<br>
+          Nevers city, 58 000, FRANCE<br>
           +33 7 49 54 67 75<br><br>
           <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a><br>
           @super.mystik
@@ -989,10 +481,10 @@
           Curabitur vitae odio pretium, volutpat augue efficitur, ullamcorper ante.
         </p>
 
-        <h4>Educational credentials</h4>
+        <h4>Awards</h4>
         <ul>
-          <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2026</li>
-          <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2028</li>
+          <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2021</li>
+          <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2020</li>
         </ul>
 
         <h4>Press</h4>
@@ -1008,7 +500,7 @@
   </dialog>
 
   <!-- Fenêtre News -->
-  <dialog id="win-news" class="mac-window theme-tabloid">
+  <dialog id="win-news" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">News</span>
@@ -1024,7 +516,7 @@
   </dialog>
 
   <!-- Fenêtre Archive -->
-  <dialog id="win-archive" class="mac-window theme-index">
+  <dialog id="win-archive" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Archive</span>
@@ -1035,31 +527,27 @@
   </dialog>
 
   <!-- Fenêtre liste des projets -->
-  <dialog id="win-projects-list" class="mac-window theme-macos">
+  <dialog id="win-projects-list" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Projects</span>
     </div>
     <div class="win-body">
-      <div class="pk-head">
-        <h2 class="pk-title">Projects</h2>
-        <p class="pk-sub">2023 — 2025</p>
-      </div>
-      <div class="pk-grid" id="proj-grid"></div>
+      <div class="project-grid" id="proj-grid"></div>
     </div>
   </dialog>
 
-  <!-- Fenêtre détail projet -->
-  <dialog id="win-projects" class="mac-window theme-macos">
+  <!-- Fenêtre détail projet (remplie par le JS) -->
+  <dialog id="win-projects" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title" id="proj-title">Graphism</span>
+      <span class="title" id="proj-title">Selected Work</span>
     </div>
     <div class="win-body" id="proj-body"></div>
   </dialog>
 
   <!-- Fenêtre Contact -->
-  <dialog id="win-contact" class="mac-window theme-form">
+  <dialog id="win-contact" class="mac-window">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">Contact</span>
@@ -1085,45 +573,32 @@ function majHorloge() {
     `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
 }
 majHorloge();
-setInterval(majHorloge, 60000);
+setInterval(majHorloge, 1000);
 
-/* --- Splash façon macOS --- */
-document.addEventListener("DOMContentLoaded", () => {
+/* --- Splash en fondu --- */
+window.addEventListener("load", () => {
   const splash = document.getElementById("splash");
-  setTimeout(() => splash.classList.add("hidden"), 2800);
-});
-setTimeout(() => {
-  document.getElementById("splash").classList.add("hidden");
-}, 6000);
-
-/* --- Dark mode --- */
-const themeBtn = document.getElementById("theme-toggle");
-themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  themeBtn.textContent = document.body.classList.contains("dark") ? "☀" : "◐";
+  setTimeout(() => splash.classList.add("hidden"), 1200);
 });
 
 /* --- Données des projets --- */
 const PROJECTS = {
   1: {
-    title: "SCK",
-    date: "2024",
+    title: "Project Name",
+    date: "March 2047",
     desc: "Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
     images: [
-      "images/GRAPHISM/SCK/RULE03.01.jpg",
-      "images/GRAPHISM/SCK/RULE03.02.jpg",
-      "images/GRAPHISM/SCK/RULE03.03.jpg",
-      "images/GRAPHISM/SCK/RULE02.01.jpg",
-      "images/GRAPHISM/SCK/RULE02.02.jpg",
-      "images/GRAPHISM/SCK/RULE02.03.jpg",
-      "images/GRAPHISM/SCK/RULE01.01.jpg",
-      "images/GRAPHISM/SCK/RULE01.02.jpg",
-      "images/GRAPHISM/SCK/RULE01.03.jpg"
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png",
+      "images/LOGOS/ordi png1.png"
     ]
   },
   2: {
-    title: "SUPERHERO",
-    date: "2024",
+    title: "Project Two",
+    date: "June 2046",
     desc: "Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
     images: [
       "images/LOGOS/ordi png1.png",
@@ -1131,24 +606,8 @@ const PROJECTS = {
     ]
   },
   3: {
-    title: "OPEN DOORS",
-    date: "2025",
-    desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: [
-      "images/LOGOS/ordi png1.png"
-    ]
-  },
-  4: {
-    title: "FUSE 1",
-    date: "2023",
-    desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: [
-      "images/GRAPHISM/FUSE/FUSE1.jpg"
-    ]
-  },
-  5: {
-    title: "POINTYPHIQUE",
-    date: "2023",
+    title: "Project Three",
+    date: "January 2045",
     desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
     images: [
       "images/LOGOS/ordi png1.png"
@@ -1162,35 +621,8 @@ Object.entries(PROJECTS).forEach(([id, p]) => {
   const btn = document.createElement("button");
   btn.className = "proj-card";
   btn.dataset.project = id;
-  btn.innerHTML = `
-    <img src="${p.images[0]}" alt="">
-    <span>${p.title}</span>
-    <span class="pk-date">${p.date}</span>
-  `;
+  btn.innerHTML = `<img src="${p.images[0]}" alt=""><span>${p.title}</span>`;
   grid.appendChild(btn);
-});
-
-/* --- Construction de la gallery --- */
-const galGrid = document.getElementById("gal-grid");
-const GALLERY = [
-  { src: "images/GRAPHISM/SCK/RULE01.01.jpg", title: "SCK", tag: "Graphism" },
-  { src: "images/GRAPHISM/SCK/RULE02.01.jpg", title: "SCK", tag: "Graphism" },
-  { src: "images/GRAPHISM/SCK/RULE03.01.jpg", title: "SCK", tag: "Graphism" },
-  { src: "images/GRAPHISM/FUSE/FUSE1.jpg", title: "FUSE 1", tag: "Graphism" },
-  { src: "images/LOGOS/ordi png1.png", title: "SUPERHERO", tag: "Logo" },
-  { src: "images/LOGOS/cri.jpg", title: "Portrait", tag: "Photo" }
-];
-GALLERY.forEach(item => {
-  const el = document.createElement("div");
-  el.className = "gal-item";
-  el.innerHTML = `
-    <img src="${item.src}" alt="">
-    <div class="gal-meta">
-      <strong>${item.title}</strong>
-      <span>${item.tag}</span>
-    </div>
-  `;
-  galGrid.appendChild(el);
 });
 
 /* --- Ouverture des fenêtres --- */
@@ -1200,18 +632,6 @@ document.querySelectorAll("[data-open]").forEach(btn => {
     if (dlg) dlg.showModal();
   });
 });
-
-/* --- Fermeture animée --- */
-function closeWindow(dlg) {
-  if (!dlg.open || dlg.classList.contains("closing")) return;
-  dlg.classList.add("closing");
-  const done = () => {
-    dlg.classList.remove("closing");
-    dlg.close();
-  };
-  dlg.addEventListener("animationend", done, { once: true });
-  setTimeout(done, 300);
-}
 
 /* --- Clic sur une carte projet : ouvre le détail --- */
 const projList = document.getElementById("win-projects-list");
@@ -1231,31 +651,21 @@ grid.addEventListener("click", e => {
       <h4>Description</h4>
       <p>${p.desc}</p>
     </div>
-    <div class="project-grid project-grid--detail">
+    <div class="project-grid">
       ${p.images.map(src => `<figure><img src="${src}" alt=""><figcaption></figcaption></figure>`).join("")}
     </div>
   `;
-  closeWindow(projList);
+  projList.close();
   projDetail.showModal();
 });
 
-/* --- Fermeture au clic sur le fond + pastille rouge + Échap --- */
+/* --- Fermeture au clic sur le fond + pastille rouge --- */
 document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   dlg.addEventListener("click", e => {
-    const r = dlg.getBoundingClientRect();
-    const outside =
-      e.clientX < r.left || e.clientX > r.right ||
-      e.clientY < r.top  || e.clientY > r.bottom;
-    if (outside) closeWindow(dlg);
+    if (e.target === dlg) dlg.close();
   });
-
   const red = dlg.querySelector(".dots i");
-  if (red) red.addEventListener("click", () => closeWindow(dlg));
-
-  dlg.addEventListener("cancel", e => {
-    e.preventDefault();
-    closeWindow(dlg);
-  });
+  if (red) red.addEventListener("click", () => dlg.close());
 });
 </script>
 </body>
