@@ -17,12 +17,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --titlebar-h: 44px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
     --dot-green: #28c840;
 
-    /* surfaces modales */
     --modal-bg: #ffffff;
     --modal-titlebar: rgba(246,246,246,.72);
     --modal-border: rgba(0,0,0,.08);
@@ -73,7 +71,7 @@
     color: #1b1b1b;
   }
 
-  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
+  /* ---------- Écran d'accueil ---------- */
   #splash {
     position: fixed;
     inset: 0;
@@ -114,15 +112,16 @@
     box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06);
   }
 
+  /* ---------- Barre de menu complète ---------- */
   .menubar {
     position: absolute;
     inset: 0 0 auto 0;
-    z-index: 5;
+    z-index: 20;
     height: 26px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 0 14px;
+    gap: 2px;
+    padding: 0 8px;
     font-size: 12px;
     color: #f2f2f2;
     background: rgba(20,20,20,.55);
@@ -130,8 +129,77 @@
     -webkit-backdrop-filter: blur(10px);
     user-select: none;
   }
-  .menubar .brand { font-weight: 600; letter-spacing: .2px; }
-  .menubar .spacer { margin-left: auto; opacity: .9; }
+  .menubar .brand {
+    font-weight: 600;
+    letter-spacing: .2px;
+    padding: 0 8px 0 4px;
+    white-space: nowrap;
+  }
+  .menubar .spacer { margin-left: auto; }
+
+  .menus {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+  }
+  .menu { position: relative; }
+  .menu > button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .menu > button:hover,
+  .menu > button[aria-expanded="true"] { background: rgba(255,255,255,.18); }
+  .menu > button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+  .menu-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 200px;
+    padding: 5px;
+    border-radius: 8px;
+    background: rgba(40,40,42,.94);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 12px 32px rgba(0,0,0,.45);
+    display: none;
+    flex-direction: column;
+    gap: 1px;
+    z-index: 30;
+  }
+  .menu-panel.open { display: flex; }
+  .menu-panel button,
+  .menu-panel a {
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    color: #f2f2f2;
+    background: none;
+    border: 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    white-space: nowrap;
+  }
+  .menu-panel button:hover,
+  .menu-panel a:hover { background: rgba(255,255,255,.14); }
+  .menu-panel button:focus-visible,
+  .menu-panel a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .menu-panel .sep { height: 1px; margin: 4px 6px; background: rgba(255,255,255,.12); }
+  .menu-panel .kbd { opacity: .45; font-size: 11px; }
 
   .theme-btn {
     display: inline-flex;
@@ -152,6 +220,12 @@
   .theme-btn:hover { background: rgba(255,255,255,.22); }
   .theme-btn:active { transform: scale(.94); }
   .theme-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  #clock {
+    padding-left: 10px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 
   /* ---------- Scène ---------- */
   .scene {
@@ -222,7 +296,7 @@
     width: 82px;
     height: auto;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
-    image-rendering: pixelated; /* garde le pixel-art net à l'agrandissement */
+    image-rendering: pixelated;
   }
   .icon span {
     display: block;
@@ -232,7 +306,6 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
   }
 
-  /* Icônes de gauche : positionnées par la gauche */
   .i-flag       { top: 27%; left: 21%; }
   .i-gif        { top: 21%; left: 61%; }
   .i-cv         { top: 41%; left: 47%; }
@@ -240,7 +313,6 @@
   .i-instagram  { top: 69%; left: 19%; }
   .i-contact    { top: 75%; left: 59%; }
 
-  /* Icônes de droite : ancrées à droite pour ne jamais déborder sur mobile */
   .i-news       { top: 39%; right: 4%; }
   .i-archive    { top: 51%; right: 12%; }
   .i-gallery    { top: 83%; right: 4%; }
@@ -292,14 +364,12 @@ dialog.mac-window::backdrop {
   to   { opacity: 1; }
 }
 
-/* tailles variées selon la fenêtre */
 #win-cv           { width: min(780px, 92vw); }
 #win-news         { width: min(560px, 92vw); }
 #win-archive      { width: min(680px, 92vw); }
 #win-projects-list{ width: min(940px, 92vw); }
 #win-contact      { width: min(420px, 92vw); }
 
-/* fenêtres à média : elles s'adaptent au format de la vidéo / des images */
 #win-gif,
 #win-flag,
 #win-gallery,
@@ -308,7 +378,6 @@ dialog.mac-window::backdrop {
   max-width: min(92vw, 860px);
 }
 
-/* barre de titre translucide type macOS */
 .titlebar {
   flex: 0 0 auto;
   height: 38px;
@@ -365,7 +434,6 @@ dialog.mac-window::backdrop {
   letter-spacing: -.01em;
 }
 
-  /* contenu type "About me" */
   .about-grid {
     display: grid;
     grid-template-columns: 180px 1fr;
@@ -391,7 +459,6 @@ dialog.mac-window::backdrop {
   .about-grid a:hover { text-decoration: underline; }
   .about-grid a:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; border-radius: 4px; }
 
-  /* grille de projets / expérimentations */
   .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -431,7 +498,6 @@ dialog.mac-window::backdrop {
     letter-spacing: -.005em;
   }
 
-  /* cartes cliquables de la liste de projets */
   .proj-card {
     display: flex;
     flex-direction: column;
@@ -532,6 +598,8 @@ dialog.mac-window::backdrop {
     .about-grid { grid-template-columns: 1fr; gap: 20px; }
     .win-body { padding: 24px 20px 32px; }
     .titlebar { padding: 0 12px; }
+    .menus { display: none; }          /* barre allégée sur mobile */
+    #clock { font-size: 11px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -554,6 +622,72 @@ dialog.mac-window::backdrop {
   <div class="window">
     <div class="menubar">
       <span class="brand">Super.mystik.no_corp</span>
+
+      <nav class="menus" aria-label="Menu principal">
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">File</button>
+          <div class="menu-panel" role="menu">
+            <button type="button" role="menuitem" data-open="win-cv">About me</button>
+            <button type="button" role="menuitem" data-open="win-projects-list">Projects</button>
+            <button type="button" role="menuitem" data-open="win-archive">Archive</button>
+            <button type="button" role="menuitem" data-open="win-contact">Contact</button>
+            <div class="sep" role="separator"></div>
+            <a role="menuitem" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">Instagram ↗</a>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">Edit</button>
+          <div class="menu-panel" role="menu">
+            <button type="button" role="menuitem" data-copy="theoaoudiagraphicorp@gmail.com">Copier l'email</button>
+            <button type="button" role="menuitem" data-copy="+33 7 49 54 67 75">Copier le téléphone</button>
+            <div class="sep" role="separator"></div>
+            <button type="button" role="menuitem" data-copy="https://www.instagram.com/super.mystik/">Copier le lien Instagram</button>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">View</button>
+          <div class="menu-panel" role="menu">
+            <button type="button" role="menuitem" data-theme-set="light">Thème clair</button>
+            <button type="button" role="menuitem" data-theme-set="dark">Thème sombre</button>
+            <div class="sep" role="separator"></div>
+            <button type="button" role="menuitem" data-fullscreen>Plein écran</button>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">Window</button>
+          <div class="menu-panel" role="menu">
+            <button type="button" role="menuitem" data-open="win-cv">About me</button>
+            <button type="button" role="menuitem" data-open="win-news">News</button>
+            <button type="button" role="menuitem" data-open="win-archive">Archive</button>
+            <button type="button" role="menuitem" data-open="win-projects-list">Projects</button>
+            <button type="button" role="menuitem" data-open="win-contact">Contact</button>
+            <button type="button" role="menuitem" data-open="win-gallery">Gallery</button>
+            <div class="sep" role="separator"></div>
+            <button type="button" role="menuitem" data-open="win-gif">tic_tac.gif</button>
+            <button type="button" role="menuitem" data-open="win-flag">SSS.bld</button>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">Go</button>
+          <div class="menu-panel" role="menu">
+            <a role="menuitem" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a role="menuitem" href="mailto:theoaoudiagraphicorp@gmail.com">Email ↗</a>
+          </div>
+        </div>
+
+        <div class="menu">
+          <button type="button" aria-haspopup="true" aria-expanded="false">Help</button>
+          <div class="menu-panel" role="menu">
+            <button type="button" role="menuitem" data-open="win-help">Raccourcis clavier</button>
+            <button type="button" role="menuitem" data-open="win-cv">À propos</button>
+          </div>
+        </div>
+      </nav>
+
       <span class="spacer"></span>
       <button id="theme-toggle" class="theme-btn" aria-label="Basculer le thème des fenêtres" aria-pressed="false" title="Thème clair / sombre">
         <span id="theme-icon" aria-hidden="true">◐</span>
@@ -799,16 +933,38 @@ dialog.mac-window::backdrop {
     </div>
   </dialog>
 
+  <!-- Fenêtre Aide -->
+  <dialog id="win-help" class="mac-window" aria-labelledby="t-help">
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-help">Aide</span>
+    </div>
+    <div class="win-body">
+      <div class="about-grid">
+        <h4>Raccourcis</h4>
+        <p>
+          <strong>Échap</strong> — fermer une fenêtre ou un menu<br>
+          <strong>Tab</strong> — naviguer entre les éléments
+        </p>
+        <h4>Navigation</h4>
+        <p>Clique sur une icône du bureau pour ouvrir une fenêtre, ou passe par la barre du haut.</p>
+      </div>
+    </div>
+  </dialog>
+
 <script>
 (function () {
   "use strict";
 
-  /* --- Splash en fondu (un seul timer, respecte reduced-motion) --- */
+  /* --- Splash en fondu --- */
   const splash = document.getElementById("splash");
   if (splash) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const delay = reduce ? 0 : 1200;
-    setTimeout(() => splash.classList.add("hidden"), delay);
+    setTimeout(() => splash.classList.add("hidden"), reduce ? 0 : 1200);
   }
 
   /* --- Horloge --- */
@@ -828,7 +984,7 @@ dialog.mac-window::backdrop {
   majHorloge();
   setInterval(majHorloge, 1000);
 
-  /* --- Thème clair / sombre des fenêtres modales --- */
+  /* --- Thème clair / sombre --- */
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
@@ -838,9 +994,8 @@ dialog.mac-window::backdrop {
     try { return localStorage.getItem("theme"); } catch { return null; }
   }
   function setStoredTheme(v) {
-    try { localStorage.setItem("theme", v); } catch { /* stockage indisponible : on ignore */ }
+    try { localStorage.setItem("theme", v); } catch {}
   }
-
   function isDark() {
     return root.dataset.theme === "dark" ||
       (!root.dataset.theme && darkQuery.matches);
@@ -849,7 +1004,6 @@ dialog.mac-window::backdrop {
     if (themeIcon) themeIcon.textContent = isDark() ? "🌙" : "☀️";
     if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark()));
   }
-
   const savedTheme = getStoredTheme();
   if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
   applyTheme();
@@ -863,6 +1017,36 @@ dialog.mac-window::backdrop {
   }
   darkQuery.addEventListener("change", () => {
     if (!getStoredTheme()) applyTheme();
+  });
+
+  /* --- Menus de la barre du haut --- */
+  const menuButtons = document.querySelectorAll(".menu > button");
+  const menuPanels = document.querySelectorAll(".menu-panel");
+
+  function closeAllMenus() {
+    menuButtons.forEach(b => b.setAttribute("aria-expanded", "false"));
+    menuPanels.forEach(p => p.classList.remove("open"));
+  }
+
+  menuButtons.forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const panel = btn.nextElementSibling;
+      const wasOpen = panel.classList.contains("open");
+      closeAllMenus();
+      if (!wasOpen) {
+        panel.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".menu")) closeAllMenus();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeAllMenus();
   });
 
   /* --- Données des projets --- */
@@ -939,6 +1123,7 @@ dialog.mac-window::backdrop {
   let lastTrigger = null;
   document.querySelectorAll("[data-open]").forEach(btn => {
     btn.addEventListener("click", () => {
+      closeAllMenus();
       const dlg = document.getElementById(btn.dataset.open);
       if (!dlg) return;
       lastTrigger = btn;
@@ -951,87 +1136,120 @@ dialog.mac-window::backdrop {
     });
   });
 
-  /* --- Clic sur une carte projet : ouvre le détail --- */
-  const projList = document.getElementById("win-projects-list");
-  const projDetail = document.getElementById("win-projects");
-  const projTitle = document.getElementById("proj-title");
-  const projBody = document.getElementById("proj-body");
+  /* --- Actions des menus : thème, copie, plein écran --- */
+   document.querySelectorAll("[data-theme-set]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      root.dataset.theme = btn.dataset.themeSet;
+      setStoredTheme(root.dataset.theme);
+      applyTheme();
+      closeAllMenus();
+    });
+  });
 
-  if (grid && projList && projDetail) {
+  /* --- Copie dans le presse-papiers --- */
+  async function copyText(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    const original = btn.textContent;
+    btn.textContent = "Copié ✓";
+    setTimeout(() => { btn.textContent = original; }, 1400);
+  }
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+  });
+
+  /* --- Plein écran --- */
+  document.querySelectorAll("[data-fullscreen]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      closeAllMenus();
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.();
+      } else {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
+    });
+  });
+
+  /* --- Fermeture des fenêtres --- */
+  document.querySelectorAll("dialog.mac-window").forEach(dlg => {
+    dlg.addEventListener("click", e => {
+      if (e.target === dlg) closeDialog(dlg); // clic sur le fond
+    });
+    dlg.querySelectorAll(".dot-close").forEach(btn => {
+      btn.addEventListener("click", () => closeDialog(dlg));
+    });
+    dlg.addEventListener("close", () => {
+      if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+    });
+  });
+
+  /* --- Détail projet --- */
+  const projBody = document.getElementById("proj-body");
+  const projTitle = document.getElementById("proj-title");
+  const winProj = document.getElementById("win-projects");
+  if (grid && projBody && winProj) {
     grid.addEventListener("click", e => {
       const card = e.target.closest(".proj-card");
       if (!card) return;
       const p = PROJECTS[card.dataset.project];
       if (!p) return;
       projTitle.textContent = p.title;
-
-      // Construction DOM (pas d'innerHTML avec des données)
-      projBody.textContent = "";
-      const about = document.createElement("div");
-      about.className = "about-grid";
-      const h1 = document.createElement("h4"); h1.textContent = p.title;
-      const d1 = document.createElement("p"); d1.textContent = p.date;
-      const h2 = document.createElement("h4"); h2.textContent = "Description";
-      const d2 = document.createElement("p"); d2.textContent = p.desc;
-      about.append(h1, d1, h2, d2);
-
-      const pg = document.createElement("div");
-      pg.className = "project-grid";
-      p.images.forEach((src, i) => {
-        const fig = document.createElement("figure");
+      projBody.innerHTML = "";
+      const p1 = document.createElement("p");
+      p1.className = "proj-date";
+      p1.textContent = p.date;
+      const p2 = document.createElement("p");
+      p2.textContent = p.desc;
+      const imgs = document.createElement("div");
+      imgs.className = "proj-images";
+      p.images.forEach(src => {
         const img = document.createElement("img");
         img.src = src;
-        img.alt = `${p.title} — visuel ${i + 1}`;
+        img.alt = `Image du projet ${p.title}`;
         img.loading = "lazy";
-        const cap = document.createElement("figcaption");
-        fig.append(img, cap);
-        pg.appendChild(fig);
+        imgs.appendChild(img);
       });
-
-      projBody.append(about, pg);
-      closeDialog(projList);
-      projDetail.showModal();
-      const focusable = projDetail.querySelector("button");
-      if (focusable) focusable.focus();
+      projBody.append(p1, p2, imgs);
+      winProj.showModal();
+      winProj.querySelector(".dot-close")?.focus();
     });
   }
 
-  /* --- Fermeture : clic sur le fond, pastille rouge, Échap --- */
-  document.querySelectorAll("dialog.mac-window").forEach(dlg => {
-    dlg.addEventListener("click", e => {
-      if (e.target === dlg) closeDialog(dlg);
-    });
-    dlg.addEventListener("cancel", e => {
+  /* --- Formulaire de contact --- */
+  const form = document.getElementById("contact-form");
+  const sent = document.getElementById("contact-sent");
+  if (form) {
+    form.addEventListener("submit", e => {
       e.preventDefault();
-      closeDialog(dlg);
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const subject = encodeURIComponent(`Contact portfolio — ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:theoaoudiagraphicorp@gmail.com?subject=${subject}&body=${body}`;
+      if (sent) sent.textContent = "Ton client mail s'ouvre…";
     });
-    const closeBtn = dlg.querySelector(".dot-close");
-    if (closeBtn) closeBtn.addEventListener("click", () => closeDialog(dlg));
-    dlg.addEventListener("close", () => {
-      dlg.querySelectorAll("video").forEach(v => { try { v.pause(); } catch {} });
-      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
-      lastTrigger = null;
-    });
+  }
+
+  /* --- Échap global : ferme menus puis fenêtre --- */
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    closeAllMenus();
+    const open = document.querySelector("dialog.mac-window[open]");
+    if (open) closeDialog(open);
   });
-
-  /* --- Formulaire de contact : ouvre le client mail pré-rempli --- */
-  const contactForm = document.getElementById("contact-form");
-  const contactSent = document.getElementById("contact-sent");
-  if (contactForm) {
-    contactForm.addEventListener("submit", e => {
-      e.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      const f = new FormData(contactForm);
-      const nom = String(f.get("name") || "").trim();
-      const mail = String(f.get("email") || "").trim();
-      const msg = String(f.get("message") || "").trim();
-      const sujet = `Contact portfolio — ${nom}`;
-      const corps = `${msg}\n\n—\n${nom}\n${mail}`;
-      const lien = `mailto:theoaoudiagraphicorp@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
-      window.location.href = lien;
-      if (contactSent) contactSent.textContent = "Ton application mail s'ouvre — il ne reste qu'à envoyer.";
-    });
-  }
 })();
 </script>
 </body>
