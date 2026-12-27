@@ -679,7 +679,6 @@ function isDark() {
 function applyTheme() {
   themeIcon.textContent = isDark() ? "◐" : "☀";
   themeBtn.setAttribute("aria-pressed", String(isDark()));
-}
 
 }
 const savedTheme = localStorage.getItem("theme");
