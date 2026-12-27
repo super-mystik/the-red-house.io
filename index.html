@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PORTFOLIOO</title>
+<title>Super.mystik — Portfolio</title>
+<meta name="description" content="Portfolio de Super.mystik — design graphique, 3D et expérimentations visuelles.">
+<meta property="og:title" content="Super.mystik — Portfolio">
+<meta property="og:description" content="Portfolio de Super.mystik — design graphique, 3D et expérimentations visuelles.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/LOGOS/cri.jpg">
 <link rel="icon" type="image/png" href="images/LOGOS/pxl_plumbob.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +17,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-  
     --titlebar-h: 44px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
@@ -211,12 +215,14 @@
     transition: transform .18s ease;
   }
   .icon:hover { transform: translateY(-4px) scale(1.04); }
+  .icon:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 8px; }
 
   .icon img {
     display: block;
     width: 82px;
     height: auto;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+    image-rendering: pixelated; /* garde le pixel-art net à l'agrandissement */
   }
   .icon span {
     display: block;
@@ -226,15 +232,18 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
   }
 
+  /* Icônes de gauche : positionnées par la gauche */
   .i-flag       { top: 27%; left: 21%; }
   .i-gif        { top: 21%; left: 61%; }
   .i-cv         { top: 41%; left: 47%; }
-  .i-news       { top: 39%; left: 87%; }
-  .i-archive    { top: 51%; left: 74%; }
   .i-projects   { top: 59%; left: 43%; }
   .i-instagram  { top: 69%; left: 19%; }
   .i-contact    { top: 75%; left: 59%; }
-  .i-gallery    { top: 83%; left: 86%; }
+
+  /* Icônes de droite : ancrées à droite pour ne jamais déborder sur mobile */
+  .i-news       { top: 39%; right: 4%; }
+  .i-archive    { top: 51%; right: 12%; }
+  .i-gallery    { top: 83%; right: 4%; }
 
   /* ---------- Fenêtres modales style macOS ---------- */
 dialog.mac-window {
@@ -313,21 +322,26 @@ dialog.mac-window::backdrop {
   border-bottom: 1px solid var(--modal-separator);
   user-select: none;
 }
-.dots { display: flex; gap: 8px; }
-.dots i { transition: background .15s ease; }
-.dots i {
+
+.dots { display: flex; gap: 8px; align-items: center; }
+.dot {
   width: 11px;
   height: 11px;
   border-radius: 50%;
   display: block;
+  border: 0;
+  padding: 0;
   box-shadow: inset 0 0 0 .5px rgba(0,0,0,.18);
 }
-.dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; transition: background .15s ease; }
-.dots i:nth-child(1):hover { background: #d93b34; }
-.dots i:nth-child(2) { background: var(--dot-yellow); }
-.dots i:nth-child(2):hover { background: #e0a82a; }
-.dots i:nth-child(3) { background: var(--dot-green); }
-.dots i:nth-child(3):hover { background: #22b23a; }
+.dot-close {
+  background: var(--dot-red);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.dot-close:hover { background: #d93b34; }
+.dot-close:focus-visible { outline: 2px solid var(--modal-heading); outline-offset: 2px; }
+.dot-min  { background: var(--dot-yellow); }
+.dot-zoom { background: var(--dot-green); }
 
 .titlebar .title {
   flex: 1;
@@ -375,6 +389,7 @@ dialog.mac-window::backdrop {
   .about-grid em { font-style: italic; color: var(--modal-text); }
   .about-grid a { color: #0071e3; text-decoration: none; }
   .about-grid a:hover { text-decoration: underline; }
+  .about-grid a:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; border-radius: 4px; }
 
   /* grille de projets / expérimentations */
   .project-grid {
@@ -394,18 +409,20 @@ dialog.mac-window::backdrop {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
-    background: var(--modal-img-bg)
+    background: var(--modal-img-bg);
     display: block;
-    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
     transition: transform .2s ease, box-shadow .2s ease;
   }
-  .project-grid img:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,.10), 0 18px 44px rgba(0,0,0,.18); }
-#win-projects .project-grid img {
-  aspect-ratio: auto;
-  object-fit: contain;
-  max-height: 60vh;
-}
+  .project-grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,.10), 0 18px 44px rgba(0,0,0,.18);
+  }
+  #win-projects .project-grid img {
+    aspect-ratio: auto;
+    object-fit: contain;
+    max-height: 60vh;
+  }
   .project-grid figcaption,
   .proj-card span {
     font-size: 12px;
@@ -429,6 +446,7 @@ dialog.mac-window::backdrop {
     transition: transform .18s ease;
   }
   .proj-card:hover { transform: translateY(-4px); }
+  .proj-card:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; border-radius: 16px; }
 
 .win-body video {
   display: block;
@@ -441,6 +459,70 @@ dialog.mac-window::backdrop {
   background: #000;
   box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
 }
+
+/* ---------- Formulaire de contact ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--modal-muted);
+}
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -.01em;
+  color: var(--modal-text);
+  background: var(--modal-img-bg);
+  border: 1px solid var(--modal-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--modal-muted); opacity: .75; }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0,113,227,.22);
+}
+.contact-form button[type="submit"] {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #0071e3;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.contact-form button[type="submit"]:hover { background: #0077ed; }
+.contact-form button[type="submit"]:active { transform: scale(.98); }
+.contact-form button[type="submit"]:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+.contact-form .hint,
+.contact-form .sent {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--modal-muted);
+}
+.contact-form .sent:empty { display: none; }
+.contact-form .sent { color: #1a8a3a; }
 
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
@@ -459,6 +541,9 @@ dialog.mac-window::backdrop {
       transition-duration: .01ms !important;
       scroll-behavior: auto !important;
     }
+    .icon:hover,
+    .proj-card:hover,
+    .project-grid img:hover { transform: none; }
   }
 </style>
 </head>
@@ -469,112 +554,133 @@ dialog.mac-window::backdrop {
   <div class="window">
     <div class="menubar">
       <span class="brand">Super.mystik.no_corp</span>
-      <span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Go</span><span>Help</span>
       <span class="spacer"></span>
       <button id="theme-toggle" class="theme-btn" aria-label="Basculer le thème des fenêtres" aria-pressed="false" title="Thème clair / sombre">
-        <span id="theme-icon">◐</span>
+        <span id="theme-icon" aria-hidden="true">◐</span>
       </button>
-      <span id="clock">Tuesday December 22</span>
+      <span id="clock"></span>
     </div>
 
     <div class="scene"></div>
 
     <div class="note">
       <strong>HELLO</strong>
-     Thanks for being where first //.// <br>
-     I will be happy if you like this style as well ! &lt;3
+      Merci d'être passé·e //.// <br>
+      J'espère que ce style te plaira aussi ! &lt;3
     </div>
 
-    <div class="avatar"></div>
+    <div class="avatar" role="img" aria-label="Avatar de Super.mystik"></div>
 
-    <button class="icon i-gif" data-open="win-gif" aria-label="Ouvrir tic_tac.gif">
+    <button class="icon i-gif" data-open="win-gif" aria-label="tic_tac.gif ↗">
       <img src="images/LOGOS/pxl_horloge.png" alt="">
       <span>tic_tac.gif ↗</span>
     </button>
-    <button class="icon i-flag" data-open="win-flag" aria-label="Ouvrir SSS.bld">
+    <button class="icon i-flag" data-open="win-flag" aria-label="SSS.bld">
       <img src="images/LOGOS/pxl_plumbob.png" alt="">
       <span>SSS.bld</span>
     </button>
-    <button class="icon i-cv" data-open="win-cv" aria-label="Ouvrir CV_2000">
+    <button class="icon i-cv" data-open="win-cv" aria-label="CV_2000 ↗">
       <img src="images/LOGOS/pxl_ordi.png" alt="">
       <span>CV_2000 ↗</span>
     </button>
-    <button class="icon i-news" data-open="win-news" aria-label="Ouvrir News">
+    <button class="icon i-news" data-open="win-news" aria-label="News">
       <img src="images/LOGOS/pxl_boom.png" alt="">
       <span>News</span>
     </button>
-    <button class="icon i-archive" data-open="win-archive" aria-label="Ouvrir Archive">
-      <img src="images/LOGOS/plx_boite.png" alt="">
+    <button class="icon i-archive" data-open="win-archive" aria-label="Archive">
+      <img src="images/LOGOS/pxl_boite.png" alt="">
       <span>Archive</span>
     </button>
-    <button class="icon i-projects" data-open="win-projects-list" aria-label="Ouvrir Projects">
-      <img src="images/LOGOS/plx_trombone.png" alt="">
+    <button class="icon i-projects" data-open="win-projects-list" aria-label="Projects">
+      <img src="images/LOGOS/pxl_trombone.png" alt="">
       <span>Projects</span>
     </button>
-    <a class="icon i-instagram" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener" aria-label="Ouvrir Instagram">
+    <a class="icon i-instagram" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener" aria-label="Instagram ↗">
       <img src="images/LOGOS/pxl_web.png" alt="">
       <span>Instagram ↗</span>
     </a>
-    <button class="icon i-contact" data-open="win-contact" aria-label="Ouvrir Contact">
+    <button class="icon i-contact" data-open="win-contact" aria-label="Contact">
       <img src="images/LOGOS/pxl_tel.png" alt="">
       <span>Contact</span>
     </button>
-    <button class="icon i-gallery" data-open="win-gallery" aria-label="Ouvrir Gallery">
+    <button class="icon i-gallery" data-open="win-gallery" aria-label="Gallery ↗">
       <img src="images/LOGOS/pxl_gallery.png" alt="">
       <span>Gallery ↗</span>
     </button>
   </div>
 
   <!-- Fenêtre GIF -->
-  <dialog id="win-gif" class="mac-window">
+  <dialog id="win-gif" class="mac-window" aria-labelledby="t-gif">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">tic_tac.gif</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-gif">tic_tac.gif</span>
     </div>
     <div class="win-body">
-      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
+      <!-- TODO: convertir turn.tic_tac.mov en .mp4 (H.264) pour compatibilité Firefox -->
+      <video src="videos/GIFS/turn.tic_tac.mov" loop muted playsinline preload="none"></video>
     </div>
   </dialog>
 
   <!-- Fenêtre Flag -->
-  <dialog id="win-flag" class="mac-window">
+  <dialog id="win-flag" class="mac-window" aria-labelledby="t-flag">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">SSS.bld</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-flag">SSS.bld</span>
     </div>
     <div class="win-body">
-      <video src="videos/BLENDER/01.mp4" autoplay loop muted playsinline></video>
+      <video src="videos/BLENDER/01.mp4" loop muted playsinline preload="none"></video>
     </div>
   </dialog>
 
   <!-- Fenêtre Gallery -->
-  <dialog id="win-gallery" class="mac-window">
+  <dialog id="win-gallery" class="mac-window" aria-labelledby="t-gallery">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Gallery</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-gallery">Gallery</span>
     </div>
     <div class="win-body">
-      <video src="videos/GIFS/turn.tic_tac.mov" autoplay loop muted playsinline></video>
+      <!-- TODO: remplacer par une vraie grille d'images (ne pas dupliquer tic_tac.gif) -->
+      <div class="project-grid">
+        <figure><img src="images/LOGOS/ordi png1.png" alt="Visuel de la galerie" loading="lazy"><figcaption>Visuel 1</figcaption></figure>
+        <figure><img src="images/LOGOS/ordi png1.png" alt="Visuel de la galerie" loading="lazy"><figcaption>Visuel 2</figcaption></figure>
+      </div>
     </div>
   </dialog>
 
   <!-- Fenêtre About / CV -->
-  <dialog id="win-cv" class="mac-window">
+  <dialog id="win-cv" class="mac-window" aria-labelledby="t-cv">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">About me</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-cv">About me</span>
     </div>
     <div class="win-body">
       <div class="about-grid">
         <h4>Contact</h4>
         <p>
-          Charles roy 20 street<br>
+          Charles Roy, 20 street<br>
           Nevers city, 58000, FRANCE<br>
           +33 7 49 54 67 75<br><br>
           <a href="mailto:theoaoudiagraphicorp@gmail.com">theoaoudiagraphicorp@gmail.com</a><br>
           @super.mystik
         </p>
 
+        <!-- TODO: remplacer le Lorem Ipsum par une vraie bio -->
         <h4>Bio</h4>
         <p>
           Cargo® Portfolio is a dolor sit amet, consectetur adipiscing elit.
@@ -603,10 +709,14 @@ dialog.mac-window::backdrop {
   </dialog>
 
   <!-- Fenêtre News -->
-  <dialog id="win-news" class="mac-window">
+  <dialog id="win-news" class="mac-window" aria-labelledby="t-news">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">News</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-news">News</span>
     </div>
     <div class="win-body">
       <div class="about-grid">
@@ -619,21 +729,29 @@ dialog.mac-window::backdrop {
   </dialog>
 
   <!-- Fenêtre Archive -->
-  <dialog id="win-archive" class="mac-window">
+  <dialog id="win-archive" class="mac-window" aria-labelledby="t-archive">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Archive</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-archive">Archive</span>
     </div>
     <div class="win-body">
-      <p style="font-size:15px;color:var(--modal-muted);">Archiive — contenu à venir.</p>
+      <p style="font-size:15px;color:var(--modal-muted);">Archive — contenu à venir.</p>
     </div>
   </dialog>
 
   <!-- Fenêtre liste des projets -->
-  <dialog id="win-projects-list" class="mac-window">
+  <dialog id="win-projects-list" class="mac-window" aria-labelledby="t-projects-list">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Projects</span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-projects-list">Projects</span>
     </div>
     <div class="win-body">
       <div class="project-grid" id="proj-grid"></div>
@@ -641,213 +759,280 @@ dialog.mac-window::backdrop {
   </dialog>
 
   <!-- Fenêtre détail projet (remplie par le JS) -->
-  <dialog id="win-projects" class="mac-window">
+  <dialog id="win-projects" class="mac-window" aria-labelledby="proj-title">
     <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
       <span class="title" id="proj-title">Selected Work</span>
     </div>
     <div class="win-body" id="proj-body"></div>
   </dialog>
 
-<!-- Fenêtre Contact -->
-<dialog id="win-contact" class="mac-window">
-  <div class="titlebar">
-    <span class="dots"><i></i><i></i><i></i></span>
-    <span class="title">Contact</span>
-  </div>
-  <div class="win-body">
-    <form class="contact-form" id="contact-form">
-      <label>
-        <input type="text" name="name" required autocomplete="name" placeholder="Ton nom">
-      </label>
-      <label>
-        <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.com">
-      </label> 
-      <label> <br> Message
-        <textarea name="message" required placeholder="Dis-moi ce que tu as en tête…"></textarea>
-      </label>
-      <button type="submit">Envoyer le message</button>
-      <p class="hint">Ça ouvre ton application mail avec le message pré-rempli — il ne reste qu'à cliquer sur Envoyer.</p>
-      <p class="sent" id="contact-sent" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</dialog>
+  <!-- Fenêtre Contact -->
+  <dialog id="win-contact" class="mac-window" aria-labelledby="t-contact">
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-contact">Contact</span>
+    </div>
+    <div class="win-body">
+      <form class="contact-form" id="contact-form" novalidate>
+        <label for="cf-name">Nom
+          <input id="cf-name" type="text" name="name" required autocomplete="name" placeholder="Ton nom">
+        </label>
+        <label for="cf-email">Email
+          <input id="cf-email" type="email" name="email" required autocomplete="email" placeholder="toi@exemple.com">
+        </label>
+        <label for="cf-message">Message
+          <textarea id="cf-message" name="message" required placeholder="Dis-moi ce que tu as en tête…"></textarea>
+        </label>
+        <button type="submit">Envoyer le message</button>
+        <p class="hint">Ça ouvre ton application mail avec le message pré-rempli — il ne reste qu'à cliquer sur Envoyer.</p>
+        <p class="sent" id="contact-sent" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
 
 <script>
- setTimeout(() => document.getElementById("splash").classList.add("hidden"), 1200);
-/* --- Horloge --- */
-const fmtClock = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Europe/Paris",
-  weekday: "long", month: "long", day: "numeric",
-  hour: "numeric", minute: "2-digit", hour12: true
-});
-function majHorloge() {
-  const p = fmtClock.formatToParts(new Date());
-  const g = t => p.find(x => x.type === t).value;
-  document.getElementById("clock").textContent =
-    `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
-}
-majHorloge();
-setInterval(majHorloge, 1000);
+(function () {
+  "use strict";
 
-/* --- Splash en fondu --- */
-document.addEventListener("DOMContentLoaded", () => {
+  /* --- Splash en fondu (un seul timer, respecte reduced-motion) --- */
   const splash = document.getElementById("splash");
-  setTimeout(() => splash.classList.add("hidden"), 1200);
-});
+  if (splash) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const delay = reduce ? 0 : 1200;
+    setTimeout(() => splash.classList.add("hidden"), delay);
+  }
 
-/* --- Thème clair / sombre des fenêtres modales --- */
-const root = document.documentElement;
-const themeBtn = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
-const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+  /* --- Horloge --- */
+  const fmtClock = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: "Europe/Paris",
+    weekday: "long", month: "long", day: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+  const clockEl = document.getElementById("clock");
+  function majHorloge() {
+    if (!clockEl) return;
+    const p = fmtClock.formatToParts(new Date());
+    const g = t => p.find(x => x.type === t).value;
+    const txt = `${g("weekday")} ${g("day")} ${g("month")} ${g("hour")}:${g("minute")}`;
+    clockEl.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+  }
+  majHorloge();
+  setInterval(majHorloge, 1000);
 
-function isDark() {
-  return root.dataset.theme === "dark" ||
-    (!root.dataset.theme && darkQuery.matches);
-}
-function applyTheme() {
-  themeIcon.textContent = isDark() ? "◐" : "☀";
-  themeBtn.setAttribute("aria-pressed", String(isDark()));
+  /* --- Thème clair / sombre des fenêtres modales --- */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+  const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
-}
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
-applyTheme();
+  function getStoredTheme() {
+    try { return localStorage.getItem("theme"); } catch { return null; }
+  }
+  function setStoredTheme(v) {
+    try { localStorage.setItem("theme", v); } catch { /* stockage indisponible : on ignore */ }
+  }
 
-themeBtn.addEventListener("click", () => {
-  root.dataset.theme = isDark() ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
+  function isDark() {
+    return root.dataset.theme === "dark" ||
+      (!root.dataset.theme && darkQuery.matches);
+  }
+  function applyTheme() {
+    if (themeIcon) themeIcon.textContent = isDark() ? "🌙" : "☀️";
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark()));
+  }
+
+  const savedTheme = getStoredTheme();
+  if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme;
   applyTheme();
-});
-darkQuery.addEventListener("change", () => {
-  if (!localStorage.getItem("theme")) applyTheme();
-});
 
-/* --- Données des projets --- */
-const PROJECTS = {
-  1: {
-    title: "Project Name",
-    date: "March 2047",
-    desc: "Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
-    images: [
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png"
-    ]
-  },
-  2: {
-    title: "Project Two",
-    date: "June 2046",
-    desc: "Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
-    images: [
-      "images/LOGOS/ordi png1.png",
-      "images/LOGOS/ordi png1.png"
-    ]
-  },
-  3: {
-    title: "Project Three",
-    date: "January 2045",
-    desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
-    images: [
-      "images/LOGOS/ordi png1.png"
-    ]
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      root.dataset.theme = isDark() ? "light" : "dark";
+      setStoredTheme(root.dataset.theme);
+      applyTheme();
+    });
   }
-};
+  darkQuery.addEventListener("change", () => {
+    if (!getStoredTheme()) applyTheme();
+  });
 
-/* --- Construction de la grille de projets --- */
-const grid = document.getElementById("proj-grid");
-Object.entries(PROJECTS).forEach(([id, p]) => {
-  const btn = document.createElement("button");
-  btn.className = "proj-card";
-  btn.dataset.project = id;
-  btn.innerHTML = `<img src="${p.images[0]}" alt=""><span>${p.title}</span>`;
-  grid.appendChild(btn);
-});
+  /* --- Données des projets --- */
+  const PROJECTS = {
+    1: {
+      title: "Project Name",
+      date: "March 2047",
+      desc: "Praesent bibendum a elit non efficitur. Etiam et velit vitae quam aliquet fermentum. Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
+      images: [
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png"
+      ]
+    },
+    2: {
+      title: "Project Two",
+      date: "June 2046",
+      desc: "Quisque sit amet nulla dictum, cursus erat a, tempus est. Sed laoreet, magna eget mattis tincidunt.",
+      images: [
+        "images/LOGOS/ordi png1.png",
+        "images/LOGOS/ordi png1.png"
+      ]
+    },
+    3: {
+      title: "Project Three",
+      date: "January 2045",
+      desc: "Sed laoreet, magna eget mattis tincidunt. Praesent bibendum a elit non efficitur.",
+      images: [
+        "images/LOGOS/ordi png1.png"
+      ]
+    }
+  };
 
-/* --- Fermeture animée des fenêtres --- */
-function closeDialog(dlg) {
-  if (!dlg.open || dlg.classList.contains("closing")) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    dlg.close();
-    return;
+  /* --- Construction de la grille de projets --- */
+  const grid = document.getElementById("proj-grid");
+  if (grid) {
+    Object.entries(PROJECTS).forEach(([id, p]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "proj-card";
+      btn.dataset.project = id;
+      btn.setAttribute("aria-label", `Voir le projet ${p.title}`);
+      const img = document.createElement("img");
+      img.src = p.images[0];
+      img.alt = `Aperçu du projet ${p.title}`;
+      img.loading = "lazy";
+      const span = document.createElement("span");
+      span.textContent = p.title;
+      btn.append(img, span);
+      grid.appendChild(btn);
+    });
   }
-  dlg.classList.add("closing");
-  dlg.addEventListener("animationend", function handler() {
-    dlg.classList.remove("closing");
-    dlg.close();
-    dlg.removeEventListener("animationend", handler);
-  }, { once: true });
-}
 
-/* --- Ouverture des fenêtres --- */
-document.querySelectorAll("[data-open]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const dlg = document.getElementById(btn.dataset.open);
-    if (!dlg) return;
-    dlg.showModal();
-    dlg.querySelectorAll("video").forEach(v => {
-      v.currentTime = 0;
-      v.play().catch(() => {});
+  /* --- Fermeture animée des fenêtres --- */
+  function closeDialog(dlg) {
+    if (!dlg || !dlg.open || dlg.classList.contains("closing")) return;
+    dlg.querySelectorAll("video").forEach(v => { try { v.pause(); } catch {} });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dlg.close();
+      return;
+    }
+    dlg.classList.add("closing");
+    dlg.addEventListener("animationend", function handler() {
+      dlg.classList.remove("closing");
+      dlg.close();
+      dlg.removeEventListener("animationend", handler);
+    }, { once: true });
+  }
+
+  /* --- Ouverture des fenêtres + retour du focus --- */
+  let lastTrigger = null;
+  document.querySelectorAll("[data-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dlg = document.getElementById(btn.dataset.open);
+      if (!dlg) return;
+      lastTrigger = btn;
+      dlg.showModal();
+      dlg.querySelectorAll("video").forEach(v => {
+        try { v.currentTime = 0; v.play().catch(() => {}); } catch {}
+      });
+      const focusable = dlg.querySelector("button, a, input, textarea, [tabindex]");
+      if (focusable) focusable.focus();
     });
   });
-});
 
-/* --- Clic sur une carte projet : ouvre le détail --- */
-const projList = document.getElementById("win-projects-list");
-const projDetail = document.getElementById("win-projects");
-const projTitle = document.getElementById("proj-title");
-const projBody = document.getElementById("proj-body");
+  /* --- Clic sur une carte projet : ouvre le détail --- */
+  const projList = document.getElementById("win-projects-list");
+  const projDetail = document.getElementById("win-projects");
+  const projTitle = document.getElementById("proj-title");
+  const projBody = document.getElementById("proj-body");
 
-grid.addEventListener("click", e => {
-  const card = e.target.closest(".proj-card");
-  if (!card) return;
-  const p = PROJECTS[card.dataset.project];
-  projTitle.textContent = p.title;
-  projBody.innerHTML = `
-    <div class="about-grid">
-      <h4>${p.title}</h4>
-      <p>${p.date}</p>
-      <h4>Description</h4>
-      <p>${p.desc}</p>
-    </div>
-    <div class="project-grid">
-      ${p.images.map(src => `<figure><img src="${src}" alt=""><figcaption></figcaption></figure>`).join("")}
-    </div>
-  `;
-  closeDialog(projList);
-  projDetail.showModal();
-});
+  if (grid && projList && projDetail) {
+    grid.addEventListener("click", e => {
+      const card = e.target.closest(".proj-card");
+      if (!card) return;
+      const p = PROJECTS[card.dataset.project];
+      if (!p) return;
+      projTitle.textContent = p.title;
 
-/* --- Fermeture au clic sur le fond + pastille rouge --- */
-document.querySelectorAll("dialog.mac-window").forEach(dlg => {
-  dlg.addEventListener("click", e => {
-    if (e.target === dlg) closeDialog(dlg);
+      // Construction DOM (pas d'innerHTML avec des données)
+      projBody.textContent = "";
+      const about = document.createElement("div");
+      about.className = "about-grid";
+      const h1 = document.createElement("h4"); h1.textContent = p.title;
+      const d1 = document.createElement("p"); d1.textContent = p.date;
+      const h2 = document.createElement("h4"); h2.textContent = "Description";
+      const d2 = document.createElement("p"); d2.textContent = p.desc;
+      about.append(h1, d1, h2, d2);
+
+      const pg = document.createElement("div");
+      pg.className = "project-grid";
+      p.images.forEach((src, i) => {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${p.title} — visuel ${i + 1}`;
+        img.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        fig.append(img, cap);
+        pg.appendChild(fig);
+      });
+
+      projBody.append(about, pg);
+      closeDialog(projList);
+      projDetail.showModal();
+      const focusable = projDetail.querySelector("button");
+      if (focusable) focusable.focus();
+    });
+  }
+
+  /* --- Fermeture : clic sur le fond, pastille rouge, Échap --- */
+  document.querySelectorAll("dialog.mac-window").forEach(dlg => {
+    dlg.addEventListener("click", e => {
+      if (e.target === dlg) closeDialog(dlg);
+    });
+    dlg.addEventListener("cancel", e => {
+      e.preventDefault();
+      closeDialog(dlg);
+    });
+    const closeBtn = dlg.querySelector(".dot-close");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeDialog(dlg));
+    dlg.addEventListener("close", () => {
+      dlg.querySelectorAll("video").forEach(v => { try { v.pause(); } catch {} });
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      lastTrigger = null;
+    });
   });
-  const red = dlg.querySelector(".dots i");
-  if (red) red.addEventListener("click", () => closeDialog(dlg));
-});
 
- /* --- Formulaire de contact : ouvre le client mail pré-rempli --- */
-const contactForm = document.getElementById("contact-form");
-const contactSent = document.getElementById("contact-sent");
-if (contactForm) {
-  contactForm.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = new FormData(contactForm);
-    const nom = String(f.get("name") || "").trim();
-    const mail = String(f.get("email") || "").trim();
-    const msg = String(f.get("message") || "").trim();
-    const sujet = `Contact portfolio — ${nom}`;
-    const corps = `${msg}\n\n—\n${nom}\n${mail}`;
-    const lien = `mailto:theoaoudiagraphicorp@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
-    window.location.href = lien;
-    contactSent.textContent = "Ton application mail s'ouvre — il ne reste qu'à envoyer.";
-  });
-}
+  /* --- Formulaire de contact : ouvre le client mail pré-rempli --- */
+  const contactForm = document.getElementById("contact-form");
+  const contactSent = document.getElementById("contact-sent");
+  if (contactForm) {
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const f = new FormData(contactForm);
+      const nom = String(f.get("name") || "").trim();
+      const mail = String(f.get("email") || "").trim();
+      const msg = String(f.get("message") || "").trim();
+      const sujet = `Contact portfolio — ${nom}`;
+      const corps = `${msg}\n\n—\n${nom}\n${mail}`;
+      const lien = `mailto:theoaoudiagraphicorp@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+      window.location.href = lien;
+      if (contactSent) contactSent.textContent = "Ton application mail s'ouvre — il ne reste qu'à envoyer.";
+    });
+  }
+})();
 </script>
 </body>
 </html>
