@@ -13,8 +13,8 @@
 
   :root {
     --win-bg: #ffffff;
-    --win-radius: 16px;
-    --titlebar-h: 40px;
+    --win-radius: 22px;
+    --titlebar-h: 44px;
     --dot-red: #ff5f57;
     --dot-yellow: #febc2e;
     --dot-green: #28c840;
@@ -307,7 +307,7 @@
   #win-projects     { width: min(940px, 92vw); }
   #win-projects-list{ width: min(940px, 92vw); }
   #win-contact      { width: min(420px, 92vw); }
-  #win-gallery      { width: min(620px, 92vw); }
+  #win-gallery      { width: min(680px, 92vw); }
 
   /* vidéo SSS plein cadre */
   #win-flag .win-body {
@@ -547,15 +547,14 @@
   }
 
   /* ============================================================
-     AJOUT 1 — BOUTON DARK MODE DANS LA MENUBAR
+     AJOUT 1 — BOUTON DARK MODE (discret, style macOS)
      ============================================================ */
   .theme-toggle {
-    margin-left: 6px;
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 0;
-    background: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.16);
     color: #f2f2f2;
     font-size: 11px;
     line-height: 1;
@@ -565,328 +564,285 @@
     justify-content: center;
     transition: background .15s ease, transform .15s ease;
   }
-  .theme-toggle:hover { background: rgba(255,255,255,.26); transform: scale(1.1); }
+  .theme-toggle:hover { background: rgba(255,255,255,.28); transform: scale(1.08); }
 
   /* ============================================================
-     AJOUT 2 — DARK MODE DES FENÊTRES
+     AJOUT 2 — DARK MODE DES FENÊTRES (verre sombre macOS)
      ============================================================ */
   body.dark .titlebar {
-    background: rgba(40,40,40,.82);
+    background: rgba(40,40,40,.78);
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
   body.dark .titlebar .title { color: #e8e8e8; }
-  body.dark .dots i { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.15); }
   body.dark .dots i { color: rgba(255,255,255,.55); }
 
   body.dark .theme-swiss { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #ff5a4f; }
   body.dark .theme-swiss .about-grid h4 { border-top-color: #f0f0f0; }
   body.dark .theme-swiss .about-grid p,
   body.dark .theme-swiss .about-grid li { color: #f0f0f0; }
-  body.dark .theme-swiss .titlebar { background: rgba(30,30,30,.85); }
+  body.dark .theme-swiss .titlebar { background: rgba(30,30,30,.82); }
   body.dark .theme-swiss .title { color: #f0f0f0; }
 
   body.dark .theme-tabloid { --bg: #141414; --fg: #f0f0f0; --accent: #ff4d5e; }
   body.dark .theme-tabloid .about-grid p { color: #f0f0f0; }
-  body.dark .theme-tabloid .titlebar { background: rgba(20,20,20,.88); }
+  body.dark .theme-tabloid .titlebar { background: rgba(20,20,20,.86); }
   body.dark .theme-tabloid .title { color: #f0f0f0; }
 
   body.dark .theme-gallery { --bg: #1c1c1c; --fg: #f0f0f0; --accent: #f0f0f0; }
   body.dark .theme-gallery .proj-card span { color: #f0f0f0; }
   body.dark .theme-gallery .about-grid h4 { color: #f0f0f0; }
   body.dark .theme-gallery .about-grid p { color: #ccc; }
-  body.dark .theme-gallery .titlebar { background: rgba(28,28,28,.88); }
+  body.dark .theme-gallery .titlebar { background: rgba(28,28,28,.86); }
   body.dark .theme-gallery .title { color: #f0f0f0; }
 
   body.dark .theme-form { --bg: #1a1a1a; --fg: #f0f0f0; --accent: #f0f0f0; }
   body.dark .theme-form .win-body a { color: #f0f0f0; border-bottom-color: #f0f0f0; }
-  body.dark .theme-form .titlebar { background: rgba(26,26,26,.88); }
+  body.dark .theme-form .titlebar { background: rgba(26,26,26,.86); }
   body.dark .theme-form .title { color: #f0f0f0; }
 
   /* ============================================================
-     AJOUT 3 — GALLERY FAÇON iD MAGAZINE
+     AJOUT 3 — GALLERY FAÇON macOS PHOTOS
      ============================================================ */
   .theme-gallery-apple {
-    --bg: #0b0b0c;
-    --fg: #f5f5f7;
-    --accent: #ffffff;
+    --bg: #ffffff;
+    --fg: #1b1b1b;
+    --accent: #0a84ff;
     --pad: 0;
   }
   .theme-gallery-apple .win-body {
     padding: 0;
-    background: #0b0b0c;
-    color: #f5f5f7;
+    background: var(--bg);
+    color: var(--fg);
   }
   .theme-gallery-apple .titlebar {
-    background: rgba(28,28,30,.82);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(246,246,246,.78);
+    border-bottom: 1px solid rgba(0,0,0,.08);
   }
-  .theme-gallery-apple .title { color: #f5f5f7; }
+  .theme-gallery-apple .title { color: #333; }
 
   .gal-head {
-    padding: 34px 40px 22px;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-  .gal-kicker {
-    font-size: 11px;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: #8e8e93;
-    margin-bottom: 10px;
+    padding: 28px 32px 18px;
   }
   .gal-title {
-    font-size: clamp(34px, 6vw, 64px);
+    font-size: 28px;
     font-weight: 700;
-    letter-spacing: -.03em;
-    line-height: .95;
-    color: #fff;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: #1b1b1b;
   }
   .gal-sub {
-    margin-top: 12px;
+    margin-top: 6px;
     font-size: 13px;
-    color: #a1a1a6;
+    color: #6b6b6b;
     max-width: 46ch;
   }
   .gal-grid {
-    columns: 3 260px;
-    column-gap: 10px;
-    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    padding: 0 32px 32px;
   }
   .gal-item {
     position: relative;
-    break-inside: avoid;
-    margin-bottom: 10px;
-    border-radius: 14px;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
     overflow: hidden;
-    background: #1c1c1e;
+    background: #f0f0f0;
     cursor: pointer;
-    transform: translateZ(0);
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
   }
   .gal-item img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
-    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s ease;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s ease;
   }
   .gal-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.18);
   }
-  .gal-item:hover img { transform: scale(1.06); filter: brightness(.82); }
+  .gal-item:hover img { transform: scale(1.05); filter: brightness(.92); }
   .gal-item::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75));
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
     opacity: 0;
-    transition: opacity .35s ease;
+    transition: opacity .3s ease;
     pointer-events: none;
   }
   .gal-item:hover::after { opacity: 1; }
   .gal-meta {
     position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
     z-index: 2;
     opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .35s ease, transform .35s ease;
+    transform: translateY(6px);
+    transition: opacity .3s ease, transform .3s ease;
     pointer-events: none;
   }
   .gal-item:hover .gal-meta { opacity: 1; transform: translateY(0); }
   .gal-meta strong {
     display: block;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     color: #fff;
-    letter-spacing: -.01em;
   }
   .gal-meta span {
     display: block;
-    margin-top: 3px;
-    font-size: 11px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.72);
-  }
-  .gal-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 2;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: rgba(0,0,0,.45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    margin-top: 2px;
     font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: #fff;
-    opacity: 0;
-    transition: opacity .35s ease;
+    letter-spacing: .04em;
+    color: rgba(255,255,255,.78);
   }
-  .gal-item:hover .gal-badge { opacity: 1; }
 
-  /* ============================================================
-     AJOUT 4 — PROJECTS FAÇON PUNK / ALT
-     ============================================================ */
-  .theme-punk {
-    --bg: #0d0d0d;
-    --fg: #f4f4f4;
-    --accent: #ff2d2d;
-    --pad: 0;
+  body.dark .theme-gallery-apple {
+    --bg: #1c1c1e;
+    --fg: #f5f5f7;
   }
-  .theme-punk .win-body {
-    padding: 0;
-    background: #0d0d0d;
-    color: #f4f4f4;
-  }
-  .theme-punk .titlebar {
-    background: rgba(20,20,20,.85);
+  body.dark .theme-gallery-apple .titlebar {
+    background: rgba(28,28,30,.82);
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
-  .theme-punk .title { color: #f4f4f4; }
+  body.dark .theme-gallery-apple .title { color: #f5f5f7; }
+  body.dark .gal-title { color: #f5f5f7; }
+  body.dark .gal-sub { color: #a1a1a6; }
+  body.dark .gal-item { background: #2c2c2e; }
+
+  /* ============================================================
+     AJOUT 4 — PROJECTS FAÇON macOS (sobre, arrondi)
+     ============================================================ */
+  .theme-macos {
+    --bg: #ffffff;
+    --fg: #1b1b1b;
+    --accent: #0a84ff;
+    --pad: 0;
+  }
+  .theme-macos .win-body {
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .theme-macos .titlebar {
+    background: rgba(246,246,246,.78);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+  }
+  .theme-macos .title { color: #333; }
 
   .pk-head {
-    padding: 32px 36px 20px;
-    border-bottom: 2px solid #f4f4f4;
-  }
-  .pk-kicker {
-    font-size: 10px;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+    padding: 28px 32px 18px;
   }
   .pk-title {
-    font-size: clamp(40px, 8vw, 84px);
-    font-weight: 900;
-    letter-spacing: -.04em;
-    line-height: .88;
-    text-transform: uppercase;
-    color: #f4f4f4;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: #1b1b1b;
+  }
+  .pk-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #6b6b6b;
   }
   .pk-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 22px;
-    padding: 26px 36px 40px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 18px;
+    padding: 0 32px 32px;
   }
-  .theme-punk .proj-card {
-    position: relative;
+  .theme-macos .proj-card {
     display: flex;
     flex-direction: column;
-    background: #151515;
-    border: 2px solid #f4f4f4;
+    gap: 10px;
+    background: none;
+    border: 0;
     padding: 0;
     cursor: pointer;
-    text-align: left;
-    color: inherit;
     font: inherit;
-    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease;
-    box-shadow: 6px 6px 0 var(--accent);
+    color: inherit;
+    text-align: left;
+    transition: transform .22s cubic-bezier(.2,.8,.2,1);
   }
-  .theme-punk .proj-card:nth-child(even) { box-shadow: 6px 6px 0 #f4f4f4; }
-  .theme-punk .proj-card:hover {
-    transform: translate(-3px, -3px) rotate(-.6deg);
-    box-shadow: 10px 10px 0 var(--accent);
-  }
-  .theme-punk .proj-card:nth-child(even):hover { box-shadow: 10px 10px 0 #f4f4f4; }
-  .theme-punk .proj-card img {
+  .theme-macos .proj-card:hover { transform: translateY(-3px); }
+  .theme-macos .proj-card img {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 0;
-    background: #222;
-    filter: contrast(1.05) saturate(1.05);
-    transition: filter .3s ease;
+    border-radius: 12px;
+    background: #f0f0f0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.10);
+    transition: box-shadow .22s ease;
   }
-  .theme-punk .proj-card:hover img { filter: contrast(1.15) saturate(1.15); }
-  .theme-punk .proj-card span {
-    display: block;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #f4f4f4;
-    border-top: 2px solid #f4f4f4;
-    background: #0d0d0d;
+  .theme-macos .proj-card:hover img {
+    box-shadow: 0 12px 28px rgba(0,0,0,.18);
   }
-  .theme-punk .proj-card::before {
-    content: attr(data-date);
-    position: absolute;
-    top: 10px;
-    right: -8px;
-    z-index: 2;
-    padding: 3px 8px;
-    background: var(--accent);
-    color: #0d0d0d;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    transform: rotate(3deg);
-    box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  .theme-macos .proj-card span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1b1b1b;
+    letter-spacing: -.01em;
+  }
+  .theme-macos .proj-card .pk-date {
+    font-size: 11px;
+    color: #8e8e93;
+    font-weight: 400;
   }
 
-  /* stickers */
- .theme-punk .proj-card .pk-sticker {
-    position: absolute;
-    bottom: 46px;
-    left: -10px;
-    z-index: 2;
-    padding: 4px 10px;
-    background: #f4f4f4;
-    color: #0d0d0d;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    transform: rotate(-4deg);
-    box-shadow: 0 2px 6px rgba(0,0,0,.4);
-  }
-
-  /* détail projet punk */
-  .theme-punk .about-grid {
-    padding: 28px 36px 0;
+  /* détail projet macOS */
+  .theme-macos .about-grid {
+    padding: 28px 32px 0;
     grid-template-columns: 140px 1fr;
     gap: 18px 28px;
   }
-  .theme-punk .about-grid h4 {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .18em;
+  .theme-macos .about-grid h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
     text-transform: uppercase;
-    color: var(--accent);
-    border-top: 2px solid #f4f4f4;
-    padding-top: 8px;
+    color: #8e8e93;
   }
-  .theme-punk .about-grid p {
+  .theme-macos .about-grid p {
     font-size: 13px;
     line-height: 1.6;
-    color: #d8d8d8;
+    color: #1b1b1b;
   }
-  .theme-punk .project-grid--detail {
+  .theme-macos .project-grid--detail {
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 24px 36px 40px;
+    gap: 8px;
+    padding: 24px 32px 32px;
     margin-top: 0;
   }
-  .theme-punk .project-grid--detail img {
-    border: 2px solid #f4f4f4;
+  .theme-macos .project-grid--detail img {
+    border-radius: 10px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    filter: contrast(1.05);
-    transition: transform .3s cubic-bezier(.2,.8,.2,1), filter .3s ease;
+    background: #f0f0f0;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
   }
-  .theme-punk .project-grid--detail figure:hover img {
-    transform: scale(1.03) rotate(-.8deg);
-    filter: contrast(1.15) saturate(1.1);
+  .theme-macos .project-grid--detail figure:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.16);
   }
+
+   body.dark .theme-macos {
+    --bg: #1c1c1e;
+    --fg: #f5f5f7;
+  }
+  body.dark .theme-macos .titlebar {
+    background: rgba(28,28,30,.82);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  body.dark .theme-macos .title { color: #f5f5f7; }
+  body.dark .pk-title { color: #f5f5f7; }
+  body.dark .pk-sub { color: #a1a1a6; }
+  body.dark .theme-macos .proj-card span { color: #f5f5f7; }
+  body.dark .theme-macos .proj-card img { background: #2c2c2e; }
+  body.dark .theme-macos .about-grid p { color: #f5f5f7; }
+  body.dark .theme-macos .about-grid h4 { color: #a1a1a6; }
 
   @media (max-width: 720px) {
     .window { aspect-ratio: 3 / 4; }
@@ -896,11 +852,11 @@
     .about-grid { grid-template-columns: 1fr; gap: 18px; }
     .win-body { padding: 20px 18px 28px; }
     .project-grid--detail { grid-template-columns: repeat(2, 1fr); }
-    .gal-head, .pk-head { padding: 24px 20px 16px; }
-    .gal-grid { columns: 2 140px; padding: 8px; }
-    .pk-grid { padding: 18px 20px 30px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .theme-punk .about-grid { padding: 20px 20px 0; }
-    .theme-punk .project-grid--detail { padding: 18px 20px 30px; }
+    .gal-head, .pk-head { padding: 22px 20px 14px; }
+    .gal-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; padding: 0 20px 24px; }
+    .pk-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 0 20px 24px; }
+    .theme-macos .about-grid { padding: 20px 20px 0; }
+    .theme-macos .project-grid--detail { padding: 18px 20px 24px; }
   }
 </style>
 </head>
@@ -1000,9 +956,8 @@
     </div>
     <div class="win-body">
       <div class="gal-head">
-        <div class="gal-kicker">Selected work</div>
         <h2 class="gal-title">Gallery</h2>
-        <p class="gal-sub">A collection of visuals, experiments and things I made. Hover to see more.</p>
+        <p class="gal-sub">Une sélection de visuels et d'expérimentations. Survole pour voir plus.</p>
       </div>
       <div class="gal-grid" id="gal-grid"></div>
     </div>
@@ -1080,22 +1035,22 @@
   </dialog>
 
   <!-- Fenêtre liste des projets -->
-  <dialog id="win-projects-list" class="mac-window theme-punk">
+  <dialog id="win-projects-list" class="mac-window theme-macos">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">Project</span>
+      <span class="title">Projects</span>
     </div>
     <div class="win-body">
       <div class="pk-head">
-        <div class="pk-kicker">Archive / 2023—2025</div>
         <h2 class="pk-title">Projects</h2>
+        <p class="pk-sub">2023 — 2025</p>
       </div>
       <div class="pk-grid" id="proj-grid"></div>
     </div>
   </dialog>
 
   <!-- Fenêtre détail projet -->
-  <dialog id="win-projects" class="mac-window theme-punk">
+  <dialog id="win-projects" class="mac-window theme-macos">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title" id="proj-title">Graphism</span>
@@ -1207,8 +1162,11 @@ Object.entries(PROJECTS).forEach(([id, p]) => {
   const btn = document.createElement("button");
   btn.className = "proj-card";
   btn.dataset.project = id;
-  btn.dataset.date = p.date;
-  btn.innerHTML = `<img src="${p.images[0]}" alt=""><span>${p.title}</span>`;
+  btn.innerHTML = `
+    <img src="${p.images[0]}" alt="">
+    <span>${p.title}</span>
+    <span class="pk-date">${p.date}</span>
+  `;
   grid.appendChild(btn);
 });
 
@@ -1226,7 +1184,6 @@ GALLERY.forEach(item => {
   const el = document.createElement("div");
   el.className = "gal-item";
   el.innerHTML = `
-    <span class="gal-badge">${item.tag}</span>
     <img src="${item.src}" alt="">
     <div class="gal-meta">
       <strong>${item.title}</strong>
