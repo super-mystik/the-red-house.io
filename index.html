@@ -36,7 +36,7 @@
     color: var(--text);
   }
 
-  /* ---------- Écran d'accueil (fondu, typo pixel) ---------- */
+  /* ---------- Écran d'accueil façon macOS ---------- */
   #splash {
     position: fixed;
     inset: 0;
@@ -45,22 +45,77 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    background: #111;
-    color: #fff;
-    font-family: "VT323", monospace;
-    font-size: 40px;
-    letter-spacing: 1px;
-    transition: opacity .9s ease, visibility .9s ease;
+    gap: 28px;
+    background: #000;
+    overflow: hidden;
+    transition: opacity .8s ease, visibility .8s ease, transform .8s ease;
   }
-  #splash small {
-    font-family: "VT323", monospace;
-    font-size: 16px;
-    letter-spacing: 3px;
-    opacity: .55;
-    text-transform: uppercase;
+
+  #splash::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,.10), transparent 55%),
+      radial-gradient(circle at 50% 55%, rgba(120,160,255,.08), transparent 60%);
+    filter: blur(40px);
+    animation: halo 6s ease-in-out infinite alternate;
   }
-  #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  @keyframes halo {
+    from { transform: scale(1);    opacity: .8; }
+    to   { transform: scale(1.08); opacity: 1; }
+  }
+
+  .boot-video {
+    position: relative;
+    width: min(360px, 60vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,.7),
+      0 0 0 1px rgba(255,255,255,.08),
+      inset 0 1px 0 rgba(255,255,255,.15);
+    animation: boot-pop .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .boot-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @keyframes boot-pop {
+    from { opacity: 0; transform: scale(.9); filter: blur(8px); }
+    to   { opacity: 1; transform: scale(1);  filter: blur(0); }
+  }
+
+  .boot-bar {
+    position: relative;
+    width: min(220px, 50vw);
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    overflow: hidden;
+  }
+  .boot-bar i {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    border-radius: inherit;
+    background: #fff;
+    animation: boot-fill 2.4s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  @keyframes boot-fill {
+    from { width: 0%; }
+    to   { width: 100%; }
+  }
+
+  #splash.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.04);
+  }
 
   /* ---------- Fenêtre principale ---------- */
   .window {
@@ -183,7 +238,7 @@
   .i-contact    { top: 75%; left: 59%; }
   .i-gallery    { top: 83%; left: 86%; }
 
-  /* ---------- Fenêtres modales style macOS récent ---------- */
+  /* ---------- Fenêtres modales style macOS ---------- */
   dialog.mac-window {
     display: none;
     border: none;
@@ -200,31 +255,48 @@
       0 0 0 1px rgba(0,0,0,.10),
       inset 0 1px 0 rgba(255,255,255,.6);
 
-    /* variables de thème par défaut = ton look actuel */
     --bg: #1C1C1C;
     --fg: #f2f2f2;
     --accent: #ffffff;
     --pad: 28px 32px 36px;
     --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
+
   dialog.mac-window[open] {
     display: flex;
     flex-direction: column;
     position: fixed;
     inset: 0;
     margin: auto;
-    animation: win-in .22s cubic-bezier(.2,.8,.2,1);
+    animation: win-in .28s cubic-bezier(.2,.8,.2,1) both;
   }
+
   @keyframes win-in {
-    from { opacity: 0; transform: scale(.96) translateY(8px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
+    from { opacity: 0; transform: scale(.92) translateY(12px); filter: blur(6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0);      filter: blur(0); }
+  }
+
+  dialog.mac-window.closing {
+    animation: win-out .2s cubic-bezier(.4,0,1,1) both;
+    pointer-events: none;
+  }
+
+  @keyframes win-out {
+    from { opacity: 1; transform: scale(1) translateY(0);     filter: blur(0); }
+    to   { opacity: 0; transform: scale(.94) translateY(8px); filter: blur(4px); }
   }
 
   dialog.mac-window::backdrop {
     background: rgba(0,0,0,.35);
     backdrop-filter: blur(0px) saturate(1.2);
     -webkit-backdrop-filter: blur(0px) saturate(1.2);
+    animation: backdrop-in .28s ease both;
   }
+  dialog.mac-window.closing::backdrop {
+    animation: backdrop-out .2s ease both;
+  }
+  @keyframes backdrop-in  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 
   /* tailles variées selon la fenêtre */
   #win-gif          { width: min(620px, 92vw); }
@@ -236,6 +308,19 @@
   #win-projects-list{ width: min(940px, 92vw); }
   #win-contact      { width: min(420px, 92vw); }
   #win-gallery      { width: min(620px, 92vw); }
+
+  /* vidéo SSS plein cadre */
+  #win-flag .win-body {
+    padding: 0;
+    display: flex;
+    background: #000;
+  }
+  #win-flag video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
   /* barre de titre translucide type macOS */
   .titlebar {
@@ -256,9 +341,24 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(0,0,0,.55);
     box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15);
   }
+  .dots i::before {
+    opacity: 0;
+    transition: opacity .12s ease;
+    line-height: 1;
+  }
+  .dots:hover i::before { opacity: 1; }
+  .dots i:nth-child(1)::before { content: "×"; }
+  .dots i:nth-child(2)::before { content: "−"; }
+  .dots i:nth-child(3)::before { content: "+"; }
+
   .dots i:nth-child(1) { background: var(--dot-red); cursor: pointer; transition: background .15s ease; }
   .dots i:nth-child(1):hover { background: #d93b34; }
   .dots i:nth-child(2) { background: var(--dot-yellow); }
@@ -273,7 +373,6 @@
     margin-right: 44px;
   }
 
-  /* corps de fenêtre : neutre, lit les variables du thème */
   .win-body {
     flex: 1 1 auto;
     overflow-y: auto;
@@ -289,33 +388,20 @@
     grid-template-columns: 180px 1fr;
     gap: 28px 40px;
   }
-  .about-grid h4 {
-    font-size: 13px;
-    font-weight: 600;
-    color: #222;
-  }
-  .about-grid p,
-  .about-grid li {
-    font-size: 13px;
-    line-height: 1.55;
-    color: #333;
-  }
+  .about-grid h4 { font-size: 13px; font-weight: 600; color: #222; }
+  .about-grid p, .about-grid li { font-size: 13px; line-height: 1.55; color: #333; }
   .about-grid ul { list-style: none; }
   .about-grid li + li { margin-top: 14px; }
   .about-grid em { font-style: italic; }
 
-  /* grille de projets / expérimentations */
+  /* grille de projets */
   .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 22px 18px;
     margin-top: 24px;
   }
-  .project-grid figure {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .project-grid figure { display: flex; flex-direction: column; gap: 8px; }
   .project-grid img {
     width: 100%;
     height: auto;
@@ -330,16 +416,12 @@
     text-align: center;
   }
 
-  /* grille du détail projet : 3 colonnes qui remplissent la largeur */
   .project-grid--detail {
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     margin-top: 24px;
   }
-  .project-grid--detail figure {
-    margin: 0;
-    gap: 0;
-  }
+  .project-grid--detail figure { margin: 0; gap: 0; }
   .project-grid--detail img {
     width: 100%;
     height: auto;
@@ -351,7 +433,6 @@
   }
   .project-grid--detail figcaption { display: none; }
 
-  /* cartes cliquables de la liste de projets */
   .proj-card {
     display: flex;
     flex-direction: column;
@@ -385,9 +466,8 @@
     background: #000;
   }
 
-  /* ---------- THÈMES (ne touchent jamais .mac-window / .titlebar / .dots) ---------- */
+  /* ---------- THÈMES ---------- */
 
-  /* CV — suisse, papier, filets */
   .theme-swiss {
     --bg: #f4f2ec; --fg: #111; --accent: #e63329;
     --pad: 40px 48px;
@@ -404,7 +484,6 @@
   .theme-swiss .titlebar { background: rgba(244,242,236,.82); }
   .theme-swiss .title { color: #111; }
 
-  /* News — tabloïd */
   .theme-tabloid {
     --bg: #fffdf7; --fg: #111; --accent: #c8102e;
     --pad: 32px 40px;
@@ -419,7 +498,6 @@
   .theme-tabloid .titlebar { background: rgba(255,253,247,.85); }
   .theme-tabloid .title { color: #111; }
 
-  /* Archive — index monospace */
   .theme-index {
     --bg: #0f0f0f; --fg: #d8d8d8; --accent: #6ee7b7;
     --pad: 24px 28px;
@@ -427,7 +505,6 @@
   }
   .theme-index .win-body { font-size: 12px; line-height: 1.8; }
 
-  /* Projects — galerie print */
   .theme-gallery {
     --bg: #ffffff; --fg: #111; --accent: #111;
     --pad: 36px 40px;
@@ -443,7 +520,6 @@
   .theme-gallery .titlebar { background: rgba(255,255,255,.85); }
   .theme-gallery .title { color: #111; }
 
-  /* Contact — formulaire administratif */
   .theme-form {
     --bg: #fafafa; --fg: #1b1b1b; --accent: #1b1b1b;
     --pad: 32px;
@@ -455,19 +531,16 @@
   .theme-form .titlebar { background: rgba(250,250,250,.85); }
   .theme-form .title { color: #111; }
 
-  /* GIF — pixel */
   .theme-pixel {
     --bg: #111; --fg: #fff; --pad: 0;
     --font-body: "VT323", monospace;
   }
 
-  /* 3D — studio sombre */
   .theme-studio {
     --bg: #0a0a0a; --fg: #bdbdbd; --pad: 24px;
     --font-body: ui-monospace, Menlo, monospace;
   }
 
-  /* Gallery — planche contact */
   .theme-contactsheet {
     --bg: #000; --fg: #ddd; --pad: 16px;
     --font-body: ui-monospace, Menlo, monospace;
@@ -486,7 +559,13 @@
 </head>
 <body>
 
-  <div id="splash">Super.mystik.no_corp<small>loading…</small></div>
+  <!-- Écran d'accueil façon macOS -->
+  <div id="splash">
+    <div class="boot-video">
+      <video src="videos/GIFS/turn.tic_tac.gif" autoplay loop muted playsinline></video>
+    </div>
+    <div class="boot-bar"><i></i></div>
+  </div>
 
   <div class="window">
     <div class="menubar">
@@ -554,14 +633,14 @@
     </div>
   </dialog>
 
-  <!-- Fenêtre Flag -->
+  <!-- Fenêtre Flag (SSS) -->
   <dialog id="win-flag" class="mac-window theme-studio">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="title">SSS.bld</span>
     </div>
     <div class="win-body">
-      <video src="video/BLENDER/01.mp4" controls autoplay muted loop playsinline style="width:300px"></video>
+      <video src="video/BLENDER/01.mp4" controls autoplay muted loop playsinline></video>
     </div>
   </dialog>
 
@@ -602,7 +681,7 @@
           Curabitur vitae odio pretium, volutpat augue efficitur, ullamcorper ante.
         </p>
 
-        <h4>Educational credentials </h4>
+        <h4>Educational credentials</h4>
         <ul>
           <li><em>Tempus Egestas Nibh Vestibulum</em><br>Facilisis: Ultricies Ornare Ligula<br>2026</li>
           <li><em>Rhoncus Auctor Ornare</em>; Tincidunt Tristique, Porta Libero<br>2028</li>
@@ -658,7 +737,7 @@
     </div>
   </dialog>
 
-  <!-- Fenêtre détail projet (remplie par le JS) -->
+  <!-- Fenêtre détail projet -->
   <dialog id="win-projects" class="mac-window theme-gallery">
     <div class="titlebar">
       <span class="dots"><i></i><i></i><i></i></span>
@@ -694,18 +773,16 @@ function majHorloge() {
     `${g("weekday")} ${g("month")} ${g("day")}  ${g("hour")}:${g("minute")} ${g("dayPeriod")}`;
 }
 majHorloge();
-setInterval(majHorloge, 1000);
+setInterval(majHorloge, 60000);
 
-/* --- Splash en fondu --- */
+/* --- Splash façon macOS --- */
 document.addEventListener("DOMContentLoaded", () => {
   const splash = document.getElementById("splash");
-  setTimeout(() => splash.classList.add("hidden"), 1200);
+  setTimeout(() => splash.classList.add("hidden"), 2800);
 });
-
-/* filet de sécurité : le splash disparaît quoi qu'il arrive */
 setTimeout(() => {
   document.getElementById("splash").classList.add("hidden");
-}, 4000);
+}, 6000);
 
 /* --- Données des projets --- */
 const PROJECTS = {
@@ -778,6 +855,18 @@ document.querySelectorAll("[data-open]").forEach(btn => {
   });
 });
 
+/* --- Fermeture animée --- */
+function closeWindow(dlg) {
+  if (!dlg.open || dlg.classList.contains("closing")) return;
+  dlg.classList.add("closing");
+  const done = () => {
+    dlg.classList.remove("closing");
+    dlg.close();
+  };
+  dlg.addEventListener("animationend", done, { once: true });
+  setTimeout(done, 300);
+}
+
 /* --- Clic sur une carte projet : ouvre le détail --- */
 const projList = document.getElementById("win-projects-list");
 const projDetail = document.getElementById("win-projects");
@@ -797,20 +886,30 @@ grid.addEventListener("click", e => {
       <p>${p.desc}</p>
     </div>
     <div class="project-grid project-grid--detail">
-            ${p.images.map(src => `<figure><img src="${src}" alt=""><figcaption></figcaption></figure>`).join("")}
+      ${p.images.map(src => `<figure><img src="${src}" alt=""><figcaption></figcaption></figure>`).join("")}
     </div>
   `;
-  projList.close();
+  closeWindow(projList);
   projDetail.showModal();
 });
 
-/* --- Fermeture au clic sur le fond + pastille rouge --- */
+/* --- Fermeture au clic sur le fond + pastille rouge + Échap --- */
 document.querySelectorAll("dialog.mac-window").forEach(dlg => {
   dlg.addEventListener("click", e => {
-    if (e.target === dlg) dlg.close();
+    const r = dlg.getBoundingClientRect();
+    const outside =
+      e.clientX < r.left || e.clientX > r.right ||
+      e.clientY < r.top  || e.clientY > r.bottom;
+    if (outside) closeWindow(dlg);
   });
+
   const red = dlg.querySelector(".dots i");
-  if (red) red.addEventListener("click", () => dlg.close());
+  if (red) red.addEventListener("click", () => closeWindow(dlg));
+
+  dlg.addEventListener("cancel", e => {
+    e.preventDefault();
+    closeWindow(dlg);
+  });
 });
 </script>
 </body>
