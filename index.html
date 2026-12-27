@@ -975,13 +975,22 @@ dialog.mac-window::backdrop {
     hour: "2-digit", minute: "2-digit"
   });
   const clockEl = document.getElementById("clock");
-  function majHorloge() {
-    if (!clockEl) return;
-    const p = fmtClock.formatToParts(new Date());
-    const g = t => p.find(x => x.type === t).value;
-    const txt = `${g("weekday")} ${g("day")} ${g("month")} ${g("hour")}:${g("minute")}`;
-    clockEl.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+ let clockFmt = null, clockLoc = null;
+function majHorloge() {
+  if (!clockEl) return;
+  const loc = en ? "en-US" : "fr-FR";
+  if (clockLoc !== loc) {
+    clockFmt = new Intl.DateTimeFormat(loc, {
+      timeZone: "Europe/Paris", weekday: "long", month: "long",
+      day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+    clockLoc = loc;
   }
+  const p = clockFmt.formatToParts(new Date());
+  const g = type => p.find(x => x.type === type).value;
+  const txt = `${g("weekday")} ${g("day")} ${g("month")} ${g("hour")}:${g("minute")}`;
+  clockEl.textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+}
   majHorloge();
   setInterval(majHorloge, 1000);
 
@@ -1253,5 +1262,103 @@ dialog.mac-window::backdrop {
   });
 })();
 </script>
+   <script>
+(function () {
+  "use strict";
+
+  /* Dictionnaire : phrase française -> phrase anglaise.
+     Ajoute une ligne chaque fois que tu vois un texte rester en français. */
+  const D = {
+    "Thème clair": "Light theme",
+    "Thème sombre": "Dark theme",
+    "Plein écran": "Fullscreen",
+    "Copier l'email": "Copy email",
+    "Copier le téléphone": "Copy phone",
+    "Copier le lien Instagram": "Copy Instagram link",
+    "Raccourcis clavier": "Keyboard shortcuts",
+    "À propos": "About",
+    "Aide": "Help",
+    "Projets": "Projects",
+    "Archive": "Archive",
+    "Contact": "Contact",
+    "Nom": "Name",
+    "Message": "Message",
+    "Ton nom": "Your name",
+    "toi@exemple.com": "you@example.com",
+    "Dis-moi ce que tu as en tête…": "Tell me what's on your mind…",
+    "Envoyer le message": "Send message",
+    "Ça ouvre ton application mail avec le message pré-rempli — il ne reste qu'à cliquer sur Envoyer.":
+      "This opens your mail app with the message pre-filled — just hit Send.",
+    "Ton client mail s'ouvre…": "Opening your mail app…",
+    "Raccourcis": "Shortcuts",
+    "Navigation": "Navigation",
+    "Échap — fermer une fenêtre ou un menu": "Esc — close a window or menu",
+    "Tab — naviguer entre les éléments": "Tab — move between elements",
+    "Clique sur une icône du bureau pour ouvrir une fenêtre, ou passe par la barre du haut.":
+      "Click a desktop icon to open a window, or use the top bar.",
+    "Merci d'être passé·e //.//": "Thanks for stopping by //.//",
+    "J'espère que ce style te plaira aussi ! <3": "Hope you like this style too! <3",
+    "Voir le projet": "View project",
+    "Aperçu du projet": "Project preview",
+    "Image du projet": "Project image",
+    "Archive — contenu à venir.": "Archive — coming soon.",
+    "Mars 2047": "March 2047",
+    "Juin 2046": "June 2046",
+    "Janvier 2045": "January 2045",
+    "Nom du projet": "Project Name",
+    "Projet Deux": "Project Two",
+    "Projet Trois": "Project Three"
+  };
+
+  const toEn = s => D[s] ?? s;
+  const toFr = s => {
+    for (const fr in D) if (D[fr] === s) return fr;
+    return s;
+  };
+
+  let en = false;
+  try { en = localStorage.getItem("lang") === "en"; } catch {}
+
+  const btn = document.getElementById("lang");
+
+  function applyLang() {
+    /* Textes : on ne touche qu'aux éléments sans enfants,
+       pour ne jamais effacer un <input> ou un <span> imbriqué. */
+    document.querySelectorAll("body *").forEach(el => {
+      if (el.children.length) return;
+      const txt = el.textContent.trim();
+      if (!txt) return;
+      const out = en ? toEn(txt) : toFr(txt);
+      if (out !== txt) el.textContent = out;
+    });
+
+    /* Attributs */
+    ["placeholder", "aria-label", "title", "alt"].forEach(attr => {
+      document.querySelectorAll("[" + attr + "]").forEach(el => {
+        const v = el.getAttribute(attr);
+        if (!v) return;
+        const out = en ? toEn(v.trim()) : toFr(v.trim());
+        if (out !== v.trim()) el.setAttribute(attr, out);
+      });
+    });
+
+    document.documentElement.lang = en ? "en" : "fr";
+    if (btn) btn.textContent = en ? "EN" : "FR";
+
+    /* Horloge, si elle existe */
+    if (typeof majHorloge === "function") majHorloge();
+  }
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      en = !en;
+      try { localStorage.setItem("lang", en ? "en" : "fr"); } catch {}
+      applyLang();
+    });
+  }
+
+  applyLang();
+})();
+   </script>
 </body>
 </html>
