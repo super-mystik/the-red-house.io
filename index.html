@@ -1636,7 +1636,12 @@
           row.push(it);
           sum += it.ratio;
           const h = (W - GAP * (row.length - 1)) / sum;
-          if (h <= TARGET_H) { rows.push({ items: row, h: h }); row = []; sum = 0; }
+                if (h <= TARGET_H || row.length === 4) {
+        rows.push({ items: row, h });
+        row = [];
+        sum = 0;
+      }
+
         });
         if (row.length) {
           const fill = (W - GAP * (row.length - 1)) / sum;
