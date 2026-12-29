@@ -696,29 +696,26 @@
     background: var(--modal-bg);
   }
   #win-gallery .project-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: 110px;
-    grid-auto-flow: dense;
-    gap: 3px;
+    column-count: 3;
+    column-gap: 3px;
     margin: 0;
   }
-    #win-gallery .project-grid figure {
+  #win-gallery .project-grid figure {
     position: relative;
-    margin: 0;
+    margin: 0 0 3px;
     overflow: hidden;
     border-radius: 0;
-    gap: 0;
+    break-inside: avoid;
     cursor: pointer;
   }
   #win-gallery .project-grid img {
+    display: block;
     width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: contain;
+    height: auto;
     border-radius: 0;
     box-shadow: none;
   }
+
 
     #win-gallery .project-grid figcaption {
     position: absolute;
@@ -832,18 +829,8 @@
     .menus { display: none; }
     #clock { width: 150px; font-size: 11px; }
 
-    #win-gallery .project-grid {
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 90px;
-    }
-    #win-gallery .project-grid figure:nth-child(n) {
-      grid-column: span 1;
-      grid-row: span 1;
-    }
-    #win-gallery .project-grid figure:nth-child(4n+1) {
-      grid-column: span 2;
-      grid-row: span 2;
-    }
+    #win-gallery .project-grid { column-count: 2; }
+
   }
 
   @media (prefers-reduced-motion: reduce) {
