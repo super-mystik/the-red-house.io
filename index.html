@@ -735,32 +735,8 @@
   #win-gallery .project-grid figure:nth-child(6n+4) { grid-column: span 2; grid-row: span 1; }
   #win-gallery .project-grid figure:nth-child(6n+5) { grid-column: span 2; grid-row: span 1; }
   #win-gallery .project-grid figure:nth-child(6n+6) { grid-column: span 2; grid-row: span 1; }
-/* ---------- Archive ---------- */
-.archive-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-.archive-filters .chip {
-  font: inherit;
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--modal-border);
-  background: var(--modal-img-bg);
-  color: var(--modal-text);
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-}
-.archive-filters .chip:hover { border-color: #0071e3; }
-.archive-filters .chip.active {
-  background: #0071e3;
-  border-color: #0071e3;
-  color: #fff;
-}
-.archive-filters .chip:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
 
+/* ---------- Archive ---------- */
 .archive-year {
   font-size: 11px;
   font-weight: 600;
@@ -769,7 +745,39 @@
   color: var(--modal-muted);
   margin: 26px 0 12px;
 }
-.archive-year:first-of-type { margin-top: 0; }
+.archive-year:first-child { margin-top: 0; }
+
+/* la grille archive réutilise le style galerie, en version mosaïque */
+#win-archive .project-grid.archive-grid {
+  position: relative;
+  margin: 0 0 8px;
+}
+#win-archive .project-grid.archive-grid figure {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  cursor: pointer;
+}
+#win-archive .project-grid.archive-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+#win-archive .project-grid.archive-grid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 8px;
+  font-size: 11px;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
+}
 
 /* grille archive : plus dense que la galerie */
 .project-grid.mosaic {
@@ -1709,107 +1717,93 @@
         openWin("win-photo");
       });
     });
-    /* ================= Galerie : mosaïque justifiée ================= */
-    (function () {
-      const grid = document.querySelector("#win-gallery .project-grid");
-      if (!grid) return;
-      const GAP = 3;
-      const TARGET_H = 230;
-      const figs = Array.from(grid.querySelectorAll("figure"));
-      let raf = null;
+/* ================= Mosaïque justifiée (galerie + archive) ================= */
+function layoutMosaic(grid) {
+  if (!grid) return;
+  const GAP = 3;
+  const TARGET_H = 230;
+  const figs = Array.from(grid.querySelectorAll("figure"));
+  let raf = null;
 
-      function layout() {
-        const W = grid.clientWidth;
-        if (!W) return;
-        const items = figs.map(function (fig) {
-          const img = fig.querySelector("img");
-          const w = img.naturalWidth || 4;
-          const h = img.naturalHeight || 3;
-          return { fig: fig, ratio: w / h };
-        });
+  function layout() {
+    const W = grid.clientWidth;
+    if (!W) return;
+    const items = figs.map(function (fig) {
+      const img = fig.querySelector("img");
+      const w = img.naturalWidth || 4;
+      const h = img.naturalHeight || 3;
+      return { fig: fig, ratio: w / h };
+    });
 
-        const rows = [];
-        let row = [], sum = 0;
-        items.forEach(function (it) {
-          row.push(it);
-          sum += it.ratio;
-          const h = (W - GAP * (row.length - 1)) / sum;
-                if (h <= TARGET_H || row.length === 4) {
-        rows.push({ items: row, h });
+    const rows = [];
+    let row = [], sum = 0;
+    items.forEach(function (it) {
+      row.push(it);
+      sum += it.ratio;
+      const h = (W - GAP * (row.length - 1)) / sum;
+      if (h <= TARGET_H || row.length === 4) {
+        rows.push({ items: row, h: h });
         row = [];
         sum = 0;
       }
+    });
+    if (row.length) {
+      const fill = (W - GAP * (row.length - 1)) / sum;
+      rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
+    }
 
-        });
-        if (row.length) {
-          const fill = (W - GAP * (row.length - 1)) / sum;
-          rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
-        }
-
-        let y = 0;
-        rows.forEach(function (r) {
-          let x = 0;
-          r.items.forEach(function (it) {
-            const w = it.ratio * r.h;
-            it.fig.style.left = x + "px";
-            it.fig.style.top = y + "px";
-            it.fig.style.width = w + "px";
-            it.fig.style.height = r.h + "px";
-            x += w + GAP;
-          });
-          y += r.h + GAP;
-        });
-        grid.style.height = Math.max(0, y - GAP) + "px";
-      }
-
-      function schedule() {
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () { raf = null; layout(); });
-      }
-
-      figs.forEach(function (fig) {
-        const img = fig.querySelector("img");
-        if (!img) return;
-        img.loading = "eager";
-        if (!img.complete) img.addEventListener("load", schedule);
+    let y = 0;
+    rows.forEach(function (r) {
+      let x = 0;
+      r.items.forEach(function (it) {
+        const w = it.ratio * r.h;
+        it.fig.style.left = x + "px";
+        it.fig.style.top = y + "px";
+        it.fig.style.width = w + "px";
+        it.fig.style.height = r.h + "px";
+        x += w + GAP;
       });
-
-      if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
-      window.addEventListener("resize", schedule);
-      schedule();
-    })();
-/* ================= Archive : filtres ================= */
-(function () {
-  const win = document.getElementById("win-archive");
-  if (!win) return;
-
-  const chips = win.querySelectorAll(".archive-filters .chip");
-  const figures = win.querySelectorAll("[data-archive] figure");
-  const years = win.querySelectorAll(".archive-year");
-
-  function applyFilter(cat) {
-    figures.forEach(function (fig) {
-      const match = cat === "all" || fig.dataset.cat === cat;
-      fig.classList.toggle("is-hidden", !match);
+      y += r.h + GAP;
     });
-    // masque une année si tous ses projets sont filtrés
-    years.forEach(function (h) {
-      const grid = h.nextElementSibling;
-      if (!grid || !grid.hasAttribute("data-archive")) return;
-      const visible = grid.querySelector("figure:not(.is-hidden)");
-      h.style.display = visible ? "" : "none";
-      grid.style.display = visible ? "" : "none";
-    });
+    grid.style.height = Math.max(0, y - GAP) + "px";
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) { c.classList.remove("active"); });
-      chip.classList.add("active");
-      applyFilter(chip.dataset.filter);
-    });
+  function schedule() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { raf = null; layout(); });
+  }
+
+  figs.forEach(function (fig) {
+    const img = fig.querySelector("img");
+    if (!img) return;
+    img.loading = "eager";
+    if (!img.complete) img.addEventListener("load", schedule);
   });
-})();
+
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
+  window.addEventListener("resize", schedule);
+  schedule();
+}
+
+layoutMosaic(document.querySelector("#win-gallery .project-grid"));
+document.querySelectorAll("#win-archive .project-grid.archive-grid").forEach(layoutMosaic);
+
+
+  document.querySelectorAll("#win-gallery .project-grid figure, #win-archive .project-grid figure").forEach(function (fig) {
+  fig.addEventListener("click", function () {
+    const src = fig.querySelector("img");
+    const cap = fig.querySelector("figcaption");
+    const modal = document.getElementById("win-photo");
+    const img = document.getElementById("photo-img");
+    if (!modal || !img || !src) return;
+    img.src = src.src;
+    img.alt = src.alt || "";
+    const title = document.getElementById("t-photo");
+    if (title) title.textContent = cap ? cap.textContent : "Photo";
+    openWin("win-photo");
+  });
+});
+
 
     /* ================= Formulaire contact ================= */
     const form = document.getElementById("contact-form");
