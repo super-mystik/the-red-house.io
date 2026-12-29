@@ -1150,7 +1150,7 @@
   </dialog>
 
   <!-- Fenêtre Archive -->
-  <dialog id="win-archive" class="mac-window" aria-labelledby="t-archive">
+    <dialog id="win-archive" class="mac-window" aria-labelledby="t-archive">
     <div class="titlebar">
       <span class="dots" aria-hidden="true">
         <button class="dot dot-close" data-i18n-aria="aria.close" aria-label="Fermer"></button>
@@ -1160,9 +1160,26 @@
       <span class="title" id="t-archive" data-i18n="win.archive">Archive</span>
     </div>
     <div class="win-body">
-      <p style="font-size:15px;color:var(--modal-muted);" data-i18n="archive.empty">Archive — contenu à venir.</p>
+      <div class="archive-filters">
+        <button type="button" class="chip active" data-filter="all" data-i18n="archive.all">Tout</button>
+        <button type="button" class="chip" data-filter="graphisme" data-i18n="archive.graphisme">Graphisme</button>
+        <button type="button" class="chip" data-filter="3d" data-i18n="archive.3d">3D</button>
+        <button type="button" class="chip" data-filter="plastique" data-i18n="archive.plastique">Plastique</button>
+      </div>
+
+      <h3 class="archive-year" data-year="2024">2024</h3>
+      <div class="project-grid mosaic" data-archive>
+        <figure data-cat="graphisme"><img src="images/ARCHIVE/xxx.jpg" alt="" loading="lazy"><figcaption>Nom du projet</figcaption></figure>
+        <figure data-cat="plastique"><img src="images/ARCHIVE/yyy.jpg" alt="" loading="lazy"><figcaption>Nom du projet</figcaption></figure>
+      </div>
+
+      <h3 class="archive-year" data-year="2023">2023</h3>
+      <div class="project-grid mosaic" data-archive>
+        <figure data-cat="3d"><img src="images/ARCHIVE/zzz.jpg" alt="" loading="lazy"><figcaption>Nom du projet</figcaption></figure>
+      </div>
     </div>
   </dialog>
+
 
   <!-- Fenêtre PARADE -->
   <dialog id="win-parade" class="mac-window" aria-labelledby="t-parade">
