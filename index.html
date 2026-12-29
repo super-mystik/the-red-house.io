@@ -182,7 +182,7 @@
     gap: 1px;
     z-index: 30;
   }
-  .menu-panel.open { display: flex; }
+  .menu.open .menu-panel { display: flex; }
   .menu-panel button,
   .menu-panel a {
     font: inherit;
@@ -1359,11 +1359,15 @@
 
     /* ================= Horloge ================= */
     function tickClock() {
-      const el = document.getElementById("clock");
-      if (!el) return;
-      const loc = lang === "fr" ? "fr-FR" : "en-GB";
-      el.textContent = new Date().toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
-    }
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const loc = lang === "fr" ? "fr-FR" : "en-GB";
+  const d = new Date();
+  const date = d.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short" });
+  const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+  el.textContent = date + " · " + time;
+}
+
     tickClock();
     setInterval(tickClock, 15000);
 
