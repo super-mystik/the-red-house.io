@@ -1368,10 +1368,6 @@
     var d = I18N[lang] || I18N.fr;
     return d[key] !== undefined ? d[key] : (I18N.fr[key] !== undefined ? I18N.fr[key] : key);
   }
-(function () {
-  "use strict";
-    return d[key] !== undefined ? d[key] : (I18N.fr[key] !== undefined ? I18N.fr[key] : key);
-  }
 
   function applyLang() {
     document.documentElement.lang = lang;
