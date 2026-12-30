@@ -147,7 +147,6 @@
     white-space: nowrap;
   }
   .menubar .spacer { margin-left: auto; }
-
   .menubar-right {
     display: flex;
     align-items: center;
@@ -878,6 +877,7 @@
     .proj-card:hover,
     .project-grid img:hover { transform: none; }
   }
+  }
 </style>
 </head>
 <body>
@@ -1118,7 +1118,6 @@
       </span>
       <span class="title" id="t-gif">tic_tac.gif</span>
     </div>
-    <div class="win-body">
       <video src="turn_tic.tac.mp4" autoplay loop muted playsinline preload="auto"></video>
     </div>
   </dialog>
@@ -1252,7 +1251,6 @@
       </div>
     </div>
   </dialog>
-
   <!-- Fenêtre PARADE -->
   <dialog id="win-parade" class="mac-window" aria-labelledby="t-parade">
     <div class="titlebar">
@@ -1357,107 +1355,6 @@
 <script>
 (function () {
   "use strict";
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  /* ---------------- i18n ---------------- */
-  var I18N = {
-    fr: {
-      "menu.file": "Fichier", "menu.edit": "Édition", "menu.view": "Affichage",
-      "menu.window": "Fenêtre", "menu.go": "Aller", "menu.help": "Aide",
-      "item.about": "À propos", "item.aboutShort": "À propos", "item.projects": "Projets",
-      "item.parade": "PARADE", "item.archive": "Archive", "item.contact": "Contact",
-      "item.instagram": "Instagram ↗", "item.email": "Email ↗",
-      "item.copyEmail": "Copier l'email", "item.copyPhone": "Copier le téléphone",
-      "item.copyInstagram": "Copier le lien Instagram",
-      "item.themeLight": "Thème clair", "item.themeDark": "Thème sombre",
-      "item.fullscreen": "Plein écran", "item.news": "News", "item.gallery": "Galerie",
-      "item.shortcuts": "Raccourcis clavier",
-      "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗",
-      "icon.news": "News", "icon.archive": "Archive", "icon.projects": "Graphism",
-      "icon.parade": "PARADE", "icon.instagram": "Instagram ↗", "icon.contact": "Contact",
-      "icon.gallery": "Gallery ↗",
-      "note.hello": "HELLO",
-      "note.text": "Merci d'être passé·e //.// <br>J'espère que ce style te plaira aussi ! &lt;3",
-      "aria.avatar": "Avatar de Super.mystik", "aria.close": "Fermer",
-      "win.gallery": "Galerie", "win.photoInfo": "À propos", "win.archive": "Archive",
-      "win.about": "About me", "win.news": "News", "win.contact": "Contact",
-      "win.help": "Aide", "win.projects": "Graphism", "win.projDetail": "Selected Work",
-      "about.contact": "Contact", "about.bio": "Bio",
-      "about.bioText": "Je suis un jeune designer qui aime la popculture. Mon travail sera toujours politique puisqu'un visuel interroge et questionne les gens.",
-      "about.awards": "Awards", "about.press": "Press",
-      "news.date1": "2028", "news.date2": "1 Janvier 2027",
-      "news.text1": "Projet de diplôme de MASTER2",
-      "news.text2": "Mise en ligne du site by super.mystik &lt;3",
-      "contact.name": "Nom", "contact.namePh": "Ton nom",
-      "contact.email": "Email", "contact.emailPh": "toi@exemple.com",
-      "contact.message": "Message", "contact.messagePh": "Dis-moi ce que tu as en tête…",
-      "contact.send": "Envoyer le message",
-      "contact.hint": "Ça ouvre ton application mail avec le message pré-rempli, il ne restera qu'à cliquer sur Envoyer ;)",
-      "help.shortcuts": "Raccourcis",
-      "help.keys": "<strong>Échap</strong> — fermer une fenêtre ou un menu<br><strong>Tab</strong> — naviguer entre les éléments",
-      "help.nav": "Navigation",
-      "help.navText": "Clique sur une icône du bureau pour ouvrir une fenêtre, tu peux aussi passer par la barre du haut !",
-      "gallery.item1": "Affiche sérigraphiée, série pop.",
-      "gallery.item2": "Étude de composition en noir et blanc.",
-      "gallery.item3": "Visuel de la série Graphism.",
-      "gallery.item4": "Recherche typographique, 2024.",
-      "gallery.item5": "Collage et textures imprimées.",
-      "gallery.item6": "Essai couleur pour une édition.",
-      "parade.empty": "PARADE — projet de diplôme, 3 projets. Contenu à venir."
-    },
-    en: {
-      "menu.file": "File", "menu.edit": "Edit", "menu.view": "View",
-      "menu.window": "Window", "menu.go": "Go", "menu.help": "Help",
-      "item.about": "About me", "item.aboutShort": "About", "item.projects": "Projects",
-      "item.parade": "PARADE", "item.archive": "Archive", "item.contact": "Contact",
-      "item.instagram": "Instagram ↗", "item.email": "Email ↗",
-      "item.copyEmail": "Copy email", "item.copyPhone": "Copy phone",
-      "item.copyInstagram": "Copy Instagram link",
-      "item.themeLight": "Light theme", "item.themeDark": "Dark theme",
-      "item.fullscreen": "Fullscreen", "item.news": "News", "item.gallery": "Gallery",
-      "item.shortcuts": "Keyboard shortcuts",
-      "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗",
-      "icon.news": "News", "icon.archive": "Archive", "icon.projects": "Graphism",
-      "icon.parade": "PARADE", "icon.instagram": "Instagram ↗", "icon.contact": "Contact",
-      "icon.gallery": "Gallery ↗",
-      "note.hello": "HELLO",
-      "note.text": "Thanks for stopping by //.// <br>Hope you like this style too! &lt;3",
-      "aria.avatar": "Super.mystik's avatar", "aria.close": "Close",
-      "win.gallery": "Gallery", "win.photoInfo": "About", "win.archive": "Archive",
-      "win.about": "About me", "win.news": "News", "win.contact": "Contact",
-      "win.help": "Help", "win.projects": "Graphism", "win.projDetail": "Selected Work",
-      "about.contact": "Contact", "about.bio": "Bio",
-      "about.bioText": "I'm a young designer who loves pop culture. My work will always be political, because an image questions people.",
-      "about.awards": "Awards", "about.press": "Press",
-      "news.date1": "2028", "news.date2": "January 1, 2027",
-      "news.text1": "MASTER2 graduation project",
-      "news.text2": "Website online by super.mystik &lt;3",
-      "contact.name": "Name", "contact.namePh": "Your name",
-      "contact.email": "Email", "contact.emailPh": "you@example.com",
-      "contact.message": "Message", "contact.messagePh": "Tell me what's on your mind…",
-      "contact.send": "Send message",
-      "contact.hint": "This opens your mail app with the message pre-filled, you just have to hit Send ;)",
-      "help.shortcuts": "Shortcuts",
-      "help.keys": "<strong>Esc</strong> — close a window or a menu<br><strong>Tab</strong> — move between elements",
-      "help.nav": "Navigation",
-      "help.navText": "Click an icon on the desktop to open a window, you can also use the top bar!",
-      "gallery.item1": "Screen-printed poster, pop series.",
-      "gallery.item2": "Black and white composition study.",
-      "gallery.item3": "Visual from the Graphism series.",
-      "gallery.item4": "Typographic research, 2024.",
-      "gallery.item5": "Collage and printed textures.",
-      "gallery.item6": "Colour test for an edition.",
-      "parade.empty": "PARADE — graduation project, 3 projects. Coming soon."
-    }
-  };
-
-  var lang = localStorage.getItem("sm-lang") || "fr";
-  if (lang !== "fr" && lang !== "en") lang = "fr";
-
-  function t(key) {
-    var d = I18N[lang] || I18N.fr;
     return d[key] !== undefined ? d[key] : (I18N.fr[key] !== undefined ? I18N.fr[key] : key);
   }
 
@@ -1558,7 +1455,6 @@
 
   /* ---------------- Fenêtres modales ---------------- */
   var openStack = [];
-
   function openDialog(id) {
     var d = document.getElementById(id);
     if (!d) return;
@@ -1681,7 +1577,6 @@
 
     openPhoto(img.getAttribute("src"), img.getAttribute("alt"), title, desc);
   });
-
   /* ---------------- Liste des projets ---------------- */
   var projGrid = $("#proj-grid");
   function buildProjects() {
