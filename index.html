@@ -877,7 +877,7 @@
     .proj-card:hover,
     .project-grid img:hover { transform: none; }
   }
-  }
+ 
 </style>
 </head>
 <body>
@@ -1353,6 +1353,21 @@
     </div>
   </dialog>
 <script>
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var I18N = {
+    fr: { "menu.file": "Fichier", /* … toutes tes clés fr … */ },
+    en: { "menu.file": "File", /* … toutes tes clés en … */ }
+  };
+
+  var lang = localStorage.getItem("sm-lang") || "fr";
+  if (lang !== "fr" && lang !== "en") lang = "fr";
+
+  function t(key) {
+    var d = I18N[lang] || I18N.fr;
+    return d[key] !== undefined ? d[key] : (I18N.fr[key] !== undefined ? I18N.fr[key] : key);
+  }
 (function () {
   "use strict";
     return d[key] !== undefined ? d[key] : (I18N.fr[key] !== undefined ? I18N.fr[key] : key);
