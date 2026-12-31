@@ -83,7 +83,7 @@
   }
 
   /* ---------- Écran d'accueil ---------- */
-    #splash {
+      #splash {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -97,10 +97,11 @@
     font-family: "VT323", monospace;
     letter-spacing: 1px;
     transition: opacity .9s ease, visibility .9s ease;
+    pointer-events: all;
+    cursor: default;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    body.splash-on { overflow: hidden; }
-  #splash { pointer-events: all; cursor: default; }
+  body.splash-on { overflow: hidden; }
 
   .splash-logo {
     width: 74px;
@@ -2208,7 +2209,7 @@
 
             /* ================= Splash ================= */
     const splash = document.getElementById("splash");
-    if (splash) {
+        if (splash) {
       document.body.classList.add("splash-on");
 
       const dots = splash.querySelector(".splash-dots");
@@ -2220,6 +2221,17 @@
         if (i >= pass.length) clearInterval(typeTimer);
       }, 110);
 
+      /* Bloque toute interaction tant que le splash est là */
+      const block = function (e) {
+        if (!splash.classList.contains("hidden")) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      };
+      ["click", "pointerdown", "mousedown", "touchstart", "keydown", "wheel"].forEach(function (ev) {
+        document.addEventListener(ev, block, true);
+      });
+
       const hideSplash = function () {
         if (splash.classList.contains("hidden")) return;
         splash.classList.add("hidden");
@@ -2229,6 +2241,7 @@
 
       setTimeout(hideSplash, 4600);
     }
+
 
 
         /* ================= Icônes déplaçables ================= */
