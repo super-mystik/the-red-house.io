@@ -163,6 +163,9 @@
   .splash-user { font-size: 18px; opacity: .85; }
 
   .splash-pass {
+  .splash-pass { opacity: 0; transition: opacity .25s ease; }
+  .splash-pass.typing { opacity: 1; }
+
     display: flex;
     align-items: center;
     gap: 4px;
@@ -1094,7 +1097,11 @@
     <div class="splash-bar"><span></span></div>
     <div class="splash-login">
       <div class="splash-user">Super.mystik</div>
-      <div class="splash-pass">
+ 
+     \<div class="splash-pass">
+        \<span class="splash-dots">\</span>\<span class="splash-caret">\</span>
+      \</div>
+
         <span class="splash-dots"></span><span class="splash-caret"></span>
       </div>
     </div>
@@ -2223,20 +2230,25 @@
     }
 
             /* ================= Splash ================= */
-    const splash = document.getElementById("splash");
-        if (splash) {
+        const splash = document.getElementById("splash");
+    if (splash) {
       document.body.classList.add("splash-on");
 
+      const passBox = splash.querySelector(".splash-pass");
       const dots = splash.querySelector(".splash-dots");
       const pass = "••••••••";
       let i = 0;
+
+      setTimeout(function () {
+        if (passBox) passBox.classList.add("typing");
+      }, 600);
+
       const typeTimer = setInterval(function () {
         if (!dots) return;
         dots.textContent = pass.slice(0, ++i);
         if (i >= pass.length) clearInterval(typeTimer);
       }, 330);
 
-      /* Bloque toute interaction tant que le splash est là */
       const block = function (e) {
         if (!splash.classList.contains("hidden")) {
           e.preventDefault();
@@ -2256,6 +2268,7 @@
 
       setTimeout(hideSplash, 8300);
     }
+
 
 
 
