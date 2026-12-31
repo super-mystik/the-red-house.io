@@ -85,6 +85,12 @@
     /* ---------- Écran d'accueil façon macOS ---------- */
     #splash {
     position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(1180px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
     inset: 0;
     z-index: 100;
     display: flex;
@@ -92,24 +98,17 @@
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: #ff2fb3;          /* aplat rose fluo, rien d'autre */
+    background: #000;
     color: #fff;
     font-family: "VT323", monospace;
     letter-spacing: 1px;
     transition: opacity .9s ease, visibility .9s ease;
     pointer-events: all;
     cursor: default;
-    overflow: hidden;
-  }
-  #splash::after { content: none; }   /* supprime le voile sombre */
-
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.12), rgba(0,0,0,.35));
-    z-index: -1;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   body.splash-on { overflow: hidden; }
+
 
   .splash-logo {
     width: 74px;
