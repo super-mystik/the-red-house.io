@@ -816,12 +816,9 @@
     box-shadow: none;
   }
 
-  #win-gallery .project-grid figure:nth-child(6n+1) { grid-column: span 2; grid-row: span 2; }
-  #win-gallery .project-grid figure:nth-child(6n+2) { grid-column: span 2; grid-row: span 1; }
-  #win-gallery .project-grid figure:nth-child(6n+3) { grid-column: span 2; grid-row: span 2; }
-  #win-gallery .project-grid figure:nth-child(6n+4) { grid-column: span 2; grid-row: span 1; }
-  #win-gallery .project-grid figure:nth-child(6n+5) { grid-column: span 2; grid-row: span 1; }
-  #win-gallery .project-grid figure:nth-child(6n+6) { grid-column: span 2; grid-row: span 1; }
+   #win-gallery .project-grid,
+  #win-archive .project-grid.mosaic { display: block; }
+
 
 /* ---------- Archive ---------- */
 .archive-year {
@@ -1823,6 +1820,14 @@
       closeMenus();
       hideCtx();
       if (!d.open) d.showModal();
+           if (id === "win-gallery") {
+        const g = d.querySelector(".project-grid");
+        if (g) layoutMosaic(g);
+      }
+      if (id === "win-archive") {
+        d.querySelectorAll(".project-grid.mosaic").forEach(layoutMosaic);
+      }
+
       d.querySelectorAll("video").forEach(function (v) {
         try { v.currentTime = 0; v.play(); } catch (e) {}
       });
