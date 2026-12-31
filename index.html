@@ -2313,12 +2313,16 @@
         document.addEventListener(ev, block, true);
       });
 
-      const hideSplash = function () {
+           const hideSplash = function () {
         if (splash.classList.contains("hidden")) return;
         splash.classList.add("hidden");
         document.body.classList.remove("splash-on");
+        ["click", "pointerdown", "mousedown", "touchstart", "keydown", "wheel"].forEach(function (ev) {
+          document.removeEventListener(ev, block, true);
+        });
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
+
 
      
             /* Le noir s'efface pendant que le plumbob monte et rétrécit */
@@ -2326,11 +2330,14 @@
         setTimeout(function () { boot.classList.add("hidden"); }, 4300);
         setTimeout(function () { boot.style.display = "none"; }, 5300);
       }
-      const bootLogo = document.getElementById("boot-logo");
+            const bootLogo = document.getElementById("boot-logo");
       if (bootLogo) {
         setTimeout(function () { bootLogo.style.opacity = "0"; }, 4600);
         setTimeout(function () { bootLogo.style.display = "none"; }, 5400);
       }
+
+      setTimeout(hideSplash, 5000);
+
 
 
 
