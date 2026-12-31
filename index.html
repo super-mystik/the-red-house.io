@@ -127,7 +127,7 @@
   /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
   #boot-logo {
     position: fixed;
-    z-index: 102;
+    z-index: 104;
     top: 50%; left: 50%;
     width: 220px; height: 220px;
     margin: -110px 0 0 -110px;
@@ -174,18 +174,16 @@
   #splash.reveal { opacity: 1; visibility: visible; }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-  /* le plumbob du splash est masqué : celui du boot tient le rôle */
-    /* le plumbob du splash : c'est lui qui reçoit celui du boot */
+    /* le plumbob du splash sert de cible : celui du boot vient s'y poser et reste visible */
   .splash-logo {
     width: 74px;
     height: 74px;
-    background: url("") center / contain no-repeat;
+    background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 24px rgba(255,255,255,.65));
-     /* le plumbob du splash est masqué : celui du boot reste visible et se pose dessus */
-  .splash-logo { display: none; }
-
+    opacity: 0;   /* invisible : c'est #boot-logo qui le remplace */
   }
+
 
   @keyframes splash-boot {
     0%   { opacity: 0; transform: scale(.6); filter: brightness(.2); }
@@ -2461,13 +2459,14 @@
           // le splash est déjà en place derrière le boot : on le révèle
           if (splash) splash.classList.add("reveal");
           // le plumbob voyage vers celui du splash
-          travelPlumbob(function () {
+                    travelPlumbob(function () {
             if (boot) boot.classList.add("hidden");
             setTimeout(function () {
               if (boot) boot.style.display = "none";
-              if (bootLogo) bootLogo.style.display = "none";
+              // bootLogo reste affiché : il est posé sur le plumbob du splash
             }, 950);
           });
+
         };
 
         if (bootLogo) {
