@@ -96,7 +96,7 @@
   /* ---------- Écran 2 : splash rose fluo à plat ---------- */
  #splash {
     position: fixed;
-    z-index: 100;
+    z-index: 103;
     inset: 0;
     margin: auto;
     width: min(1280px, 100%);
@@ -1145,6 +1145,35 @@
     color: var(--modal-muted);
   }
 
+   .archive-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .archive-tab {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--modal-muted);
+    background: var(--modal-img-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .archive-tab:hover { color: var(--modal-text); }
+  .archive-tab.is-active {
+    background: #0071e3;
+    border-color: #0071e3;
+    color: #fff;
+  }
+  .archive-tab:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+
+  #win-archive figure.is-hidden { display: none; }
+  #win-archive .archive-year.is-hidden { display: none; }
+
 </style>
 </head>
 <body>
@@ -1484,50 +1513,54 @@
       <span class="title" id="t-archive" data-i18n="win.archive">Archive</span>
     </div>
     <div class="win-body">
+      <div class="archive-tabs" role="tablist">
+        <button type="button" class="archive-tab is-active" data-archive-tab="graphism">Graphism</button>
+        <button type="button" class="archive-tab" data-archive-tab="plastic">Plastic experiment</button>
+      </div>
 
      <h3 class="archive-year" data-year="2026">2026</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure><img src="images/thetrophy.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="images/thetrophy.png" alt="" loading="lazy"></figure>
       </div>
 
      <h3 class="archive-year" data-year="2025">2025</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-title="Couverture" data-desc="Couverture pour une collection de romans fantastiques"><img src="couverture_maisondesfeuilles.png" alt="" loading="lazy"></figure>
-        <figure><img src="couverture_drmoreau.png" alt="" loading="lazy"></figure>
-        <figure><img src="couverture_frankenstein_03.png" alt="" loading="lazy"></figure>
-        <figure><img src="couverture_fantastique_01.png" alt="" loading="lazy"></figure>
-        <figure><img src="couverture_fantastique_02.png" alt="" loading="lazy"></figure>
-        <figure><img src="couverture_fantastique_03.png" alt="" loading="lazy"></figure>
-       <figure><img src="autoportrait01.png" alt="" loading="lazy"></figure>
-        <figure><img src="autoportrait02.png" alt="" loading="lazy"></figure>
-        <figure><img src="autoportrait03.png" alt="" loading="lazy"></figure>
-        <figure><img src="autoportrait04.png" alt="" loading="lazy"></figure>
-        <figure><img src="portesouvertes2025.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_maisondesfeuilles.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_drmoreau.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_frankenstein.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_01.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_02.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_03.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait01.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait02.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait03.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait04.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="portesouvertes2025.png" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2024">2024</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure><img src=" AfficheMinimalisto.jpg" alt="" loading="lazy"></figure>
-        <figure><img src="bic complet.jpg" alt="" loading="lazy"></figure>
-        <figure><img src="maisonpoincaré_01.png" alt="" loading="lazy"></figure>
-        <figure><img src="maisonpoincaré_02.png" alt="" loading="lazy"></figure>
-        <figure><img src="maisonpoincaré_03.png" alt="" loading="lazy"></figure>
-        <figure><img src="maisonpoincaré_04.png" alt="" loading="lazy"></figure>
-        <figure><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src=" AfficheMinimalisto.jpg" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="bic complet.jpg" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_01.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_02.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_03.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_04.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2023">2023</h3>
       <div class="project-grid mosaic" data-archive>
-       <figure><img src="fuse1.png" alt="" loading="lazy"><figcaption>Poster</figcaption></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE02.01.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE.02.02.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE02.03.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
-       <figure><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="fuse1.png" alt="" loading="lazy"><figcaption>Poster</figcaption></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE02.01.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE.02.02.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE02.03.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
       </div>
     </div>
   </dialog>
@@ -2288,21 +2321,14 @@
       });
     }
 
-                /* ================= Boot + Splash ================= */
+                    /* ================= Boot + Splash ================= */
     const boot = document.getElementById("boot");
     const splash = document.getElementById("splash");
     if (splash) {
       document.body.classList.add("splash-on");
 
-            const dots = splash.querySelector(".splash-dots");
+      const dots = splash.querySelector(".splash-dots");
       const pass = "•••••••••••••";
-      let i = 0;
-      const typeTimer = setInterval(function () {
-        if (!dots) return;
-        dots.textContent = pass.slice(0, ++i);
-        if (i >= pass.length) clearInterval(typeTimer);
-      }, 330);
-
 
       const block = function (e) {
         if (!splash.classList.contains("hidden")) {
@@ -2314,7 +2340,7 @@
         document.addEventListener(ev, block, true);
       });
 
-           const hideSplash = function () {
+      const hideSplash = function () {
         if (splash.classList.contains("hidden")) return;
         splash.classList.add("hidden");
         document.body.classList.remove("splash-on");
@@ -2324,9 +2350,7 @@
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
 
-            const bootLogo = document.getElementById("boot-logo");
-      const dots = splash.querySelector(".splash-dots");
-      const pass = "•••••••••••••";
+      const bootLogo = document.getElementById("boot-logo");
 
       // 1) le boot s'efface → le splash rose apparaît, le mot de passe se tape de zéro
       setTimeout(function () {
@@ -2346,8 +2370,14 @@
           if (boot) boot.style.display = "none";
           if (bootLogo) bootLogo.style.display = "none";
         }, 950);
+      }, 5000);
+
+      // 2) le splash se ferme
+      setTimeout(function () {
+        hideSplash();
       }, 8000);
-}
+    }
+
 
 
         /* ================= Icônes déplaçables ================= */
@@ -2418,6 +2448,42 @@
       });
     })();
      
+    /* ================= Filtre Archive ================= */
+    (function () {
+      const tabs = document.querySelectorAll(".archive-tab");
+      const win = document.getElementById("win-archive");
+      if (!tabs.length || !win) return;
+
+      function applyFilter(cat) {
+        win.querySelectorAll(".project-grid.mosaic").forEach(function (grid) {
+          let visible = 0;
+          grid.querySelectorAll("figure").forEach(function (fig) {
+            const match = (fig.getAttribute("data-cat") || "graphism") === cat;
+            fig.classList.toggle("is-hidden", !match);
+            if (match) visible++;
+          });
+          grid.classList.toggle("is-hidden", visible === 0);
+          if (visible) requestAnimationFrame(function () { layoutMosaic(grid); });
+        });
+
+        // cache les titres d'année dont toutes les grilles sont vides
+        win.querySelectorAll(".archive-year").forEach(function (h) {
+          const grid = h.nextElementSibling;
+          if (!grid) return;
+          h.classList.toggle("is-hidden", grid.classList.contains("is-hidden"));
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) { t.classList.remove("is-active"); });
+          tab.classList.add("is-active");
+          applyFilter(tab.getAttribute("data-archive-tab"));
+        });
+      });
+
+      applyFilter("graphism");
+    })();
 
    
     /* ================= Init ================= */
