@@ -162,9 +162,24 @@
   }
   .splash-user { font-size: 18px; opacity: .85; }
 
-  .splash-pass {
-  .splash-pass { opacity: 0; transition: opacity .25s ease; }
+    .splash-pass {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 150px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.28);
+    font-size: 20px;
+    line-height: 1;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
   .splash-pass.typing { opacity: 1; }
+
 
     display: flex;
     align-items: center;
@@ -365,12 +380,21 @@
   }
 
   /* ---------- Scène ---------- */
-  .scene {
+  .window {
+    position: relative;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
+ .scene {
     position: absolute;
     inset: 0;
-    background-image: url("fond.jpg");
-    background-size: cover;
+    background-image: url("images/BACKGROUND/windows_xpAEC.png");
     background-position: center;
+    background-repeat: no-repeat;
   }
   .scene::after {
     content: "";
@@ -1098,9 +1122,9 @@
     <div class="splash-login">
       <div class="splash-user">Super.mystik</div>
  
-     \<div class="splash-pass">
-        \<span class="splash-dots">\</span>\<span class="splash-caret">\</span>
-      \</div>
+     <div class="splash-pass">
+        <span class="splash-dots"></span><span class="splash-caret"></span>
+      </div>
 
         <span class="splash-dots"></span><span class="splash-caret"></span>
       </div>
