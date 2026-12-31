@@ -95,6 +95,44 @@
   }
 
     /* ---------- Écran d'accueil façon macOS ---------- */
+
+    /* ---------- Écran 1 : boot noir ---------- */
+  #boot {
+    position: fixed;
+    z-index: 101;
+    inset: 0;
+    margin: auto;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
+    background: #000;
+    transition: opacity .9s ease, visibility .9s ease;
+    pointer-events: all;
+  }
+  #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
+  #boot-logo {
+    position: fixed;
+    z-index: 102;
+    inset: 0;
+    margin: auto;
+    width: 220px;
+    height: 220px;
+    background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 40px rgba(255,255,255,.55));
+    pointer-events: none;
+    animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both;
+
+  }
+  @keyframes boot-pop {
+    0%   { opacity: 0; transform: scale(.35); filter: brightness(.2); }
+    55%  { opacity: 1; transform: scale(1.18); filter: brightness(1.8); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+ 
   /* ---------- Écran 2 : splash rose fluo à plat ---------- */
  #splash {
     position: fixed;
@@ -216,44 +254,6 @@
     animation: splash-fade .6s ease 1.4s both;
   }
   .splash-footer b { font-weight: 700; color: #fff; }
-      /* ---------- Écran 1 : boot noir ---------- */
-  #boot {
-    position: fixed;
-    z-index: 101;
-    inset: 0;
-    margin: auto;
-    width: min(1280px, 100%);
-    aspect-ratio: 16 / 10;
-    max-height: 92vh;
-    border-radius: 12px;
-    background: #000;
-    transition: opacity .9s ease, visibility .9s ease;
-    pointer-events: all;
-  }
-  #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
-  #boot-logo {
-    position: fixed;
-    z-index: 102;
-    inset: 0;
-    margin: auto;
-    width: 220px;
-    height: 220px;
-    background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
-    image-rendering: pixelated;
-    filter: drop-shadow(0 0 40px rgba(255,255,255,.55));
-    pointer-events: none;
-    animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both;
-
-  }
-  @keyframes boot-pop {
-    0%   { opacity: 0; transform: scale(.35); filter: brightness(.2); }
-    55%  { opacity: 1; transform: scale(1.18); filter: brightness(1.8); }
-    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
-  }
-
-
   
 
   /* ---------- Barre de menu complète ---------- */
