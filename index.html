@@ -83,7 +83,7 @@
   }
 
     /* ---------- Écran d'accueil façon macOS ---------- */
-  #splash {
+    #splash {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -92,7 +92,7 @@
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: radial-gradient(circle at 50% 40%, #ff8fc7 0%, #ff5fa8 45%, #d63384 100%);
+    background: #ff2fb3;          /* aplat rose fluo, rien d'autre */
     color: #fff;
     font-family: "VT323", monospace;
     letter-spacing: 1px;
@@ -101,8 +101,8 @@
     cursor: default;
     overflow: hidden;
   }
-  #splash::after {
-    content: "";
+  #splash::after { content: none; }   /* supprime le voile sombre */
+
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.12), rgba(0,0,0,.35));
