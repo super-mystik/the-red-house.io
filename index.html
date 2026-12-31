@@ -83,7 +83,7 @@
   }
 
   /* ---------- Écran d'accueil ---------- */
-  #splash {
+    #splash {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -91,22 +91,87 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    background: #111;
+    gap: 18px;
+    background: #000;
     color: #fff;
     font-family: "VT323", monospace;
-    font-size: 40px;
     letter-spacing: 1px;
     transition: opacity .9s ease, visibility .9s ease;
   }
-  #splash small {
-    font-family: "VT323", monospace;
-    font-size: 16px;
-    letter-spacing: 3px;
-    opacity: .55;
-    text-transform: uppercase;
-  }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .splash-logo {
+    width: 74px;
+    height: 74px;
+    background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 24px rgba(255,255,255,.45));
+    animation: splash-boot 1.4s ease both;
+  }
+  @keyframes splash-boot {
+    0%   { opacity: 0; transform: scale(.6); filter: brightness(.2); }
+    60%  { opacity: 1; transform: scale(1.05); filter: brightness(1.6); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+
+  .splash-name {
+    font-size: 30px;
+    opacity: 0;
+    animation: splash-fade .6s ease .9s both;
+  }
+  @keyframes splash-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .splash-bar {
+    width: 220px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    overflow: hidden;
+    opacity: 0;
+    animation: splash-fade .4s ease 1.1s both;
+  }
+  .splash-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: #fff;
+    animation: splash-load 1.5s ease 1.2s forwards;
+  }
+  @keyframes splash-load { to { width: 100%; } }
+
+  .splash-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    opacity: 0;
+    animation: splash-fade .5s ease 2.7s both;
+  }
+  .splash-user { font-size: 18px; opacity: .75; }
+
+  .splash-pass {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 150px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .splash-dots { letter-spacing: 3px; }
+  .splash-caret {
+    width: 2px;
+    height: 18px;
+    background: #fff;
+    animation: splash-blink .9s steps(1) infinite;
+  }
+  @keyframes splash-blink { 50% { opacity: 0; } }
+
 
   /* ---------- Fenêtre principale ---------- */
   .window {
@@ -1017,7 +1082,18 @@
 </head>
 <body>
 
-  <div id="splash">Super.mystik.no_corp<small>loading…</small></div>
+    <div id="splash">
+    <div class="splash-logo" aria-hidden="true"></div>
+    <div class="splash-name">Super.mystik.no_corp</div>
+    <div class="splash-bar"><span></span></div>
+    <div class="splash-login">
+      <div class="splash-user">Super.mystik</div>
+      <div class="splash-pass">
+        <span class="splash-dots"></span><span class="splash-caret"></span>
+      </div>
+    </div>
+  </div>
+
 
   <div class="window">
     <div class="menubar">
@@ -2128,18 +2204,25 @@
       });
     }
 
-    /* ================= Splash ================= */
+        /* ================= Splash ================= */
     const splash = document.getElementById("splash");
     if (splash) {
+      const dots = splash.querySelector(".splash-dots");
+      const pass = "••••••••";
+      let i = 0;
+      const typeTimer = setInterval(function () {
+        if (!dots) return;
+        dots.textContent = pass.slice(0, ++i);
+        if (i >= pass.length) clearInterval(typeTimer);
+      }, 110);
+
       const hideSplash = function () {
-        splash.style.transition = "opacity .4s";
-        splash.style.opacity = "0";
-        splash.style.pointerEvents = "none";
-        setTimeout(function () { splash.style.display = "none"; }, 450);
+        splash.classList.add("hidden");
+        setTimeout(function () { splash.style.display = "none"; }, 950);
       };
-      if (document.readyState === "complete") setTimeout(hideSplash, 500);
-      else window.addEventListener("load", function () { setTimeout(hideSplash, 500); });
+      setTimeout(hideSplash, 4600);
     }
+
 
         /* ================= Icônes déplaçables ================= */
     (function () {
