@@ -108,12 +108,11 @@
 
     /* ---------- Écran d'accueil façon macOS ---------- */
 
-    /* ---------- Écran 1 : boot noir ---------- */
-    #boot {
+      /* ---------- Écran 1 : boot noir ---------- */
+  #boot {
     position: fixed;
     z-index: 101;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     width: min(1280px, 100%);
     aspect-ratio: 16 / 10;
@@ -123,45 +122,34 @@
     transition: opacity .9s ease, visibility .9s ease;
     pointer-events: all;
   }
-
-
   #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
-    #boot-logo {
+  #boot-logo {
     position: fixed;
     z-index: 102;
-    top: 50%;
-    left: 50%;
-    width: 220px;
-    height: 220px;
-    margin: -110px 0 0 -110px;   /* au lieu de inset:0 + margin:auto */
+    top: 50%; left: 50%;
+    width: 220px; height: 220px;
+    margin: -110px 0 0 -110px;
     background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 40px rgba(255,255,255,.55));
     pointer-events: none;
     opacity: 0;
+    will-change: transform, opacity;
   }
-
-  #boot-logo.play {
-    animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both;
-  }
-
+  #boot-logo.play { animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes boot-pop {
     0%   { opacity: 0; transform: scale(.35); filter: brightness(.2); }
     55%  { opacity: 1; transform: scale(1.18); filter: brightness(1.8); }
     100% { opacity: 1; transform: scale(1); filter: brightness(1); }
   }
- @keyframes boot-travel {
-    0%   { transform: translateY(0) scale(1); }
-    100% { transform: translateY(-34vh) scale(.34); }
-  }
+
   /* ---------- Écran 2 : splash rose fluo à plat ---------- */
-   #splash {
+  #splash {
     position: fixed;
     z-index: 103;
-       top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     width: min(1280px, 100%);
     aspect-ratio: 16 / 10;
@@ -186,9 +174,8 @@
   #splash.reveal { opacity: 1; visibility: visible; }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-
-
-  .splash-logo {
+  /* le plumbob du splash est masqué : celui du boot tient le rôle */
+  .splash-logo { display: none; }
     width: 74px;
     height: 74px;
     background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
@@ -2408,7 +2395,7 @@
       });
     }
 
-             /* ================= Boot + Splash ================= */
+       /* ================= Boot + Splash ================= */
     const boot = document.getElementById("boot");
     const splash = document.getElementById("splash");
     if (splash) {
@@ -2417,6 +2404,8 @@
       const dots = splash.querySelector(".splash-dots");
       const login = splash.querySelector(".splash-login");
       const bar = splash.querySelector(".splash-bar span");
+      const bootLogo = document.getElementById("boot-logo");
+      const splashLogo = splash.querySelector(".splash-logo");
       const pass = "•••••••••••••";
 
       const block = function (e) {
@@ -2439,21 +2428,44 @@
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
 
-      const bootLogo = document.getElementById("boot-logo");
+      /* --- Transition du plumbob : du centre du boot vers le plumbob du splash --- */
+      const travelPlumbob = function (done) {
+        if (!bootLogo || !splashLogo) { done(); return; }
 
-                  // 1) on attend que la page soit prête, puis on joue le plumbob
+        const r = splashLogo.getBoundingClientRect();   // position réelle dans le splash
+        const dx = (r.left + r.width / 2) - window.innerWidth / 2;
+        const dy = (r.top + r.height / 2) - window.innerHeight / 2;
+        const scale = r.width / 220;                    // 220 = taille de #boot-logo
+
+        bootLogo.style.animation = "none";
+        bootLogo.style.opacity = "1";
+        bootLogo.style.transition = "transform .9s cubic-bezier(.4,0,.2,1), opacity .9s ease";
+        bootLogo.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + scale + ")";
+
+        setTimeout(function () {
+          bootLogo.style.opacity = "0";
+          done();
+        }, 900);
+      };
+
+      // 1) on attend que la page soit prête, puis on joue le plumbob
       const playBoot = function () {
         if (bootLogo) bootLogo.classList.add("play");
+
         const end = function () {
-          if (boot) boot.classList.add("hidden");
-          if (bootLogo) bootLogo.style.opacity = "0";
+          // le splash est déjà en place derrière le boot : on le révèle
           if (splash) splash.classList.add("reveal");
-          setTimeout(function () {
-            if (boot) boot.style.display = "none";
-            if (bootLogo) bootLogo.style.display = "none";
-          }, 950);
+          // le plumbob voyage vers celui du splash
+          travelPlumbob(function () {
+            if (boot) boot.classList.add("hidden");
+            setTimeout(function () {
+              if (boot) boot.style.display = "none";
+              if (bootLogo) bootLogo.style.display = "none";
+            }, 950);
+          });
         };
-                if (bootLogo) {
+
+        if (bootLogo) {
           const onEnd = function (e) {
             if (e.animationName !== "boot-pop") return;
             bootLogo.removeEventListener("animationend", onEnd);
@@ -2461,8 +2473,9 @@
           };
           bootLogo.addEventListener("animationend", onEnd);
           setTimeout(end, 2500);
+        } else {
+          end();
         }
-
       };
 
       if (document.readyState === "complete") {
@@ -2470,7 +2483,6 @@
       } else {
         window.addEventListener("load", function () { requestAnimationFrame(playBoot); }, { once: true });
       }
-
 
       // 2) on attend la VRAIE fin de la barre
       const startTyping = function () {
@@ -2492,7 +2504,6 @@
         let done = false;
         const onBarEnd = function () { if (done) return; done = true; startTyping(); };
         bar.addEventListener("animationend", onBarEnd, { once: true });
-        // filet de sécurité si l'animation ne se déclenche pas
         setTimeout(onBarEnd, 8100);
       } else {
         setTimeout(startTyping, 8100);
