@@ -2156,6 +2156,15 @@
       const fill = (W - GAP * (row.length - 1)) / sum;
       rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
     }
+      if (id === "win-gallery") {
+        const g = d.querySelector(".project-grid");
+        if (g) requestAnimationFrame(function () { layoutMosaic(g); });
+      }
+      if (id === "win-archive") {
+        d.querySelectorAll(".project-grid.mosaic").forEach(function (g) {
+          requestAnimationFrame(function () { layoutMosaic(g); });
+        });
+      }
 
     let y = 0;
     rows.forEach(function (r) {
@@ -2190,10 +2199,6 @@
   window.addEventListener("resize", schedule);
   schedule();
 }
-
-
-    layoutMosaic(document.querySelector("#win-gallery .project-grid"));
-    document.querySelectorAll("#win-archive .project-grid.mosaic").forEach(layoutMosaic);
 
     /* ================= Formulaire contact ================= */
     const form = document.getElementById("contact-form");
