@@ -81,6 +81,16 @@
     -webkit-font-smoothing: antialiased;
     color: #1b1b1b;
   }
+  /* ---------- Bureau (fenêtre du site) ---------- */
+  .window {
+    position: relative;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  }
 
     /* ---------- Écran d'accueil façon macOS ---------- */
   #splash {
@@ -363,12 +373,15 @@
   }
 
   /* ---------- Scène ---------- */
-  .scene {
+   .scene {
     position: absolute;
     inset: 0;
-    background-image: url("fond.jpg");
+    background-image: url("images/BACKGROUND/windows_xpAEC.png");
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+  }
+
   }
   .scene::after {
     content: "";
