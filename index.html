@@ -169,8 +169,9 @@
     gap: 10px;
     margin-top: 10px;
     opacity: 0;
-    animation: splash-fade .5s ease 4.4s both;
+    animation: splash-fade .5s ease 1.4s both;  /* était 4.4s */
   }
+
   .splash-user { font-size: 18px; opacity: .85; }
 
   .splash-pass {
@@ -247,10 +248,11 @@
     55%  { opacity: 1; transform: scale(1.18); filter: brightness(1.8); }
     100% { opacity: 1; transform: scale(1); filter: brightness(1); }
   }
-  @keyframes boot-travel {
+    @keyframes boot-travel {
     0%   { transform: translateY(0) scale(1); }
-    100% { transform: translateY(-34vh) scale(.34); }
+    100% { transform: translateY(-8vh) scale(.34); }
   }
+
 
   
 
@@ -2292,14 +2294,15 @@
     if (splash) {
       document.body.classList.add("splash-on");
 
-      const dots = splash.querySelector(".splash-dots");
-      const pass = "••••••••";
+            const dots = splash.querySelector(".splash-dots");
+      const pass = "•••••••••••••";
       let i = 0;
       const typeTimer = setInterval(function () {
         if (!dots) return;
         dots.textContent = pass.slice(0, ++i);
         if (i >= pass.length) clearInterval(typeTimer);
       }, 330);
+
 
       const block = function (e) {
         if (!splash.classList.contains("hidden")) {
@@ -2322,20 +2325,27 @@
       };
 
             const bootLogo = document.getElementById("boot-logo");
+      const dots = splash.querySelector(".splash-dots");
+      const pass = "•••••••••••••";
 
-      // 1) le boot noir s'efface → le splash rose apparaît
+      // 1) le boot s'efface → le splash rose apparaît, le mot de passe se tape de zéro
       setTimeout(function () {
         if (boot) boot.classList.add("hidden");
         if (bootLogo) bootLogo.style.opacity = "0";
+
+        if (dots) {
+          dots.textContent = "";
+          let i = 0;
+          const typeTimer = setInterval(function () {
+            dots.textContent = pass.slice(0, ++i);
+            if (i >= pass.length) clearInterval(typeTimer);
+          }, 330);
+        }
+
         setTimeout(function () {
           if (boot) boot.style.display = "none";
           if (bootLogo) bootLogo.style.display = "none";
         }, 950);
-      }, 5000);
-
-      // 2) le splash reste visible, puis disparaît
-      setTimeout(function () {
-        hideSplash();
       }, 8000);
 }
 
