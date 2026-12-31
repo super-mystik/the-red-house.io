@@ -2336,7 +2336,11 @@
         setTimeout(function () { bootLogo.style.display = "none"; }, 5400);
       }
 
-      setTimeout(hideSplash, 5000);
+      setTimeout(function () {
+  if (boot) { boot.classList.add("hidden"); boot.style.display = "none"; }
+  hideSplash();
+}, 5000);
+
 
 
 
