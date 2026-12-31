@@ -1820,12 +1820,14 @@
       closeMenus();
       hideCtx();
       if (!d.open) d.showModal();
-           if (id === "win-gallery") {
+          if (id === "win-gallery") {
         const g = d.querySelector(".project-grid");
-        if (g) layoutMosaic(g);
+        if (g) requestAnimationFrame(function () { layoutMosaic(g); });
       }
       if (id === "win-archive") {
-        d.querySelectorAll(".project-grid.mosaic").forEach(layoutMosaic);
+        d.querySelectorAll(".project-grid.mosaic").forEach(function (g) {
+          requestAnimationFrame(function () { layoutMosaic(g); });
+        });
       }
 
       d.querySelectorAll("video").forEach(function (v) {
@@ -2156,15 +2158,6 @@
       const fill = (W - GAP * (row.length - 1)) / sum;
       rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
     }
-      if (id === "win-gallery") {
-        const g = d.querySelector(".project-grid");
-        if (g) requestAnimationFrame(function () { layoutMosaic(g); });
-      }
-      if (id === "win-archive") {
-        d.querySelectorAll(".project-grid.mosaic").forEach(function (g) {
-          requestAnimationFrame(function () { layoutMosaic(g); });
-        });
-      }
 
     let y = 0;
     rows.forEach(function (r) {
