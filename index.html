@@ -136,7 +136,9 @@
     filter: drop-shadow(0 0 40px rgba(255,255,255,.55));
     pointer-events: none;
     opacity: 0;
-    will-change: transform, opacity;
+        will-change: transform, opacity;
+    transition: opacity .9s ease, visibility .9s ease;
+
   }
   #boot-logo.play { animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both; }
   @keyframes boot-pop {
@@ -144,6 +146,7 @@
     55%  { opacity: 1; transform: scale(1.18); filter: brightness(1.8); }
     100% { opacity: 1; transform: scale(1); filter: brightness(1); }
   }
+  #boot-logo.hidden { opacity: 0; visibility: hidden; }
 
   /* ---------- Écran 2 : splash rose fluo à plat ---------- */
   #splash {
@@ -2420,15 +2423,20 @@
         document.addEventListener(ev, block, true);
       });
 
-      const hideSplash = function () {
+            const hideSplash = function () {
         if (splash.classList.contains("hidden")) return;
         splash.classList.add("hidden");
+        if (bootLogo) bootLogo.classList.add("hidden");
         document.body.classList.remove("splash-on");
         ["click", "pointerdown", "mousedown", "touchstart", "keydown", "wheel"].forEach(function (ev) {
           document.removeEventListener(ev, block, true);
         });
-        setTimeout(function () { splash.style.display = "none"; }, 950);
+        setTimeout(function () {
+          splash.style.display = "none";
+          if (bootLogo) bootLogo.style.display = "none";
+        }, 950);
       };
+
 
       /* --- Transition du plumbob : du centre du boot vers le plumbob du splash --- */
               const travelPlumbob = function (done) {
