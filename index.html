@@ -85,12 +85,6 @@
     /* ---------- Écran d'accueil façon macOS ---------- */
     #splash {
     position: fixed;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(1180px, 100%);
-    aspect-ratio: 16 / 10;
-    max-height: 92vh;
-    border-radius: 12px;
     inset: 0;
     z-index: 100;
     display: flex;
@@ -98,17 +92,24 @@
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: #000;
+    background: #ff2fb3;          /* aplat rose fluo, rien d'autre */
     color: #fff;
     font-family: "VT323", monospace;
     letter-spacing: 1px;
     transition: opacity .9s ease, visibility .9s ease;
     pointer-events: all;
     cursor: default;
+    overflow: hidden;
+  }
+  #splash::after { content: none; }   /* supprime le voile sombre */
+
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.12), rgba(0,0,0,.35));
+    z-index: -1;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   body.splash-on { overflow: hidden; }
-
 
   .splash-logo {
     width: 74px;
@@ -162,25 +163,7 @@
   }
   .splash-user { font-size: 18px; opacity: .85; }
 
-    .splash-pass {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 150px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(255,255,255,.14);
-    border: 1px solid rgba(255,255,255,.28);
-    font-size: 20px;
-    line-height: 1;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    opacity: 0;
-    transition: opacity .25s ease;
-  }
-  .splash-pass.typing { opacity: 1; }
-
-
+  .splash-pass {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -380,21 +363,12 @@
   }
 
   /* ---------- Scène ---------- */
-  .window {
-    position: relative;
-    width: min(1280px, 100%);
-    aspect-ratio: 16 / 10;
-    max-height: 92vh;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,.55);
-  }
- .scene {
+  .scene {
     position: absolute;
     inset: 0;
-    background-image: url("images/BACKGROUND/windows_xpAEC.png");
+    background-image: url("fond.jpg");
+    background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
   }
   .scene::after {
     content: "";
@@ -1121,11 +1095,7 @@
     <div class="splash-bar"><span></span></div>
     <div class="splash-login">
       <div class="splash-user">Super.mystik</div>
- 
-     <div class="splash-pass">
-        <span class="splash-dots"></span><span class="splash-caret"></span>
-      </div>
-
+      <div class="splash-pass">
         <span class="splash-dots"></span><span class="splash-caret"></span>
       </div>
     </div>
@@ -2254,25 +2224,20 @@
     }
 
             /* ================= Splash ================= */
-        const splash = document.getElementById("splash");
-    if (splash) {
+    const splash = document.getElementById("splash");
+        if (splash) {
       document.body.classList.add("splash-on");
 
-      const passBox = splash.querySelector(".splash-pass");
       const dots = splash.querySelector(".splash-dots");
       const pass = "••••••••";
       let i = 0;
-
-      setTimeout(function () {
-        if (passBox) passBox.classList.add("typing");
-      }, 600);
-
       const typeTimer = setInterval(function () {
         if (!dots) return;
         dots.textContent = pass.slice(0, ++i);
         if (i >= pass.length) clearInterval(typeTimer);
       }, 330);
 
+      /* Bloque toute interaction tant que le splash est là */
       const block = function (e) {
         if (!splash.classList.contains("hidden")) {
           e.preventDefault();
@@ -2292,7 +2257,6 @@
 
       setTimeout(hideSplash, 8300);
     }
-
 
 
 
