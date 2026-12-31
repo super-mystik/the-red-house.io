@@ -99,6 +99,8 @@
     transition: opacity .9s ease, visibility .9s ease;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    body.splash-on { overflow: hidden; }
+  #splash { pointer-events: all; cursor: default; }
 
   .splash-logo {
     width: 74px;
@@ -2204,9 +2206,11 @@
       });
     }
 
-        /* ================= Splash ================= */
+            /* ================= Splash ================= */
     const splash = document.getElementById("splash");
     if (splash) {
+      document.body.classList.add("splash-on");
+
       const dots = splash.querySelector(".splash-dots");
       const pass = "••••••••";
       let i = 0;
@@ -2217,9 +2221,12 @@
       }, 110);
 
       const hideSplash = function () {
+        if (splash.classList.contains("hidden")) return;
         splash.classList.add("hidden");
+        document.body.classList.remove("splash-on");
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
+
       setTimeout(hideSplash, 4600);
     }
 
