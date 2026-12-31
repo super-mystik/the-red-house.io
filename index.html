@@ -93,16 +93,55 @@
   }
 
     /* ---------- Écran d'accueil façon macOS ---------- */
+    /* ---------- Écran 1 : boot noir ---------- */
+  #boot {
+    position: fixed;
+    z-index: 101;
+    inset: 0;
+    margin: auto;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    transition: opacity .8s ease, visibility .8s ease;
+    pointer-events: all;
+  }
+  #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .boot-logo {
+    width: 96px;
+    height: 96px;
+    background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 26px rgba(255,255,255,.5));
+    animation: boot-in 1.1s ease both;
+  }
+  @keyframes boot-in {
+    0%   { opacity: 0; transform: scale(.7); filter: brightness(.3); }
+    60%  { opacity: 1; transform: scale(1.06); filter: brightness(1.5); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+
+  /* ---------- Écran 2 : splash rose fluo à plat ---------- */
   #splash {
     position: fixed;
-    inset: 0;
     z-index: 100;
+    inset: 0;
+    margin: auto;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: radial-gradient(circle at 50% 40%, #ff8fc7 0%, #ff5fa8 45%, #d63384 100%);
+    background: #ff2fa0;
     color: #fff;
     font-family: "VT323", monospace;
     letter-spacing: 1px;
@@ -111,15 +150,9 @@
     cursor: default;
     overflow: hidden;
   }
-  #splash::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.12), rgba(0,0,0,.35));
-    z-index: -1;
-  }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   body.splash-on { overflow: hidden; }
+
 
   .splash-logo {
     width: 74px;
@@ -1101,6 +1134,10 @@
 </style>
 </head>
 <body>
+  
+  <div id="boot">
+    <div class="boot-logo" aria-hidden="true"></div>
+  </div>
 
       <div id="splash">
     <div class="splash-logo" aria-hidden="true"></div>
@@ -2236,9 +2273,10 @@
       });
     }
 
-            /* ================= Splash ================= */
+                /* ================= Boot + Splash ================= */
+    const boot = document.getElementById("boot");
     const splash = document.getElementById("splash");
-        if (splash) {
+    if (splash) {
       document.body.classList.add("splash-on");
 
       const dots = splash.querySelector(".splash-dots");
@@ -2250,7 +2288,6 @@
         if (i >= pass.length) clearInterval(typeTimer);
       }, 330);
 
-      /* Bloque toute interaction tant que le splash est là */
       const block = function (e) {
         if (!splash.classList.contains("hidden")) {
           e.preventDefault();
@@ -2267,6 +2304,12 @@
         document.body.classList.remove("splash-on");
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
+
+      /* Le noir s'efface → le rose apparaît en dessous */
+      if (boot) {
+        setTimeout(function () { boot.classList.add("hidden"); }, 1500);
+        setTimeout(function () { boot.style.display = "none"; }, 2400);
+      }
 
       setTimeout(hideSplash, 8300);
     }
