@@ -48,9 +48,11 @@
       --modal-img-bg: #2c2c2e;
       --modal-separator: rgba(255,255,255,.10);
       --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
-      --sidebar-bg: #28282a;
-      --sidebar-text: #f5f5f7;
+      --sidebar-bg: #f5f5f7;
+      --sidebar-text: #28282a;
       --sidebar-border: rgba(255,255,255,.10);
+
+
     }
   }
   :root[data-theme="dark"] {
@@ -1512,7 +1514,8 @@
     </div>
     <div class="win-body">
       <div class="archive-tabs" role="tablist">
-        <button type="button" class="archive-tab is-active" data-archive-tab="graphism">Graphism</button>
+        <button type="button" class="archive-tab is-active" data-archive-tab="all">All</button>
+        <button type="button" class="archive-tab" data-archive-tab="graphism">Graphism</button>
         <button type="button" class="archive-tab" data-archive-tab="plastic">Plastic experiment</button>
       </div>
 
@@ -2460,7 +2463,7 @@
       });
     })();
      
-    /* ================= Filtre Archive ================= */
+        /* ================= Filtre Archive ================= */
     (function () {
       const tabs = document.querySelectorAll(".archive-tab");
       const win = document.getElementById("win-archive");
@@ -2470,7 +2473,8 @@
         win.querySelectorAll(".project-grid.mosaic").forEach(function (grid) {
           let visible = 0;
           grid.querySelectorAll("figure").forEach(function (fig) {
-            const match = (fig.getAttribute("data-cat") || "graphism") === cat;
+            const figCat = fig.getAttribute("data-cat") || "graphism";
+            const match = (cat === "all") || (figCat === cat);
             fig.classList.toggle("is-hidden", !match);
             if (match) visible++;
           });
@@ -2478,7 +2482,6 @@
           if (visible) requestAnimationFrame(function () { layoutMosaic(grid); });
         });
 
-        // cache les titres d'année dont toutes les grilles sont vides
         win.querySelectorAll(".archive-year").forEach(function (h) {
           const grid = h.nextElementSibling;
           if (!grid) return;
@@ -2494,7 +2497,7 @@
         });
       });
 
-      applyFilter("graphism");
+      applyFilter("all");
     })();
 
    
