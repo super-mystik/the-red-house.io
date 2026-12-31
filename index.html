@@ -2323,18 +2323,23 @@
         setTimeout(function () { splash.style.display = "none"; }, 950);
       };
 
-      const bootLogo = document.getElementById("boot-logo");
-setTimeout(function () {
-  if (boot) boot.classList.add("hidden");
-  if (bootLogo) bootLogo.style.opacity = "0";
-  hideSplash();
-  setTimeout(function () {
-    if (boot) boot.style.display = "none";
-    if (bootLogo) bootLogo.style.display = "none";
-  }, 950);
-}, 12000);
+            const bootLogo = document.getElementById("boot-logo");
 
-     }
+      // 1) le boot noir s'efface → le splash rose apparaît
+      setTimeout(function () {
+        if (boot) boot.classList.add("hidden");
+        if (bootLogo) bootLogo.style.opacity = "0";
+        setTimeout(function () {
+          if (boot) boot.style.display = "none";
+          if (bootLogo) bootLogo.style.display = "none";
+        }, 950);
+      }, 5000);
+
+      // 2) le splash reste visible, puis disparaît
+      setTimeout(function () {
+        hideSplash();
+      }, 8000);
+
 
 
         /* ================= Icônes déplaçables ================= */
