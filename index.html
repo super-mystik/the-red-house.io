@@ -37,7 +37,7 @@
 
   }
 
-  @media (prefers-color-scheme: dark) {
+    @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --modal-bg: #1c1c1e;
       --modal-titlebar: #28282a;
@@ -48,13 +48,12 @@
       --modal-img-bg: #2c2c2e;
       --modal-separator: rgba(255,255,255,.10);
       --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
-      --sidebar-bg: #f5f5f7;
-      --sidebar-text: #28282a;
+      --sidebar-bg: #28282a;
+      --sidebar-text: #f5f5f7;
       --sidebar-border: rgba(255,255,255,.10);
-
-
     }
   }
+ 
   :root[data-theme="dark"] {
     --modal-bg: #1c1c1e;
     --modal-titlebar: #28282a;
@@ -134,7 +133,7 @@
   }
  
   /* ---------- Écran 2 : splash rose fluo à plat ---------- */
- #splash {
+   #splash {
     position: fixed;
     z-index: 103;
     inset: 0;
@@ -156,9 +155,12 @@
     pointer-events: all;
     cursor: default;
     overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
   }
+  #splash.reveal { opacity: 1; visibility: visible; }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  body.splash-on { overflow: hidden; }
+
 
 
   .splash-logo {
@@ -2234,12 +2236,15 @@
     });
 
     /* ================= Mosaïque justifiée (galerie + archive) ================= */
-    function layoutMosaic(grid) {
+        function layoutMosaic(grid) {
   if (!grid) return;
   const GAP = 3;
   const TARGET_H = 230;
-  const figs = Array.from(grid.querySelectorAll("figure"));
+  const figs = Array.from(grid.querySelectorAll("figure")).filter(function (f) {
+    return !f.classList.contains("is-hidden");
+  });
   let raf = null;
+
 
   function layout() {
     const W = grid.clientWidth;
@@ -2355,15 +2360,17 @@
 
       const bootLogo = document.getElementById("boot-logo");
 
-      // 1) le boot s'efface (le splash rose est déjà dessous)
+            // 1) le boot s'efface, puis le splash rose se révèle
       setTimeout(function () {
         if (boot) boot.classList.add("hidden");
         if (bootLogo) bootLogo.style.opacity = "0";
+        if (splash) splash.classList.add("reveal");
         setTimeout(function () {
           if (boot) boot.style.display = "none";
           if (bootLogo) bootLogo.style.display = "none";
         }, 950);
       }, 5000);
+
 
       // 2) on attend la VRAIE fin de la barre
       const startTyping = function () {
@@ -2469,14 +2476,21 @@
       const win = document.getElementById("win-archive");
       if (!tabs.length || !win) return;
 
-      function applyFilter(cat) {
+            function applyFilter(cat) {
         win.querySelectorAll(".project-grid.mosaic").forEach(function (grid) {
           let visible = 0;
           grid.querySelectorAll("figure").forEach(function (fig) {
             const figCat = fig.getAttribute("data-cat") || "graphism";
             const match = (cat === "all") || (figCat === cat);
             fig.classList.toggle("is-hidden", !match);
-            if (match) visible++;
+            if (match) {
+              visible++;
+            } else {
+              fig.style.left = "";
+              fig.style.top = "";
+              fig.style.width = "";
+              fig.style.height = "";
+            }
           });
           grid.classList.toggle("is-hidden", visible === 0);
           if (visible) requestAnimationFrame(function () { layoutMosaic(grid); });
