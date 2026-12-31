@@ -35,6 +35,10 @@
     --sidebar-text: #1d1d1f;
     --sidebar-border: rgba(0,0,0,.08);
 
+    --scroll-thumb: rgba(0,0,0,.28);
+    --scroll-thumb-hover: rgba(0,0,0,.55);
+
+
 
   }
 
@@ -52,6 +56,9 @@
           --sidebar-bg: #e5e5e7;   /* barre grise */
       --sidebar-text: #f5f5f7;
       --sidebar-border: rgba(255,255,255,.10);
+
+      --scroll-thumb: rgba(0,0,0,.28);
+    --scroll-thumb-hover: rgba(0,0,0,.55);
     }
   }
  
@@ -68,6 +75,10 @@
            --sidebar-bg: #2c2c2e;
       --sidebar-text: #f5f5f7;
       --sidebar-border: rgba(255,255,255,.10);
+
+         --scroll-thumb: rgba(255,255,255,.30);
+      --scroll-thumb-hover: rgba(255,255,255,.60);
+
 
   }
 
@@ -1185,113 +1196,58 @@
 
   #win-archive figure.is-hidden { display: none; }
   #win-archive .archive-year.is-hidden { display: none; }
-  /* ---------- Sidebar façon macOS ---------- */
-  .modal-layout {
-    flex: 1 1 auto;
-    display: flex;
-    min-height: 0;
-    min-width: 0;
-    position: relative;
+   /* ---------- Scrollbar façon macOS ---------- */
+  .mac-window .win-body,
+  .mac-window .modal-content,
+  .mac-window {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+    overscroll-behavior: contain;
   }
 
-  .modal-sidebar {
-    flex: 0 0 168px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px 8px;
-    background: var(--sidebar-bg);
-    color: var(--sidebar-text);
-    border-right: 1px solid var(--sidebar-border);
-    overflow-y: auto;
-    user-select: none;
-    transition: background .2s ease, border-color .2s ease, flex-basis .22s ease,
-                padding .22s ease, opacity .18s ease;
+  .mac-window .win-body::-webkit-scrollbar,
+  .mac-window .modal-content::-webkit-scrollbar,
+  .mac-window::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
   }
 
-  .modal-sidebar .side-label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--sidebar-text);
-    opacity: .45;
-    padding: 4px 10px 6px;
-  }
-
-  .modal-sidebar button {
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -.01em;
-    text-align: left;
-    color: var(--sidebar-text);
+  .mac-window .win-body::-webkit-scrollbar-track,
+  .mac-window .modal-content::-webkit-scrollbar-track,
+  .mac-window::-webkit-scrollbar-track {
     background: transparent;
-    border: 0;
-    padding: 6px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background .12s ease, color .12s ease;
-  }
-  .modal-sidebar button:hover { background: rgba(127,127,127,.18); }
-  .modal-sidebar button:active { background: rgba(127,127,127,.28); }
-  .modal-sidebar button:focus-visible { outline: 2px solid #0071e3; outline-offset: -2px; }
-  .modal-sidebar button.is-current { background: #0071e3; color: #fff; }
-
-  .side-collapse {
-    margin-top: auto;
-    align-self: flex-start;
-    width: 26px;
-    height: 26px;
-    padding: 0 !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px !important;
-    opacity: .55;
-  }
-  .side-collapse:hover { opacity: 1; }
-
-  .mac-window.side-collapsed .modal-sidebar {
-    flex-basis: 0;
-    padding-left: 0;
-    padding-right: 0;
-    opacity: 0;
-    border-right-color: transparent;
-    pointer-events: none;
   }
 
-  .side-toggle {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 5;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border-radius: 50%;
-    border: 1px solid var(--sidebar-border);
-    background: var(--sidebar-bg);
-    color: var(--sidebar-text);
-    font-size: 13px;
-    line-height: 1;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background .15s ease, transform .15s ease;
+  /* le pouce est invisible au repos, il apparaît au survol */
+  .mac-window .win-body::-webkit-scrollbar-thumb,
+  .mac-window .modal-content::-webkit-scrollbar-thumb,
+  .mac-window::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+    transition: background .2s ease;
   }
-  .side-toggle:hover { background: var(--modal-img-bg); transform: scale(1.06); }
-  .side-toggle:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
-  .mac-window.side-collapsed .side-toggle { display: inline-flex; }
 
-  .modal-layout > .win-body { min-width: 0; }
-
-  @media (max-width: 720px) {
-    .modal-sidebar { display: none; }
-    .side-toggle { display: inline-flex; }
+  .mac-window .win-body:hover::-webkit-scrollbar-thumb,
+  .mac-window .modal-content:hover::-webkit-scrollbar-thumb,
+  .mac-window:hover::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    background-clip: content-box;
   }
+
+  .mac-window .win-body::-webkit-scrollbar-thumb:hover,
+  .mac-window .modal-content::-webkit-scrollbar-thumb:hover,
+  .mac-window::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+    background-clip: content-box;
+  }
+
+  .mac-window .win-body::-webkit-scrollbar-corner,
+  .mac-window::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
 
 </style>
 </head>
