@@ -48,7 +48,7 @@
       --modal-img-bg: #2c2c2e;
       --modal-separator: rgba(255,255,255,.10);
       --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
-      --sidebar-bg: #28282a;
+          --sidebar-bg: #e5e5e7;   /* barre grise */
       --sidebar-text: #f5f5f7;
       --sidebar-border: rgba(255,255,255,.10);
     }
@@ -64,9 +64,9 @@
     --modal-img-bg: #2c2c2e;
     --modal-separator: rgba(255,255,255,.10);
     --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
-    --sidebar-bg: #28282a;
-    --sidebar-text: #f5f5f7;
-    --sidebar-border: rgba(255,255,255,.10);
+          --sidebar-bg: #ffffff;              /* barre blanche */
+      --sidebar-text: #1d1d1f;
+      --sidebar-border: rgba(0,0,0,.12);
   }
 
   html, body { height: 100%; }
@@ -96,11 +96,12 @@
     /* ---------- Écran d'accueil façon macOS ---------- */
 
     /* ---------- Écran 1 : boot noir ---------- */
-  #boot {
+    #boot {
     position: fixed;
     z-index: 101;
-    inset: 0;
-    margin: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: min(1280px, 100%);
     aspect-ratio: 16 / 10;
     max-height: 92vh;
@@ -109,6 +110,8 @@
     transition: opacity .9s ease, visibility .9s ease;
     pointer-events: all;
   }
+
+
   #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
@@ -136,8 +139,9 @@
    #splash {
     position: fixed;
     z-index: 103;
-    inset: 0;
-    margin: auto;
+       top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: min(1280px, 100%);
     aspect-ratio: 16 / 10;
     max-height: 92vh;
@@ -211,7 +215,7 @@
     gap: 10px;
     margin-top: 10px;
     opacity: 0;
-    transition: opacity .5s ease;
+    transition: opacity .6s ease;
   }
   .splash-login.show { opacity: 1; }
 
@@ -681,7 +685,7 @@
     font-size: 13px;
     font-weight: 600;
     letter-spacing: -.01em;
-    color: var(--modal-heading);
+      color: var(--sidebar-text);
     margin-right: 44px;
     opacity: .92;
   }
@@ -2363,6 +2367,7 @@
             // 1) le boot s'efface, puis le splash rose se révèle
       setTimeout(function () {
         if (boot) boot.classList.add("hidden");
+       if (bootLogo) bootLogo.style.animation = "none";
         if (bootLogo) bootLogo.style.opacity = "0";
         if (splash) splash.classList.add("reveal");
         setTimeout(function () {
