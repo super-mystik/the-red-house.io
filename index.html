@@ -175,14 +175,15 @@
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* le plumbob du splash est masqué : celui du boot tient le rôle */
-  .splash-logo { display: none; }
+    /* le plumbob du splash : c'est lui qui reçoit celui du boot */
+  .splash-logo {
     width: 74px;
     height: 74px;
     background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 24px rgba(255,255,255,.65));
-    animation: splash-boot 1.4s ease both;
   }
+
   @keyframes splash-boot {
     0%   { opacity: 0; transform: scale(.6); filter: brightness(.2); }
     60%  { opacity: 1; transform: scale(1.05); filter: brightness(1.6); }
@@ -2429,16 +2430,20 @@
       };
 
       /* --- Transition du plumbob : du centre du boot vers le plumbob du splash --- */
-      const travelPlumbob = function (done) {
+            const travelPlumbob = function (done) {
         if (!bootLogo || !splashLogo) { done(); return; }
 
-        const r = splashLogo.getBoundingClientRect();   // position réelle dans le splash
+        const r = splashLogo.getBoundingClientRect();
         const dx = (r.left + r.width / 2) - window.innerWidth / 2;
         const dy = (r.top + r.height / 2) - window.innerHeight / 2;
-        const scale = r.width / 220;                    // 220 = taille de #boot-logo
+        const scale = r.width / 220;   // 220 = taille de #boot-logo
 
+        // on fige l'état de départ, puis on lance le trajet
         bootLogo.style.animation = "none";
         bootLogo.style.opacity = "1";
+        bootLogo.style.transform = "translate(0px, 0px) scale(1)";
+        bootLogo.getBoundingClientRect();   // force le reflow
+
         bootLogo.style.transition = "transform .9s cubic-bezier(.4,0,.2,1), opacity .9s ease";
         bootLogo.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + scale + ")";
 
