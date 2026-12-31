@@ -128,19 +128,21 @@
   #boot.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* ---------- Le plumbob, calque au-dessus des deux écrans ---------- */
-   #boot-logo {
+    #boot-logo {
     position: fixed;
     z-index: 102;
-    inset: 0;
-    margin: auto;
+    top: 50%;
+    left: 50%;
     width: 220px;
     height: 220px;
+    margin: -110px 0 0 -110px;   /* au lieu de inset:0 + margin:auto */
     background: url("images/LOGOS/pxl_plumbob.png") center / contain no-repeat;
     image-rendering: pixelated;
     filter: drop-shadow(0 0 40px rgba(255,255,255,.55));
     pointer-events: none;
     opacity: 0;
   }
+
   #boot-logo.play {
     animation: boot-pop 1.2s cubic-bezier(.2,1.4,.4,1) both;
   }
@@ -1205,18 +1207,21 @@
     overscroll-behavior: contain;
   }
 
-  .mac-window .win-body::-webkit-scrollbar,
-  .mac-window .modal-content::-webkit-scrollbar,
-  .mac-window::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
+    .mac-window .win-body::-webkit-scrollbar-thumb,
+  .mac-window .modal-content::-webkit-scrollbar-thumb,
+  .mac-window::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    background-clip: content-box;
+    border-radius: 999px;
+    border: 3px solid transparent;
+  }
+  .mac-window .win-body::-webkit-scrollbar-thumb:hover,
+  .mac-window .modal-content::-webkit-scrollbar-thumb:hover,
+  .mac-window::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+    background-clip: content-box;
   }
 
-  .mac-window .win-body::-webkit-scrollbar-track,
-  .mac-window .modal-content::-webkit-scrollbar-track,
-  .mac-window::-webkit-scrollbar-track {
-    background: transparent;
-  }
 
   /* le pouce est invisible au repos, il apparaît au survol */
   .mac-window .win-body::-webkit-scrollbar-thumb,
@@ -2445,12 +2450,16 @@
             if (bootLogo) bootLogo.style.display = "none";
           }, 950);
         };
-        if (bootLogo) {
-          bootLogo.addEventListener("animationend", end, { once: true });
-          setTimeout(end, 2500); // filet de sécurité
-        } else {
-          setTimeout(end, 1200);
+                if (bootLogo) {
+          const onEnd = function (e) {
+            if (e.animationName !== "boot-pop") return;
+            bootLogo.removeEventListener("animationend", onEnd);
+            end();
+          };
+          bootLogo.addEventListener("animationend", onEnd);
+          setTimeout(end, 2500);
         }
+
       };
 
       if (document.readyState === "complete") {
@@ -2600,84 +2609,6 @@
       });
 
       applyFilter("all");
-    })();
-
-       /* ================= Sidebar façon macOS ================= */
-    (function () {
-      const SKIP = ["win-gif", "win-flag", "win-photo", "win-desc", "win-projects"];
-      const ITEMS = [
-        { key: "item.about",    open: "win-cv" },
-        { key: "item.projects", open: "win-projects-list" },
-        { key: "item.parade",   open: "win-parade" },
-        { key: "item.archive",  open: "win-archive" },
-        { key: "item.news",     open: "win-news" },
-        { key: "item.gallery",  open: "win-gallery" },
-        { key: "item.contact",  open: "win-contact" }
-      ];
-
-      let collapsed = false;
-      try { collapsed = localStorage.getItem("sm_sidebar") === "0"; } catch (e) {}
-
-      function setCollapsed(v) {
-        collapsed = v;
-        document.querySelectorAll("dialog.mac-window").forEach(function (d) {
-          if (d.querySelector(".modal-sidebar")) d.classList.toggle("side-collapsed", v);
-        });
-        try { localStorage.setItem("sm_sidebar", v ? "0" : "1"); } catch (e) {}
-      }
-
-      document.querySelectorAll("dialog.mac-window").forEach(function (d) {
-        if (SKIP.indexOf(d.id) !== -1) return;
-        const body = d.querySelector(".win-body");
-        if (!body || d.querySelector(".modal-sidebar")) return;
-
-        const layout = document.createElement("div");
-        layout.className = "modal-layout";
-
-        const side = document.createElement("nav");
-        side.className = "modal-sidebar";
-        side.setAttribute("aria-label", "Navigation");
-
-        const label = document.createElement("div");
-        label.className = "side-label";
-        label.textContent = "REDHOUSE";
-        side.appendChild(label);
-
-        ITEMS.forEach(function (it) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.setAttribute("data-i18n", it.key);
-          b.textContent = it.key;
-          if (it.open === d.id) b.classList.add("is-current");
-          b.addEventListener("click", function () {
-            d.close();
-            openWin(it.open);
-          });
-          side.appendChild(b);
-        });
-
-        const collapse = document.createElement("button");
-        collapse.type = "button";
-        collapse.className = "side-collapse";
-        collapse.setAttribute("aria-label", "Réduire la barre latérale");
-        collapse.textContent = "‹";
-        collapse.addEventListener("click", function () { setCollapsed(true); });
-        side.appendChild(collapse);
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "side-toggle";
-        toggle.setAttribute("aria-label", "Afficher la barre latérale");
-        toggle.textContent = "›";
-        toggle.addEventListener("click", function () { setCollapsed(false); });
-
-        body.parentNode.insertBefore(layout, body);
-        layout.appendChild(side);
-        layout.appendChild(toggle);
-        layout.appendChild(body);
-
-        if (collapsed) d.classList.add("side-collapsed");
-      });
     })();
 
     /* ================= Init ================= */
