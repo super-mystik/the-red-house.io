@@ -30,6 +30,11 @@
     --modal-img-bg: #f5f5f7;
     --modal-separator: rgba(0,0,0,.08);
     --modal-shadow: 0 40px 100px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.20), 0 0 0 1px rgba(0,0,0,.08);
+
+    --sidebar-bg: #f6f6f6;
+    --sidebar-text: #1d1d1f;
+    --sidebar-border: rgba(0,0,0,.08);
+
   }
 
   @media (prefers-color-scheme: dark) {
@@ -43,6 +48,9 @@
       --modal-img-bg: #2c2c2e;
       --modal-separator: rgba(255,255,255,.10);
       --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
+      --sidebar-bg: #28282a;
+      --sidebar-text: #f5f5f7;
+      --sidebar-border: rgba(255,255,255,.10);
     }
   }
   :root[data-theme="dark"] {
@@ -55,6 +63,9 @@
     --modal-img-bg: #2c2c2e;
     --modal-separator: rgba(255,255,255,.10);
     --modal-shadow: 0 40px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08);
+    --sidebar-bg: #28282a;
+    --sidebar-text: #f5f5f7;
+    --sidebar-border: rgba(255,255,255,.10);
   }
 
   html, body { height: 100%; }
@@ -360,8 +371,7 @@
   }
 
   .i-flag       { top: 27%; left: 21%; }
-  .i-gif        { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-  .i-gif:hover  { transform: translate(-50%, -50%) translateY(-4px) scale(1.04); }
+  .i-gif        { top: 21%; left: 61%; }
   .i-cv         { top: 41%; left: 47%; }
   .i-projects   { top: 59%; left: 39%; }
   .i-parade     { top: 45%; left: 72%; }
@@ -370,7 +380,7 @@
 
   .i-news       { top: 39%; right: 4%; }
   .i-archive    { top: 51%; right: 12%; }
-  .i-gallery    { top: 83%; right: 4%; }
+  .i-gallery    { top: 73%; right: 4%; }
 
   /* ---------- Menu contextuel ---------- */
   .ctx-menu {
@@ -469,7 +479,7 @@
   }
 
   #win-gif {
-    width: fit-content;
+    width: auto;
     height: auto;
     max-width: 96vw;
     max-height: 92vh;
@@ -628,6 +638,12 @@
   }
 
   /* ---------- Fenêtre GIF : épouse la vidéo ---------- */
+    #win-gif {
+    width: min(96vw, 1400px);
+    height: min(92vh, 900px);
+    max-width: 96vw;
+    max-height: 92vh;
+  }
   #win-gif .win-body {
     padding: 0;
     overflow: hidden;
@@ -636,15 +652,16 @@
   }
   #win-gif video {
     display: block;
-    width: auto;
-    height: auto;
-    max-width: 96vw;
-    max-height: calc(92vh - 38px);
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
     border-radius: 0;
     box-shadow: none;
     background: #000;
   }
+
   #win-photo {
     width: fit-content;
     height: auto;
@@ -668,6 +685,20 @@
     box-shadow: none;
     background: #000;
   }
+  /*-- Fenêtre description (archive) --*/
+  <dialog id="win-desc" class="mac-window" aria-labelledby="t-desc">
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true">
+        <button class="dot dot-close" data-i18n-aria="aria.close" aria-label="Fermer"></button>
+        <span class="dot dot-min"></span>
+        <span class="dot dot-zoom"></span>
+      </span>
+      <span class="title" id="t-desc">Description</span>
+    </div>
+    <div class="win-body">
+      <p id="desc-text" style="font-size:14px;line-height:1.6;color:var(--modal-text);"></p>
+    </div>
+  </dialog>
 
   /* ---------- Fenêtre Flag : plein cadre ---------- */
   #win-flag .win-body {
@@ -752,36 +783,16 @@
   box-shadow: none;
 }
 #win-archive .project-grid figcaption {
-  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 8px;
+  font-size: 11px;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
 }
-
-  /* ---------- PARADE ---------- */
-  .parade-text {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--modal-muted);
-    margin: 0 0 18px;
-    max-width: 60ch;
-  }
-  #win-parade .parade-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 12px;
-    margin-bottom: 8px;
-  }
-  #win-parade .parade-grid figure { cursor: pointer; }
-  #win-parade .parade-grid img,
-  #win-parade .parade-grid video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    object-fit: contain;
-    border-radius: 16px;
-    background: var(--modal-img-bg);
-    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
-  }
-  #win-parade .parade-grid video { background: #000; }
 
   /* ---------- Fenêtre détail projet ---------- */
   #win-projects .win-body { padding: 28px 32px 36px; }
@@ -798,6 +809,85 @@
     font-size: 13px;
     line-height: 1.55;
     color: var(--modal-text);
+  }
+  /* ---------- PARADE ---------- */
+  #win-parade { width: min(920px, 94vw); }
+  #win-parade .win-body { padding: 32px 36px 44px; }
+
+  .parade-hero {
+    margin-bottom: 36px;
+  }
+  .parade-hero h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--modal-heading);
+    margin-bottom: 8px;
+  }
+  .parade-hero p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--modal-muted);
+    max-width: 62ch;
+  }
+
+  .parade-section { margin-bottom: 44px; }
+  .parade-section:last-child { margin-bottom: 0; }
+
+  .parade-section > h3 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--modal-muted);
+    margin-bottom: 6px;
+  }
+  .parade-section > .parade-lead {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--modal-text);
+    margin-bottom: 18px;
+    max-width: 68ch;
+  }
+
+  .parade-media {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .parade-media img,
+  .parade-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: var(--modal-img-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
+  }
+  .parade-media video { background: #000; }
+
+  .parade-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .parade-row img,
+  .parade-row video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: var(--modal-img-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
+  }
+  .parade-row video { background: #000; }
+
+  .parade-caption {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--modal-muted);
+    margin-top: 10px;
   }
 
   /* ---------- Formulaire de contact ---------- */
@@ -887,6 +977,39 @@
     .proj-card:hover,
     .project-grid img:hover { transform: none; }
   }
+   .titlebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border-bottom: 1px solid var(--sidebar-border);
+  }
+  .titlebar .title { color: var(--sidebar-text); }
+ 
+ #win-desc {
+    width: min(420px, 92vw);
+  }
+
+ #win-photo[open] { margin-right: auto; }
+ #win-desc[open] { margin-left: auto; margin-right: 4vw; }
+  #win-projects .proj-block {
+    margin: 22px 0;
+  }
+  #win-projects .proj-block img,
+  #win-projects .proj-block video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background: var(--modal-img-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 14px 36px rgba(0,0,0,.16);
+    margin-bottom: 8px;
+  }
+  #win-projects .proj-block video { background: #000; }
+  #win-projects .proj-block figcaption {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--modal-muted);
+  }
+
 </style>
 </head>
 <body>
@@ -897,7 +1020,7 @@
     <div class="menubar">
       <span class="brand">Super.mystik.no_corp</span>
 
-      <nav class="menus" aria-label="Menu principal">
+            <nav class="menus" aria-label="Menu principal">
         <div class="menu">
           <button type="button" aria-haspopup="true" aria-expanded="false" data-i18n="menu.file">File</button>
           <div class="menu-panel" role="menu">
@@ -916,8 +1039,9 @@
           <div class="menu-panel" role="menu">
             <button type="button" role="menuitem" data-copy="theoaoudiagraphicorp@gmail.com" data-i18n="item.copyEmail">Copier l'email</button>
             <button type="button" role="menuitem" data-copy="+33 7 49 54 67 75" data-i18n="item.copyPhone">Copier le téléphone</button>
-            <div class="sep" role="separator"></div>
             <button type="button" role="menuitem" data-copy="https://www.instagram.com/super.mystik/" data-i18n="item.copyInstagram">Copier le lien Instagram</button>
+            <div class="sep" role="separator"></div>
+                       <button type="button" role="menuitem" data-share data-i18n="item.share">Partager le portfolio</button>
           </div>
         </div>
 
@@ -928,20 +1052,16 @@
             <button type="button" role="menuitem" data-theme-set="dark" data-i18n="item.themeDark">Thème sombre</button>
             <div class="sep" role="separator"></div>
             <button type="button" role="menuitem" data-fullscreen data-i18n="item.fullscreen">Plein écran</button>
+            <button type="button" role="menuitem" data-lang-set="fr">Français</button>
+            <button type="button" role="menuitem" data-lang-set="en">English</button>
           </div>
         </div>
 
         <div class="menu">
           <button type="button" aria-haspopup="true" aria-expanded="false" data-i18n="menu.window">Window</button>
           <div class="menu-panel" role="menu">
-            <button type="button" role="menuitem" data-open="win-cv" data-i18n="item.about">About me</button>
             <button type="button" role="menuitem" data-open="win-news" data-i18n="item.news">News</button>
-            <button type="button" role="menuitem" data-open="win-archive" data-i18n="item.archive">Archive</button>
-            <button type="button" role="menuitem" data-open="win-projects-list" data-i18n="item.projects">Projects</button>
-            <button type="button" role="menuitem" data-open="win-parade" data-i18n="item.parade">PARADE</button>
-            <button type="button" role="menuitem" data-open="win-contact" data-i18n="item.contact">Contact</button>
             <button type="button" role="menuitem" data-open="win-gallery" data-i18n="item.gallery">Gallery</button>
-            <div class="sep" role="separator"></div>
             <button type="button" role="menuitem" data-open="win-gif">tic_tac.gif</button>
             <button type="button" role="menuitem" data-open="win-flag">SSS.bld</button>
           </div>
@@ -952,6 +1072,8 @@
           <div class="menu-panel" role="menu">
             <a role="menuitem" href="https://www.instagram.com/super.mystik/" target="_blank" rel="noopener" data-i18n="item.instagram">Instagram ↗</a>
             <a role="menuitem" href="mailto:theoaoudiagraphicorp@gmail.com" data-i18n="item.email">Email ↗</a>
+            <div class="sep" role="separator"></div>
+            <button type="button" role="menuitem" data-open="win-news" data-i18n="item.news">News</button>
           </div>
         </div>
 
@@ -963,6 +1085,7 @@
           </div>
         </div>
       </nav>
+
 
       <span class="spacer"></span>
 
@@ -1116,7 +1239,6 @@
       </div>
     </div>
   </dialog>
-
   <!-- Fenêtre Photo (galerie) -->
   <dialog id="win-photo" class="mac-window" aria-labelledby="t-photo">
     <div class="titlebar">
@@ -1197,7 +1319,7 @@
   </dialog>
 
   <!-- Fenêtre Archive -->
-  <dialog id="win-archive" class="mac-window" aria-labelledby="t-archive">
+    <dialog id="win-archive" class="mac-window" aria-labelledby="t-archive">
     <div class="titlebar">
       <span class="dots" aria-hidden="true">
         <button class="dot dot-close" data-i18n-aria="aria.close" aria-label="Fermer"></button>
@@ -1210,50 +1332,51 @@
 
      <h3 class="archive-year" data-year="2026">2026</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-title="The Trophy"><img src="images/thetrophy.png" alt="" loading="lazy"></figure>
+        <figure><img src="images/thetrophy.png" alt="" loading="lazy"></figure>
       </div>
 
      <h3 class="archive-year" data-year="2025">2025</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-title="Maison des feuilles"><img src="couverture_maisondesfeuilles.png" alt="" loading="lazy"></figure>
-        <figure data-title="Dr Moreau"><img src="couverture_drmoreau.png" alt="" loading="lazy"></figure>
-        <figure data-title="Frankenstein"><img src="couverture_frankenstein_03.png" alt="" loading="lazy"></figure>
-        <figure data-title="Fantastique 01"><img src="couverture_fantastique_01.png" alt="" loading="lazy"></figure>
-        <figure data-title="Fantastique 02"><img src="couverture_fantastique_02.png" alt="" loading="lazy"></figure>
-        <figure data-title="Fantastique 03"><img src="couverture_fantastique_03.png" alt="" loading="lazy"></figure>
-        <figure data-title="Autoportrait 01"><img src="autoportrait01.png" alt="" loading="lazy"></figure>
-        <figure data-title="Autoportrait 02"><img src="autoportrait02.png" alt="" loading="lazy"></figure>
-        <figure data-title="Autoportrait 03"><img src="autoportrait03.png" alt="" loading="lazy"></figure>
-        <figure data-title="Autoportrait 04"><img src="autoportrait04.png" alt="" loading="lazy"></figure>
-        <figure data-title="Portes ouvertes 2025"><img src="portesouvertes2025.png" alt="" loading="lazy"></figure>
+        <figure data-title="Couverture" data-desc="Couverture pour une collection de romans fantastiques"><img src="couverture_maisondesfeuilles.png" alt="" loading="lazy"></figure>
+        <figure><img src="couverture_drmoreau.png" alt="" loading="lazy"></figure>
+        <figure><img src="couverture_frankenstein_03.png" alt="" loading="lazy"></figure>
+        <figure><img src="couverture_fantastique_01.png" alt="" loading="lazy"></figure>
+        <figure><img src="couverture_fantastique_02.png" alt="" loading="lazy"></figure>
+        <figure><img src="couverture_fantastique_03.png" alt="" loading="lazy"></figure>
+       <figure><img src="autoportrait01.png" alt="" loading="lazy"></figure>
+        <figure><img src="autoportrait02.png" alt="" loading="lazy"></figure>
+        <figure><img src="autoportrait03.png" alt="" loading="lazy"></figure>
+        <figure><img src="autoportrait04.png" alt="" loading="lazy"></figure>
+        <figure><img src="portesouvertes2025.png" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2024">2024</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-title="Affiche minimaliste"><img src=" AfficheMinimalisto.jpg" alt="" loading="lazy"></figure>
-        <figure data-title="Bic complet"><img src="bic complet.jpg" alt="" loading="lazy"></figure>
-        <figure data-title="Maison Poincaré 01"><img src="maisonpoincaré_01.png" alt="" loading="lazy"></figure>
-        <figure data-title="Maison Poincaré 02"><img src="maisonpoincaré_02.png" alt="" loading="lazy"></figure>
-        <figure data-title="Maison Poincaré 03"><img src="maisonpoincaré_03.png" alt="" loading="lazy"></figure>
-        <figure data-title="Maison Poincaré 04"><img src="maisonpoincaré_04.png" alt="" loading="lazy"></figure>
-        <figure data-title="Maison Poincaré 05"><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
+        <figure><img src=" AfficheMinimalisto.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="bic complet.jpg" alt="" loading="lazy"></figure>
+        <figure><img src="maisonpoincaré_01.png" alt="" loading="lazy"></figure>
+        <figure><img src="maisonpoincaré_02.png" alt="" loading="lazy"></figure>
+        <figure><img src="maisonpoincaré_03.png" alt="" loading="lazy"></figure>
+        <figure><img src="maisonpoincaré_04.png" alt="" loading="lazy"></figure>
+        <figure><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2023">2023</h3>
       <div class="project-grid mosaic" data-archive>
-       <figure data-title="Poster"><img src="fuse1.png" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE01.01"><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE01.02"><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE01.03"><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE02.01"><img src="images/GRAPHISM/SCK/RULE02.01.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE02.02"><img src="images/GRAPHISM/SCK/RULE.02.02.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE02.03"><img src="images/GRAPHISM/SCK/RULE02.03.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE03.01"><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE03.02"><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
-       <figure data-title="SCK RULE03.03"><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="fuse1.png" alt="" loading="lazy"><figcaption>Poster</figcaption></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE02.01.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE.02.02.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE02.03.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
+       <figure><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
       </div>
     </div>
   </dialog>
+
 
   <!-- Fenêtre PARADE -->
   <dialog id="win-parade" class="mac-window" aria-labelledby="t-parade">
@@ -1266,40 +1389,67 @@
       <span class="title" id="t-parade">PARADE</span>
     </div>
     <div class="win-body">
-      <h3 class="archive-year">Projet 1 — Affiches</h3>
-      <p class="parade-text">Cinq affiches réalisées pour PARADE.</p>
-      <div class="project-grid parade-grid">
-        <figure><img src="images/PARADE/affiche1.jpg" alt="Affiche 1" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche2.jpg" alt="Affiche 2" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche3.jpg" alt="Affiche 3" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche4.jpg" alt="Affiche 4" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche5.jpg" alt="Affiche 5" loading="lazy"></figure>
+
+      <div class="parade-hero">
+        <h2>PARADE</h2>
+        <p>Projet de diplôme — direction artistique, identité visuelle et édition. Trois volets : le projet principal, la collection d'affiches et le livre mémoire.</p>
       </div>
 
-      <h3 class="archive-year">Projet 2 — Livre mémoire</h3>
-      <p class="parade-text">Le mémoire, présenté comme un livre.</p>
-      <div class="project-grid parade-grid">
-        <figure><img src="images/PARADE/memoire.jpg" alt="Mémoire" loading="lazy"></figure>
-        <figure><video src="images/PARADE/livre1.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure><video src="images/PARADE/livre2.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-        <figure><video src="images/PARADE/livre3.mp4" autoplay loop muted playsinline preload="metadata"></video></figure>
-      </div>
+      <!-- PROJET PRINCIPAL -->
+      <section class="parade-section">
+        <h3>Projet principal</h3>
+        <p class="parade-lead">Écris ici la présentation du projet principal : la démarche, le concept, les choix graphiques.</p>
 
-      <h3 class="archive-year">Projet 3 — Affiches, vêtements, magazines</h3>
-      <p class="parade-text">Trois affiches, des images de vêtements et trois magazines.</p>
-      <div class="project-grid parade-grid">
-        <figure><img src="images/PARADE/affiche6.jpg" alt="Affiche 6" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche7.jpg" alt="Affiche 7" loading="lazy"></figure>
-        <figure><img src="images/PARADE/affiche8.jpg" alt="Affiche 8" loading="lazy"></figure>
-        <figure><img src="images/PARADE/vetement1.jpg" alt="Vêtement 1" loading="lazy"></figure>
-        <figure><img src="images/PARADE/vetement2.jpg" alt="Vêtement 2" loading="lazy"></figure>
-        <figure><img src="images/PARADE/vetement3.jpg" alt="Vêtement 3" loading="lazy"></figure>
-        <figure><img src="images/PARADE/magazine1.jpg" alt="Magazine 1" loading="lazy"></figure>
-        <figure><img src="images/PARADE/magazine2.jpg" alt="Magazine 2" loading="lazy"></figure>
-        <figure><img src="images/PARADE/magazine3.jpg" alt="Magazine 3" loading="lazy"></figure>
-      </div>
+        <div class="parade-media">
+          <img src="images/PARADE/affiche1.jpg" alt="Affiche 1" loading="lazy">
+          <img src="images/PARADE/affiche2.jpg" alt="Affiche 2" loading="lazy">
+          <img src="images/PARADE/affiche3.jpg" alt="Affiche 3" loading="lazy">
+        </div>
+        <p class="parade-caption">Légende des trois affiches — remplace ce texte.</p>
+
+        <div class="parade-row">
+          <img src="images/PARADE/collection1.jpg" alt="Photo collection 1" loading="lazy">
+          <img src="images/PARADE/collection2.jpg" alt="Photo collection 2" loading="lazy">
+          <img src="images/PARADE/collection3.jpg" alt="Photo collection 3" loading="lazy">
+        </div>
+        <p class="parade-caption">Photos de la collection — remplace ce texte.</p>
+
+        <div class="parade-row">
+          <video src="images/PARADE/magazine1.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video src="images/PARADE/magazine2.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video src="images/PARADE/magazine3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
+        <p class="parade-caption">Vidéos des magazines — remplace ce texte.</p>
+      </section>
+
+      <!-- COLLECTION D'AFFICHES -->
+      <section class="parade-section">
+        <h3>Collection d'affiches</h3>
+        <p class="parade-lead">Écris ici la présentation de la collection de quatre affiches.</p>
+
+        <div class="parade-row">
+          <img src="images/PARADE/collection_affiche1.jpg" alt="Affiche collection 1" loading="lazy">
+          <img src="images/PARADE/collection_affiche2.jpg" alt="Affiche collection 2" loading="lazy">
+          <img src="images/PARADE/collection_affiche3.jpg" alt="Affiche collection 3" loading="lazy">
+          <img src="images/PARADE/collection_affiche4.jpg" alt="Affiche collection 4" loading="lazy">
+        </div>
+        <p class="parade-caption">Légende de la collection — remplace ce texte.</p>
+      </section>
+
+      <!-- LIVRE MÉMOIRE -->
+      <section class="parade-section">
+        <h3>Livre mémoire</h3>
+        <p class="parade-lead">Écris ici la présentation du mémoire : le sujet, la recherche, la forme du livre.</p>
+
+        <div class="parade-media">
+          <img src="images/PARADE/memoire.jpg" alt="Livre mémoire" loading="lazy">
+        </div>
+        <p class="parade-caption">Légende du mémoire — remplace ce texte.</p>
+      </section>
+
     </div>
   </dialog>
+
 
   <!-- Fenêtre liste des projets -->
   <dialog id="win-projects-list" class="mac-window" aria-labelledby="t-projects-list">
@@ -1347,11 +1497,12 @@
         <label for="cf-email"><span data-i18n="contact.email">Email</span>
           <input id="cf-email" type="email" name="email" required autocomplete="email" data-i18n-placeholder="contact.emailPh" placeholder="toi@exemple.com">
         </label>
-        <label for="cf-msg"><span data-i18n="contact.msg">Message</span>
-          <textarea id="cf-msg" name="message" rows="5" required data-i18n-placeholder="contact.msgPh" placeholder="Ton message…"></textarea>
+        <label for="cf-message"><span data-i18n="contact.message">Message</span>
+          <textarea id="cf-message" name="message" required data-i18n-placeholder="contact.messagePh" placeholder="Dis-moi ce que tu as en tête…"></textarea>
         </label>
-        <button type="submit" class="btn" data-i18n="contact.send">Envoyer</button>
-        <p class="form-note" data-i18n="contact.note">Le formulaire ouvre ton logiciel de mail avec le message pré-rempli.</p>
+        <button type="submit" data-i18n="contact.send">Envoyer le message</button>
+        <p class="hint" data-i18n="contact.hint">Ça ouvre ton application mail avec le message pré-rempli, il ne restera qu'à cliquer sur Envoyer ;)</p>
+        <p class="sent" id="contact-sent" role="status" aria-live="polite"></p>
       </form>
     </div>
   </dialog>
@@ -1364,333 +1515,617 @@
         <span class="dot dot-min"></span>
         <span class="dot dot-zoom"></span>
       </span>
-      <span class="title" id="t-help" data-i18n="win.help">Raccourcis clavier</span>
+      <span class="title" id="t-help" data-i18n="win.help">Aide</span>
     </div>
     <div class="win-body">
       <div class="about-grid">
-        <h4 data-i18n="help.keys">Raccourcis</h4>
-        <ul>
-          <li><kbd>Échap</kbd> — <span data-i18n="help.esc">fermer la fenêtre ou le menu</span></li>
-          <li><kbd>←</kbd> <kbd>→</kbd> — <span data-i18n="help.arrows">naviguer dans les menus</span></li>
-          <li><kbd>T</kbd> — <span data-i18n="help.theme">changer de thème</span></li>
-          <li><kbd>L</kbd> — <span data-i18n="help.lang">changer de langue</span></li>
-        </ul>
+        <h4 data-i18n="help.shortcuts">Raccourcis</h4>
+        <p data-i18n="help.keys">
+          <strong>Échap</strong> — fermer une fenêtre ou un menu<br>
+          <strong>Tab</strong> — naviguer entre les éléments
+        </p>
+        <h4 data-i18n="help.nav">Navigation</h4>
+        <p data-i18n="help.navText">Clique sur une icône du bureau pour ouvrir une fenêtre, tu peux aussi passer par la barre du haut !</p>
       </div>
     </div>
   </dialog>
-
   <script>
   (function () {
     "use strict";
 
-    /* ---------- Splash ---------- */
-    var splash = document.getElementById("splash");
-    function hideSplash() {
-      if (!splash) return;
-      splash.classList.add("hide");
-      setTimeout(function () { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 600);
-    }
-    if (document.readyState === "complete") hideSplash();
-    else window.addEventListener("load", hideSplash);
-    setTimeout(hideSplash, 2500); // filet de sécurité
-
-    /* ---------- Thème ---------- */
-    var root = document.documentElement;
-    var themeBtn = document.getElementById("theme-toggle");
-    var themeIcon = document.getElementById("theme-icon");
-    function applyTheme(t) {
-      root.setAttribute("data-theme", t);
-      try { localStorage.setItem("theme", t); } catch (e) {}
-      if (themeBtn) themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-      if (themeIcon) themeIcon.textContent = t === "dark" ? "☀" : "◐";
-    }
-    var savedTheme = null;
-    try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
-    applyTheme(savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-    if (themeBtn) themeBtn.addEventListener("click", function () {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-
-    /* ---------- Langue ---------- */
-    var langBtn = document.getElementById("lang-toggle");
-    var langCode = langBtn ? langBtn.querySelector(".lang-code") : null;
-    var i18n = {
+    /* ================= i18n ================= */
+    const I18N = {
       fr: {
-        "menu.file": "File", "menu.edit": "Edit", "menu.view": "View", "menu.window": "Window", "menu.go": "Go", "menu.help": "Help",
-        "item.about": "About me", "item.aboutShort": "À propos", "item.projects": "Projects", "item.parade": "PARADE",
-        "item.archive": "Archive", "item.contact": "Contact", "item.instagram": "Instagram ↗", "item.email": "Email ↗",
-        "item.copyEmail": "Copier l'email", "item.copyPhone": "Copier le téléphone", "item.copyInstagram": "Copier le lien Instagram",
-        "item.themeLight": "Thème clair", "item.themeDark": "Thème sombre", "item.fullscreen": "Plein écran",
-        "item.news": "News", "item.gallery": "Gallery", "item.shortcuts": "Raccourcis clavier",
-        "note.hello": "HELLO", "note.text": "Merci d'être passé·e //.// <br>J'espère que ce style te plaira aussi ! &lt;3",
-        "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗", "icon.news": "News",
-        "icon.archive": "Archive", "icon.projects": "Graphism", "icon.parade": "PARADE", "icon.instagram": "Instagram ↗",
-        "icon.contact": "Contact", "icon.gallery": "Gallery ↗",
-        "win.gallery": "Gallery", "win.about": "About me", "win.news": "News", "win.archive": "Archive",
-        "win.projects": "Graphism", "win.projDetail": "Selected Work", "win.contact": "Contact", "win.help": "Raccourcis clavier",
-        "about.contact": "Contact", "about.bio": "Bio",
+        "item.share": "Partager le portfolio",
+        "menu.file": "File", "menu.edit": "Edit", "menu.view": "View",
+        "menu.window": "Window", "menu.go": "Go", "menu.help": "Help",
+        "item.about": "About me", "item.projects": "Projects", "item.archive": "Archive",
+        "item.contact": "Contact", "item.news": "News", "item.gallery": "Gallery",
+        "item.parade": "PARADE",
+        "item.instagram": "Instagram ↗", "item.email": "Email ↗",
+        "item.copyEmail": "Copier l'email", "item.copyPhone": "Copier le téléphone",
+        "item.copyInstagram": "Copier le lien Instagram",
+        "item.themeLight": "Thème clair", "item.themeDark": "Thème sombre",
+        "item.fullscreen": "Plein écran", "item.shortcuts": "Raccourcis clavier",
+        "win.gif": "tic_tac.gif", "win.flag": "SSS.bld", "win.gallery": "Gallery",
+        "win.about": "About me", "win.news": "News", "win.archive": "Archive",
+        "win.projects": "Projects", "win.contact": "Contact", "win.help": "Aide",
+        "win.parade": "PARADE",
+        "gallery.item1": "Visuel 1", "gallery.item2": "Visuel 2",
+        "gallery.item3": "Visuel 3", "gallery.item4": "Visuel 4",
+        "gallery.item5": "Visuel 5", "gallery.item6": "Visuel 6",
+        "about.contact": "Contact", "about.bio": "Bio", "about.awards": "Awards", "about.press": "Press",
         "about.bioText": "Je suis un jeune designer qui aime la popculture. Mon travail sera toujours politique puisqu'un visuel interroge et questionne les gens.",
-        "about.awards": "Awards", "about.press": "Press",
-        "news.date1": "2028", "news.text1": "Projet de diplôme de MASTER2",
-        "news.date2": "1 Janvier 2027", "news.text2": "Mise en ligne du site by super.mystik <3",
-        "contact.name": "Nom", "contact.namePh": "Ton nom", "contact.email": "Email", "contact.emailPh": "toi@exemple.com",
-        "contact.msg": "Message", "contact.msgPh": "Ton message…", "contact.send": "Envoyer",
-        "contact.note": "Le formulaire ouvre ton logiciel de mail avec le message pré-rempli.",
-        "help.keys": "Raccourcis", "help.esc": "fermer la fenêtre ou le menu", "help.arrows": "naviguer dans les menus",
-        "help.theme": "changer de thème", "help.lang": "changer de langue"
+        "news.date1": "Décembre 2026", "news.text1": "Nouveau portfolio en ligne — fenêtres, bureau et barre de menu façon macOS.",
+        "news.date2": "Novembre 2026", "news.text2": "Sélection de projets 3D et motion, disponibles dans la fenêtre Projects.",
+        "archive.empty": "Archive — contenu à venir.",
+        "parade.empty": "PARADE — projet de diplôme, 3 projets. Contenu à venir.",
+        "contact.name": "Nom", "contact.namePh": "Ton nom",
+        "contact.email": "Email", "contact.emailPh": "toi@exemple.com",
+        "contact.message": "Message", "contact.messagePh": "Dis-moi ce que tu as en tête…",
+        "contact.send": "Envoyer le message",
+        "contact.hint": "Ça ouvre ton application mail avec le message pré-rempli — il ne reste qu'à cliquer sur Envoyer.",
+        "contact.sent": "Ton client mail s'ouvre…",
+        "help.shortcuts": "Raccourcis",
+        "help.keys": "<strong>Échap</strong> — fermer une fenêtre ou un menu<br><strong>Tab</strong> — naviguer entre les éléments",
+        "help.nav": "Navigation",
+        "help.navText": "Clique sur une icône du bureau pour ouvrir une fenêtre, ou passe par la barre du haut.",
+        "note.hello": "HELLO",
+        "note.text": "Merci d'être passé·e //.// <br>J'espère que ce style te plaira aussi ! &lt;3",
+        "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗",
+        "icon.news": "News", "icon.archive": "Archive", "icon.projects": "Projects",
+        "icon.parade": "PARADE",
+        "icon.instagram": "Instagram ↗", "icon.contact": "Contact", "icon.gallery": "Gallery ↗",
+        "aria.lang": "Changer la langue", "aria.theme": "Basculer le thème des fenêtres",
+        "aria.close": "Fermer", "aria.avatar": "Avatar de Super.mystik",
+        "copied": "Copié ✓", "proj.title": "Selected Work",
+        "proj.view": "Voir le projet", "proj.preview": "Aperçu du projet", "proj.image": "Image du projet"
       },
       en: {
-        "menu.file": "File", "menu.edit": "Edit", "menu.view": "View", "menu.window": "Window", "menu.go": "Go", "menu.help": "Help",
-        "item.about": "About me", "item.aboutShort": "About", "item.projects": "Projects", "item.parade": "PARADE",
-        "item.archive": "Archive", "item.contact": "Contact", "item.instagram": "Instagram ↗", "item.email": "Email ↗",
-        "item.copyEmail": "Copy email", "item.copyPhone": "Copy phone", "item.copyInstagram": "Copy Instagram link",
-        "item.themeLight": "Light theme", "item.themeDark": "Dark theme", "item.fullscreen": "Fullscreen",
-        "item.news": "News", "item.gallery": "Gallery", "item.shortcuts": "Keyboard shortcuts",
-        "note.hello": "HELLO", "note.text": "Thanks for stopping by //.// <br>Hope you like this style too! &lt;3",
-        "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗", "icon.news": "News",
-        "icon.archive": "Archive", "icon.projects": "Graphism", "icon.parade": "PARADE", "icon.instagram": "Instagram ↗",
-        "icon.contact": "Contact", "icon.gallery": "Gallery ↗",
-        "win.gallery": "Gallery", "win.about": "About me", "win.news": "News", "win.archive": "Archive",
-        "win.projects": "Graphism", "win.projDetail": "Selected Work", "win.contact": "Contact", "win.help": "Keyboard shortcuts",
-        "about.contact": "Contact", "about.bio": "Bio",
-        "about.bioText": "I'm a young designer who loves pop culture. My work will always be political, because a visual questions people.",
-        "about.awards": "Awards", "about.press": "Press",
-        "news.date1": "2028", "news.text1": "MASTER2 graduation project",
-        "news.date2": "January 1, 2027", "news.text2": "Website launched by super.mystik <3",
-        "contact.name": "Name", "contact.namePh": "Your name", "contact.email": "Email", "contact.emailPh": "you@example.com",
-        "contact.msg": "Message", "contact.msgPh": "Your message…", "contact.send": "Send",
-        "contact.note": "The form opens your mail app with the message pre-filled.",
-        "help.keys": "Shortcuts", "help.esc": "close window or menu", "help.arrows": "navigate menus",
-        "help.theme": "switch theme", "help.lang": "switch language"
+        "item.share": "Share portfolio",
+        "menu.file": "File", "menu.edit": "Edit", "menu.view": "View",
+        "menu.window": "Window", "menu.go": "Go", "menu.help": "Help",
+        "item.about": "About me", "item.projects": "Projects", "item.archive": "Archive",
+        "item.contact": "Contact", "item.news": "News", "item.gallery": "Gallery",
+        "item.parade": "PARADE",
+        "item.instagram": "Instagram ↗", "item.email": "Email ↗",
+        "item.copyEmail": "Copy email", "item.copyPhone": "Copy phone number",
+        "item.copyInstagram": "Copy Instagram link",
+        "item.themeLight": "Light theme", "item.themeDark": "Dark theme",
+        "item.fullscreen": "Full screen", "item.shortcuts": "Keyboard shortcuts",
+        "win.gif": "tic_tac.gif", "win.flag": "SSS.bld", "win.gallery": "Gallery",
+        "win.about": "About me", "win.news": "News", "win.archive": "Archive",
+        "win.projects": "Projects", "win.contact": "Contact", "win.help": "Help",
+        "win.parade": "PARADE",
+        "gallery.item1": "Visual 1", "gallery.item2": "Visual 2",
+        "gallery.item3": "Visual 3", "gallery.item4": "Visual 4",
+        "gallery.item5": "Visual 5", "gallery.item6": "Visual 6",
+        "about.contact": "Contact", "about.bio": "Bio", "about.awards": "Awards", "about.press": "Press",
+        "about.bioText": "I'm a young designer who loves pop culture. My work will always be political, because a visual asks questions and interrogates people.",
+        "news.date1": "December 2026", "news.text1": "New portfolio online — macOS-style windows, desktop and menu bar.",
+        "news.date2": "November 2026", "news.text2": "A selection of 3D and motion projects, available in the Projects window.",
+        "archive.empty": "Archive — coming soon.",
+        "parade.empty": "PARADE — graduation project, 3 projects. Coming soon.",
+        "contact.name": "Name", "contact.namePh": "Your name",
+        "contact.email": "Email", "contact.emailPh": "you@example.com",
+        "contact.message": "Message", "contact.messagePh": "Tell me what you have in mind…",
+        "contact.send": "Send message",
+        "contact.hint": "This opens your mail app with the message pre-filled — just hit Send.",
+        "contact.sent": "Opening your mail app…",
+        "help.shortcuts": "Shortcuts",
+        "help.keys": "<strong>Esc</strong> — close a window or menu<br><strong>Tab</strong> — move between elements",
+        "help.nav": "Navigation",
+        "help.navText": "Click a desktop icon to open a window, or use the menu bar at the top.",
+        "note.hello": "HELLO",
+        "note.text": "Thanks for stopping by //.// <br>Hope you like this style too! &lt;3",
+        "icon.gif": "tic_tac.gif ↗", "icon.flag": "SSS.bld", "icon.cv": "CV_2000 ↗",
+        "icon.news": "News", "icon.archive": "Archive", "icon.projects": "Projects",
+        "icon.parade": "PARADE",
+        "icon.instagram": "Instagram ↗", "icon.contact": "Contact", "icon.gallery": "Gallery ↗",
+        "aria.lang": "Switch language", "aria.theme": "Toggle window theme",
+        "aria.close": "Close",         "aria.avatar": "Super.mystik avatar",
+        "copied": "Copied ✓",
+        "proj.title": "Selected Work",
+        "proj.view": "View project",
+        "proj.preview": "Project preview",
+        "proj.image": "Project image"
       }
     };
-    var currentLang = "fr";
-    try { currentLang = localStorage.getItem("lang") || "fr"; } catch (e) {}
+
+    I18N.fr["win.projDetail"] = "Selected Work";
+    I18N.en["win.projDetail"] = "Selected Work";
+
+    let lang = "fr";
+    try { lang = localStorage.getItem("sm_lang") || "fr"; } catch (e) {}
+    if (!I18N[lang]) lang = "fr";
+
     function applyLang(l) {
-      currentLang = l;
-      var dict = i18n[l] || i18n.fr;
+      lang = l;
+      const dict = I18N[l];
+      document.documentElement.lang = l;
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n");
+        const k = el.getAttribute("data-i18n");
         if (dict[k] != null) el.innerHTML = dict[k];
       });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n-placeholder");
-        if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
-      });
       document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n-aria");
+        const k = el.getAttribute("data-i18n-aria");
         if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
       });
-      if (langCode) langCode.textContent = l.toUpperCase();
-      document.documentElement.setAttribute("lang", l);
-      try { localStorage.setItem("lang", l); } catch (e) {}
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+      });
+      const code = document.querySelector("#lang-toggle .lang-code");
+      if (code) code.textContent = l.toUpperCase();
+      const lt = document.getElementById("lang-toggle");
+      if (lt) lt.setAttribute("aria-label", dict["aria.lang"]);
+      renderProjects();
+      try { localStorage.setItem("sm_lang", l); } catch (e) {}
     }
-    applyLang(currentLang);
-    if (langBtn) langBtn.addEventListener("click", function () {
-      applyLang(currentLang === "fr" ? "en" : "fr");
-    });
 
-    /* ---------- Horloge (format AM/PM) ---------- */
-    var clock = document.getElementById("clock");
-    function tick() {
-      if (!clock) return;
-      var now = new Date();
-      var h = now.getHours();
-      var m = now.getMinutes();
-      var ampm = h >= 12 ? "PM" : "AM";
-      h = h % 12; if (h === 0) h = 12;
-      clock.textContent = h + ":" + (m < 10 ? "0" + m : m) + " " + ampm;
+    /* ================= Thème ================= */
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      const btn = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      if (btn) btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      if (icon) icon.textContent = t === "dark" ? "☾" : "☀";
+      try { localStorage.setItem("sm_theme", t); } catch (e) {}
     }
-    tick();
-    setInterval(tick, 15000);
 
-    /* ---------- Menus ---------- */
-    var menus = document.querySelectorAll(".menu");
-    function closeMenus(except) {
-      menus.forEach(function (m) {
-        if (m === except) return;
+    let theme = "light";
+    try { theme = localStorage.getItem("sm_theme") || "light"; } catch (e) {}
+    applyTheme(theme);
+
+    /* ================= Horloge ================= */
+    function tickClock() {
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const loc = lang === "fr" ? "fr-FR" : "en-GB";
+  const d = new Date();
+  const date = d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: true });
+  el.textContent = date + " · " + time;
+}
+
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    /* ================= Menus ================= */
+    function closeMenus() {
+      document.querySelectorAll(".menu.open").forEach(function (m) {
         m.classList.remove("open");
-        var b = m.querySelector("button[aria-haspopup]");
+        const b = m.querySelector("button");
         if (b) b.setAttribute("aria-expanded", "false");
       });
     }
-    menus.forEach(function (m) {
-      var btn = m.querySelector("button[aria-haspopup]");
-      if (!btn) return;
+
+    document.querySelectorAll(".menu > button").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
-        var isOpen = m.classList.contains("open");
+        const menu = btn.parentElement;
+        const wasOpen = menu.classList.contains("open");
         closeMenus();
-        if (!isOpen) { m.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
-      });
-      m.addEventListener("mouseenter", function () {
-        if (document.querySelector(".menu.open")) { closeMenus(m); m.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+        if (!wasOpen) {
+          menu.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
       });
     });
-    document.addEventListener("click", function () { closeMenus(); hideCtx(); });
 
-    /* ---------- Fenêtres ---------- */
-    var openDialogs = [];
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".menu")) closeMenus();
+      if (!e.target.closest("#ctx-projects")) hideCtx();
+    });
+
+    /* ================= Fenêtres ================= */
     function openWin(id) {
-      var d = document.getElementById(id);
+      const d = document.getElementById(id);
       if (!d) return;
-      if (d.open) { d.focus(); return; }
-      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-      openDialogs.push(d);
-      var v = d.querySelector("video");
-      if (v) { try { v.currentTime = 0; v.play(); } catch (e) {} }
+      closeMenus();
+      hideCtx();
+      if (!d.open) d.showModal();
+      d.querySelectorAll("video").forEach(function (v) {
+        try { v.currentTime = 0; v.play(); } catch (e) {}
+      });
     }
-    function closeWin(d) {
-      if (!d) return;
-      if (typeof d.close === "function") d.close(); else d.removeAttribute("open");
-      var v = d.querySelector("video");
-      if (v) { try { v.pause(); } catch (e) {} }
-      openDialogs = openDialogs.filter(function (x) { return x !== d; });
-    }
+
     document.querySelectorAll("[data-open]").forEach(function (el) {
       el.addEventListener("click", function (e) {
         e.preventDefault();
-        closeMenus(); hideCtx();
         openWin(el.getAttribute("data-open"));
       });
     });
+
     document.querySelectorAll("dialog.mac-window").forEach(function (d) {
-      d.addEventListener("click", function (e) { if (e.target === d) closeWin(d); });
-      var c = d.querySelector(".dot-close");
-      if (c) c.addEventListener("click", function () { closeWin(d); });
-      var z = d.querySelector(".dot-zoom");
-      if (z) z.addEventListener("click", function () { d.classList.toggle("zoomed"); });
+      d.addEventListener("close", function () {
+        d.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} });
+      });
+      d.addEventListener("click", function (e) {
+        if (e.target === d) d.close();
+      });
+      const closeBtn = d.querySelector(".dot-close");
+      if (closeBtn) closeBtn.addEventListener("click", function () { d.close(); });
     });
 
-    /* ---------- Copier ---------- */
+    /* ================= Copier ================= */
+    let toastTimer = null;
+    function toast(msg) {
+      let t = document.getElementById("sm-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "sm-toast";
+        t.style.cssText = "position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 16px;border-radius:999px;font:13px/1.4 system-ui,sans-serif;z-index:99999;opacity:0;transition:opacity .2s;pointer-events:none;";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.style.opacity = "0"; }, 1600);
+    }
+
     document.querySelectorAll("[data-copy]").forEach(function (el) {
       el.addEventListener("click", function () {
-        var txt = el.getAttribute("data-copy");
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+        const txt = el.getAttribute("data-copy");
+        const done = function () { toast(I18N[lang].copied); closeMenus(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          ta.remove(); done();
+        }
+      });
+    });
+
+    /* ================= Thème / plein écran ================= */
+    document.querySelectorAll("[data-theme-set]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        applyTheme(el.getAttribute("data-theme-set"));
         closeMenus();
       });
     });
 
-    /* ---------- Plein écran ---------- */
     document.querySelectorAll("[data-fullscreen]").forEach(function (el) {
       el.addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
         closeMenus();
-        if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
-        else if (document.exitFullscreen) document.exitFullscreen();
+      });
+    });
+  
+   document.querySelectorAll("[data-lang-set]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        applyLang(el.getAttribute("data-lang-set"));
+        tickClock();
+        closeMenus();
       });
     });
 
-    /* ---------- Thème via menu ---------- */
-    document.querySelectorAll("[data-theme-set]").forEach(function (el) {
-      el.addEventListener("click", function () { applyTheme(el.getAttribute("data-theme-set")); closeMenus(); });
+    /* ================= Boutons barre ================= */
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) langBtn.addEventListener("click", function () {
+      applyLang(lang === "fr" ? "en" : "fr");
+      tickClock();
     });
 
-    /* ---------- Menu contextuel Graphism ---------- */
-    var ctx = document.getElementById("ctx-projects");
-    function hideCtx() { if (ctx) ctx.classList.remove("show"); }
-    var projIcon = document.querySelector(".icon.i-projects");
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.addEventListener("click", function () {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+ 
+   document.querySelectorAll("[data-share]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        const url = window.location.href;
+        if (navigator.share) { navigator.share({ title: "Super.mystik", url: url }); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(url); toast(I18N[lang].copied); }
+        closeMenus();
+      });
+    });
+
+    /* ================= Menu contextuel Graphism ================= */
+    const ctx = document.getElementById("ctx-projects");
+    function hideCtx() { if (ctx) ctx.classList.remove("open"); }
+    const projIcon = document.querySelector(".i-projects");
     if (projIcon && ctx) {
       projIcon.addEventListener("contextmenu", function (e) {
         e.preventDefault();
-        ctx.style.left = e.pageX + "px";
-        ctx.style.top = e.pageY + "px";
-        ctx.classList.add("show");
+        ctx.style.left = Math.min(e.clientX, window.innerWidth - 220) + "px";
+        ctx.style.top = Math.min(e.clientY, window.innerHeight - 120) + "px";
+        ctx.classList.add("open");
       });
     }
 
-    /* ---------- Galerie : clic pour agrandir ---------- */
-    var photoWin = document.getElementById("win-photo");
-    var photoImg = document.getElementById("photo-img");
-    document.querySelectorAll("#win-gallery figure img").forEach(function (img) {
-      img.addEventListener("click", function () {
-        if (photoImg) photoImg.src = img.src;
-        openWin("win-photo");
-      });
-    });
-
-    /* ---------- Archive : nom du projet au clic ---------- */
-    document.querySelectorAll("[data-archive] figure").forEach(function (fig) {
-      fig.addEventListener("click", function () {
-        var title = fig.getAttribute("data-title") || "";
-        var img = fig.querySelector("img");
-        if (photoImg && img) photoImg.src = img.src;
-        var t = document.getElementById("t-photo");
-        if (t) t.textContent = title;
-        openWin("win-photo");
-      });
-    });
-
-    /* ---------- Projets ---------- */
-    var projects = [
-      { title: "The Trophy", text: "Identité visuelle et affiche pour The Trophy.", images: ["images/thetrophy.png"] },
-      { title: "Maison des feuilles", text: "Couverture de livre — Maison des feuilles.", images: ["couverture_maisondesfeuilles.png"] },
-      { title: "Dr Moreau", text: "Couverture de livre — Dr Moreau.", images: ["couverture_drmoreau.png"] },
-      { title: "Frankenstein", text: "Couverture de livre — Frankenstein.", images: ["couverture_frankenstein_03.png"] },
-      { title: "Fantastique", text: "Série de trois couvertures Fantastique.", images: ["couverture_fantastique_01.png", "couverture_fantastique_02.png", "couverture_fantastique_03.png"] },
-      { title: "Autoportraits", text: "Série d'autoportraits.", images: ["autoportrait01.png", "autoportrait02.png", "autoportrait03.png", "autoportrait04.png"] },
-      { title: "SCK", text: "Série d'affiches SCK.", images: ["images/GRAPHISM/SCK/RULE01.01.jpg", "images/GRAPHISM/SCK/RULE02.01.jpg", "images/GRAPHISM/SCK/RULE03.01.jpg"] }
+    /* ================= Projets ================= */
+        const PROJECTS = [
+      {
+        id: "p1",
+        img: "images/GRAPHISM/jeuserieux_ecoute_logo.png",
+        fr: "jeu vidéo", en: "video game",
+        dfr: "Création d'un jeu sérieux pour le conseil départemental de la Nièvre, pour permettre aux jeunes de découvrir les aides auxquelles ils peuvent prétendre : ici l'aide à l'écoute. (en équipe)",
+        den: "",
+        blocks: [
+          { type: "text", fr: "Texte d'intro du projet — remplace-moi.", en: "Project intro text — replace me." },
+          { type: "image", src: "images/GRAPHISM/p1_img1.jpg", fr: "Légende image 1", en: "Image 1 caption" },
+          { type: "image", src: "images/GRAPHISM/p1_img2.jpg", fr: "Légende image 2", en: "Image 2 caption" },
+          { type: "video", src: "images/GRAPHISM/p1_video.mp4", fr: "Légende vidéo", en: "Video caption" },
+          { type: "text", fr: "Texte de conclusion — remplace-moi.", en: "Closing text — replace me." }
+        ]
+      },
+      {
+        id: "p2",
+        img: "images/GRAPHISM/festivaldesirdesirs_logo.png",
+        fr: "teaser de festival", en: "festival teaser",
+        dfr: "Réalisation d'un teaser vidéo pour un festival LGBTQIA+. (en équipe)",
+        den: "",
+        blocks: [
+          { type: "text", fr: "Texte du projet 2.", en: "Project 2 text." },
+          { type: "image", src: "images/GRAPHISM/p2_img1.jpg", fr: "Légende", en: "Caption" }
+        ]
+      },
+      {
+        id: "p3",
+        img: "images/GRAPHISM/AFFICHEOBSES.JPG",
+        fr: "bande-annonce", en: "teaser",
+        dfr: "Reproduction d'une bande annonce de film : ici Obsession, sorti en 2026. (en équipe)",
+        den: "",
+        blocks: [
+          { type: "text", fr: "Texte du projet 3.", en: "Project 3 text." }
+        ]
+      },
+      {
+        id: "p4",
+        img: "images/GRAPHISM/SIMKA_kussikussi_logo.png",
+        fr: "aire de jeux pour enfants", en: "playground area",
+        dfr: "Imagination et réalisation d'une aire de jeux sur le thème de kussi kussi metsa, un poème Suédois",
+        den: "",
+        blocks: [
+          { type: "text", fr: "Texte du projet 4.", en: "Project 4 text." }
+        ]
+      },
+      {
+        id: "p5",
+        img: "images/GRAPHISM/workshop_voiles_logo.png",
+        fr: "voiles", en: "sails",
+        dfr: "Création de voiles avec la technique du cyanotype puis traversée des gabarres sur la Loire. (en équipe)",
+        den: "",
+        blocks: [
+          { type: "text", fr: "Texte du projet 5.", en: "Project 5 text." }
+        ]
+      }
     ];
-    var projGrid = document.getElementById("proj-grid");
-    var projBody = document.getElementById("proj-body");
-    var projTitle = document.getElementById("proj-title");
-    if (projGrid) {
-      projects.forEach(function (p, i) {
-        var fig = document.createElement("figure");
-        fig.setAttribute("data-index", i);
-        var img = document.createElement("img");
-        img.src = p.images[0];
-        img.alt = p.title;
+
+
+    function renderProjects() {
+      const grid = document.getElementById("proj-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      PROJECTS.forEach(function (p) {
+        const fig = document.createElement("figure");
+        fig.className = "proj-card";
+        fig.style.cursor = "pointer";
+        const img = document.createElement("img");
+        img.src = p.img;
+        img.alt = p[lang];
         img.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        cap.textContent = p[lang];
         fig.appendChild(img);
-        fig.addEventListener("click", function () {
-          if (projTitle) projTitle.textContent = p.title;
-          if (projBody) {
-            projBody.innerHTML = "";
-            var para = document.createElement("p");
-            para.textContent = p.text;
-            projBody.appendChild(para);
-            var grid = document.createElement("div");
-            grid.className = "project-grid";
-            p.images.forEach(function (src) {
-              var f = document.createElement("figure");
-              var im = document.createElement("img");
-              im.src = src; im.alt = p.title; im.loading = "lazy";
-              f.appendChild(im);
-              grid.appendChild(f);
-            });
-            projBody.appendChild(grid);
-          }
-          openWin("win-projects");
-        });
-        projGrid.appendChild(fig);
+        fig.appendChild(cap);
+        fig.addEventListener("click", function () { openProject(p); });
+        grid.appendChild(fig);
       });
     }
 
-    /* ---------- Formulaire de contact ---------- */
-    var form = document.getElementById("contact-form");
+        function openProject(p) {
+      const body = document.getElementById("proj-body");
+      const title = document.getElementById("proj-title");
+      if (title) title.textContent = p[lang];
+      if (!body) return;
+      body.innerHTML = "";
+
+      const meta = document.createElement("p");
+      meta.className = "proj-meta";
+      meta.textContent = "Projet " + (PROJECTS.indexOf(p) + 1);
+      body.appendChild(meta);
+
+      const hero = document.createElement("img");
+      hero.src = p.img;
+      hero.alt = p[lang];
+      body.appendChild(hero);
+
+      const intro = document.createElement("p");
+      intro.textContent = lang === "fr" ? p.dfr : p.den;
+      body.appendChild(intro);
+
+      (p.blocks || []).forEach(function (b) {
+        if (b.type === "text") {
+          const t = document.createElement("p");
+          t.textContent = lang === "fr" ? b.fr : b.en;
+          body.appendChild(t);
+        } else if (b.type === "image") {
+          const wrap = document.createElement("figure");
+          wrap.className = "proj-block";
+          const im = document.createElement("img");
+          im.src = b.src;
+          im.alt = lang === "fr" ? b.fr : b.en;
+          im.loading = "lazy";
+          const cap = document.createElement("figcaption");
+          cap.textContent = lang === "fr" ? b.fr : b.en;
+          wrap.appendChild(im);
+          wrap.appendChild(cap);
+          body.appendChild(wrap);
+        } else if (b.type === "video") {
+          const wrap = document.createElement("figure");
+          wrap.className = "proj-block";
+          const v = document.createElement("video");
+          v.src = b.src;
+          v.autoplay = true;
+          v.loop = true;
+          v.muted = true;
+          v.playsInline = true;
+          v.preload = "metadata";
+          const cap = document.createElement("figcaption");
+          cap.textContent = lang === "fr" ? b.fr : b.en;
+          wrap.appendChild(v);
+          wrap.appendChild(cap);
+          body.appendChild(wrap);
+        }
+      });
+
+      openWin("win-projects");
+    }
+
+
+    /* ================= Galerie : clic sur une photo ================= */
+    document.querySelectorAll("#win-gallery .project-grid figure").forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        const src = fig.querySelector("img");
+        const modal = document.getElementById("win-photo");
+        const img = document.getElementById("photo-img");
+        if (!modal || !img || !src) return;
+        img.src = src.src;
+        img.alt = src.alt || "";
+        const title = document.getElementById("t-photo");
+        if (title) title.textContent = "Photo";
+        openWin("win-photo");
+      });
+    });
+
+    /* ================= Archive : clic sur une photo ================= */
+        document.querySelectorAll("#win-archive .project-grid figure").forEach(function (fig) {
+      fig.addEventListener("click", function () {
+        const src = fig.querySelector("img");
+        const modal = document.getElementById("win-photo");
+        const img = document.getElementById("photo-img");
+        if (!modal || !img || !src) return;
+        img.src = src.src;
+        img.alt = src.alt || "";
+        const title = document.getElementById("t-photo");
+        if (title) title.textContent = fig.getAttribute("data-title") || "Photo";
+        openWin("win-photo");
+
+        const descModal = document.getElementById("win-desc");
+        const descText = document.getElementById("desc-text");
+        const desc = fig.getAttribute("data-desc");
+        if (descModal && descText) {
+          descText.textContent = desc || "";
+          if (desc) openWin("win-desc");
+        }
+      });
+    });
+
+    /* ================= Mosaïque justifiée (galerie + archive) ================= */
+    function layoutMosaic(grid) {
+      if (!grid) return;
+      const GAP = 3;
+      const TARGET_H = 230;
+      const figs = Array.from(grid.querySelectorAll("figure"));
+      let raf = null;
+
+      function layout() {
+        const W = grid.clientWidth;
+        if (!W) return;
+        const items = figs.map(function (fig) {
+          const img = fig.querySelector("img");
+          const w = img.naturalWidth || 4;
+          const h = img.naturalHeight || 3;
+          return { fig: fig, ratio: w / h };
+        });
+
+        const rows = [];
+        let row = [], sum = 0;
+        items.forEach(function (it) {
+          row.push(it);
+          sum += it.ratio;
+          const h = (W - GAP * (row.length - 1)) / sum;
+          if (h <= TARGET_H || row.length === 4) {
+            rows.push({ items: row, h: h });
+            row = [];
+            sum = 0;
+          }
+        });
+        if (row.length) {
+          const fill = (W - GAP * (row.length - 1)) / sum;
+          rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
+        }
+
+        let y = 0;
+        rows.forEach(function (r) {
+          let x = 0;
+          r.items.forEach(function (it) {
+            const w = it.ratio * r.h;
+            it.fig.style.left = x + "px";
+            it.fig.style.top = y + "px";
+            it.fig.style.width = w + "px";
+            it.fig.style.height = r.h + "px";
+            x += w + GAP;
+          });
+          y += r.h + GAP;
+        });
+        grid.style.height = Math.max(0, y - GAP) + "px";
+      }
+
+      function schedule() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { raf = null; layout(); });
+      }
+
+      figs.forEach(function (fig) {
+        const img = fig.querySelector("img");
+        if (!img) return;
+        img.loading = "eager";
+        if (!img.complete) img.addEventListener("load", schedule);
+      });
+
+      if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
+      window.addEventListener("resize", schedule);
+      schedule();
+    }
+
+    layoutMosaic(document.querySelector("#win-gallery .project-grid"));
+    document.querySelectorAll("#win-archive .project-grid.mosaic").forEach(layoutMosaic);
+
+    /* ================= Formulaire contact ================= */
+    const form = document.getElementById("contact-form");
     if (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        var name = (form.name && form.name.value || "").trim();
-        var email = (form.email && form.email.value || "").trim();
-        var msg = (form.message && form.message.value || "").trim();
-        if (!name || !email || !msg) return;
-        var subject = encodeURIComponent("Contact — " + name);
-        var body = encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if (!name || !email || !message) {
+          form.reportValidity();
+          return;
+        }
+        const subject = encodeURIComponent("Contact portfolio — " + name);
+        const body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
         window.location.href = "mailto:theoaoudiagraphicorp@gmail.com?subject=" + subject + "&body=" + body;
+        const sent = document.getElementById("contact-sent");
+        if (sent) sent.textContent = I18N[lang]["contact.sent"];
       });
     }
 
-    /* ---------- Clavier ---------- */
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (openDialogs.length) closeWin(openDialogs[openDialogs.length - 1]);
-        closeMenus(); hideCtx();
-      }
-      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-      if (e.key === "t" || e.key === "T") applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-      if (e.key === "l" || e.key === "L") applyLang(currentLang === "fr" ? "en" : "fr");
-    });
+    /* ================= Splash ================= */
+    const splash = document.getElementById("splash");
+    if (splash) {
+      const hideSplash = function () {
+        splash.style.transition = "opacity .4s";
+        splash.style.opacity = "0";
+        splash.style.pointerEvents = "none";
+        setTimeout(function () { splash.style.display = "none"; }, 450);
+      };
+      if (document.readyState === "complete") setTimeout(hideSplash, 500);
+      else window.addEventListener("load", function () { setTimeout(hideSplash, 500); });
+    }
+
+    /* ================= Init ================= */
+    applyLang(lang);
+    renderProjects();
   })();
   </script>
 </body>
