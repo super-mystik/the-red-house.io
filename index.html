@@ -1059,8 +1059,9 @@
     width: min(420px, 92vw);
   }
 
- #win-photo[open] { margin-right: auto; }
- #win-desc[open] { margin-left: auto; margin-right: 4vw; }
+ #win-photo[open] { margin-left: auto; margin-right: auto; }
+#win-photo[open]:has(~ #win-desc[open]) { margin-right: auto; }
+
   #win-projects .proj-block {
     margin: 22px 0;
   }
@@ -2118,71 +2119,73 @@
 
     /* ================= Mosaïque justifiée (galerie + archive) ================= */
     function layoutMosaic(grid) {
-      if (!grid) return;
-      const GAP = 3;
-      const TARGET_H = 230;
-      const figs = Array.from(grid.querySelectorAll("figure"));
-      let raf = null;
+  if (!grid) return;
+  const GAP = 3;
+  const TARGET_H = 230;
+  const figs = Array.from(grid.querySelectorAll("figure"));
+  let raf = null;
 
-      function layout() {
-        const W = grid.clientWidth;
-        if (!W) return;
-        const items = figs.map(function (fig) {
-          const img = fig.querySelector("img");
-          const w = img.naturalWidth || 4;
-          const h = img.naturalHeight || 3;
-          return { fig: fig, ratio: w / h };
-        });
+  function layout() {
+    const W = grid.clientWidth;
+    if (!W) return;
+    const items = figs.map(function (fig) {
+      const img = fig.querySelector("img");
+      const w = (img && img.naturalWidth) || 4;
+      const h = (img && img.naturalHeight) || 3;
+      return { fig: fig, ratio: w / h };
+    });
 
-        const rows = [];
-        let row = [], sum = 0;
-        items.forEach(function (it) {
-          row.push(it);
-          sum += it.ratio;
-          const h = (W - GAP * (row.length - 1)) / sum;
-          if (h <= TARGET_H || row.length === 4) {
-            rows.push({ items: row, h: h });
-            row = [];
-            sum = 0;
-          }
-        });
-        if (row.length) {
-          const fill = (W - GAP * (row.length - 1)) / sum;
-          rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
-        }
-
-        let y = 0;
-        rows.forEach(function (r) {
-          let x = 0;
-          r.items.forEach(function (it) {
-            const w = it.ratio * r.h;
-            it.fig.style.left = x + "px";
-            it.fig.style.top = y + "px";
-            it.fig.style.width = w + "px";
-            it.fig.style.height = r.h + "px";
-            x += w + GAP;
-          });
-          y += r.h + GAP;
-        });
-        grid.style.height = Math.max(0, y - GAP) + "px";
+    const rows = [];
+    let row = [], sum = 0;
+    items.forEach(function (it) {
+      row.push(it);
+      sum += it.ratio;
+      const h = (W - GAP * (row.length - 1)) / sum;
+      if (h <= TARGET_H || row.length === 4) {
+        rows.push({ items: row, h: h });
+        row = [];
+        sum = 0;
       }
-
-      function schedule() {
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () { raf = null; layout(); });
-      }
-
-      figs.forEach(function (fig) {
-        const img = fig.querySelector("img");
-        if (!img) return;
-        img.loading = "eager";
-        if (!img.complete) img.addEventListener("load", schedule);
-      });
-
-      if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
-      window.addEventListener("resize", schedule);
-      schedule();
+    });
+    if (row.length) {
+      const fill = (W - GAP * (row.length - 1)) / sum;
+      rows.push({ items: row, h: Math.min(fill, TARGET_H * 1.6) });
     }
+
+    let y = 0;
+    rows.forEach(function (r) {
+      let x = 0;
+      r.items.forEach(function (it) {
+        const w = it.ratio * r.h;
+        it.fig.style.left = x + "px";
+        it.fig.style.top = y + "px";
+        it.fig.style.width = w + "px";
+        it.fig.style.height = r.h + "px";
+        x += w + GAP;
+      });
+      y += r.h + GAP;
+    });
+    grid.style.height = Math.max(0, y - GAP) + "px";
+  }
+
+  function schedule() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { raf = null; layout(); });
+  }
+
+  figs.forEach(function (fig) {
+    const img = fig.querySelector("img");
+    if (!img) return;
+    if (img.complete && img.naturalWidth) { schedule(); return; }
+    img.addEventListener("load", schedule, { once: true });
+    img.addEventListener("error", schedule, { once: true });
+  });
+
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
+  window.addEventListener("resize", schedule);
+  schedule();
+}
+
 
     layoutMosaic(document.querySelector("#win-gallery .project-grid"));
     document.querySelectorAll("#win-archive .project-grid.mosaic").forEach(layoutMosaic);
