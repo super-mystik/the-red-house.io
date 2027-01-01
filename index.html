@@ -1342,44 +1342,16 @@
   #win-projects .proj-layout video { margin-bottom: 0; }
 
   #win-projects .proj-head {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 16px;
-    row-gap: 4px;
-    align-items: baseline;
-  }
-  #win-projects .proj-num {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    color: var(--modal-muted);
-    grid-row: span 2;
-  }
-  #win-projects .proj-kicker {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-    color: var(--modal-muted);
-    margin: 0;
-  }
-  #win-projects .proj-h {
-    grid-column: 2;
-    font-size: clamp(34px, 6vw, 64px);
-    line-height: .95;
-    letter-spacing: -.035em;
-    font-weight: 700;
-    color: var(--modal-heading);
-    margin: 0;
-  }
-  #win-projects .proj-deck {
-    grid-column: 2;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--modal-muted);
-    max-width: 54ch;
-    margin: 8px 0 0;
-  }
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 4px;
+  align-items: baseline;
+}
+#win-projects .proj-num { display: none; }
+#win-projects .proj-kicker { margin: 0; }
+#win-projects .proj-h { grid-column: 1; }
+#win-projects .proj-deck { grid-column: 1; }
+#win-projects .proj-layout > .pb { margin-left: 0; }
 
   #win-projects .pb { margin: 0; }
     #win-projects .pb-text { font-size: 14px; line-height: 1.65; color: var(--modal-text); max-width: none; }
@@ -1930,38 +1902,45 @@
 
      <h3 class="archive-year" data-year="2026">2026</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-cat="plastic"><img src="images/thetrophy.png" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="images/thetrophy.webp" alt="" loading="lazy"></figure>
       </div>
 
      <h3 class="archive-year" data-year="2025">2025</h3>
       <div class="project-grid mosaic" data-archive>
-        <figure data-cat="graphism"><img src="couverture_maisondesfeuilles.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="couverture_drmoreau.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="couverture_frankenstein.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="couvertures_fantastique_01.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="couvertures_fantastique_02.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="couvertures_fantastique_03.png" alt="" loading="lazy"></figure>
-        <figure data-cat="plastic"><img src="autoportrait01.png" alt="" loading="lazy"></figure>
-        <figure data-cat="plastic"><img src="autoportrait02.png" alt="" loading="lazy"></figure>
-        <figure data-cat="plastic"><img src="autoportrait03.png" alt="" loading="lazy"></figure>
-        <figure data-cat="plastic"><img src="autoportrait04.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="portesouvertes2025.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_maisondesfeuilles.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_drmoreau.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couverture_frankenstein.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_02.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="couvertures_fantastique_03.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait02.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait03.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="autoportrait04.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="SIMKA_tract01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="SIMKAtract02.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="portesouvertes2025.webp" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2024">2024</h3>
       <div class="project-grid mosaic" data-archive>
         <figure data-cat="graphism"><img src=" AfficheMinimalisto.jpg" alt="" loading="lazy"></figure>
         <figure data-cat="plastic"><img src="bic complet.jpg" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="maisonpoincaré_01.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="maisonpoincaré_02.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="maisonpoincaré_03.png" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="maisonpoincaré_04.png" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_text.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_02.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_03.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="maisonpoincaré_04.webp" alt="" loading="lazy"></figure>
         <figure data-cat="graphism"><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
+        <figure data-cat=plastic"><img src="serigraphieespace01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat=plastic"><img src="serigraphieespace02.webp" alt="" loading="lazy"></figure>
       </div>
 
       <h3 class="archive-year" data-year="2023">2023</h3>
       <div class="project-grid mosaic" data-archive>
-       <figure data-cat="graphism"><img src="fuse1.png" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1_01.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1_02.webp" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
@@ -1971,6 +1950,10 @@
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat=plastic"><img src="linogravure_serpentbanane.webp" alt="" loading="lazy"></figure>
+       <figure data-cat=plastic"><img src="pointyfique02.webp" alt="" loading="lazy"></figure>
+       <figure data-cat=plastic"><img src="pointyfique01.webp" alt="" loading="lazy"></figure>
+       <figure data-cat=plastic"><img src="lycéeproject_noir.webp" alt="" loading="lazy"></figure>
       </div>
     </div>
   </dialog>
@@ -2027,7 +2010,10 @@
             <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
             <img src="afficheferal01.webp" alt="Affiche 3" loading="lazy">
           </div>
-
+            <img src="parade-tissus01.webp" alt="Motif 1" loading="lazy">
+            <img src="parade-tissus02.webp" alt="Motif 2" loading="lazy">
+            <img src="parade-tissus03.webp" alt="Motif 3" loading="lazy">
+          
           <div class="parade-trio">
             <video src="magferal01.webp" autoplay loop muted playsinline preload="metadata"></video>
             <video src="magferal02.webp" autoplay loop muted playsinline preload="metadata"></video>
@@ -2535,11 +2521,18 @@
         den: "Design and build of a playground based on Kussi Kussi Metsä, a Swedish poem.",
         blocks: [
           { type: "text", role: "lead", fr: "Cette aire de jeu est pensée comme une forêt, les enfants peuvent traverser les modules en lisant les vers du poème présents sur les arbres.", en: "" },
-          { type: "image", src: "SIMKA_kussikussi_maquette_01.png", fr: "Vue d'ensemble", en: "Overview" },
-          { type: "image", src: "SIMKA_kussikussi_maquette_02.png", fr: "maquette", en: "Central module" },
-          { type: "image", src: "SIMKA_kussikussi01.png", fr: "Détail des jeux", en: "Play detail" },
-          { type: "image", src: "SIMKA_kussikussi02.png", fr: "Plan et implantation", en: "Plan and layout" },
-          { type: "text", role: "caption", fr: "Quatre vues du projet — croquis, plans, rendus.", en: "Four views of the project — sketches, plans, renders." }
+          { type: "image", src: "SIMKA_kussikussi_maquette_01.png",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette_02.png",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette03.webp",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette04.webp",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette05.webp",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette06.webp",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette07.webp",  },
+          { type: "image", src: "SIMKA_kussikussi_maquette08.webp",  },
+        
+          { type: "image", src: "SIMKA_kussikussi01.png",  },
+          { type: "image", src: "SIMKA_kussikussi02.png",  },
+          
         ]
       },
       {
@@ -2551,7 +2544,7 @@
         den: "Direction of a video teaser for an LGBTQIA+ festival. (team project)",
         blocks: [
           { type: "text", role: "lead", fr: "Le festival Désir... désirs est un événement qui promeut des valeurs inclusives et de représentations des personnes queers.", en: "" },
-          { type: "video", src: "bande_annonce_desirdesirs_esaab-1.mp4.mp4", fr: "34e édition · Festival Désir... désirs", en: "" },
+          { type: "video", src: "bande-annonce-desirdesirs-esaab-1.mp4.mp4", fr: "34e édition · Festival Désir... désirs", en: "" },
           { type: "text", role: "pull", fr: "Au court de ce projet, j'ai personnellement été à la réalisation typographique du teaser vidéo en compagnie de SANA EL YAHYAOUI. J'ai aussi pu faire les recherches de casting, recherches de lieux et ai pu jouer en tant qu'acteur.", en: "" },
           { type: "text", role: "credits", fr: "Directrice artistique: MAYUKO MEYER · 2026", en: "" }
         ]
@@ -2566,7 +2559,7 @@
         link: "TU_M'ECOUTES.exe",
         linkLabel: { fr: "Lancer le jeu", en: "Play the game" },
         blocks: [
-          { type: "text", role: "lead", fr: "Dans ce jeu, vous incarnez un personnage qui doit aider ses amis à travers des discussions sur téléphone.<br>J'ai été à l'écriture du scénario du jeu. Conception en compagnie de COLOMBE DECLERCQ et de ARIANA SMIRNOVA.", en: "" }
+          { type: "text", role: "lead", fr: "Dans ce jeu, vous incarnez un personnage qui doit aider ses amis à travers des discussions sur téléphone. J'ai été à l'écriture du scénario du jeu. Conception en compagnie de COLOMBE DECLERCQ et de ARIANA SMIRNOVA.", en: "" }
         ]
       },
       {
@@ -2577,11 +2570,39 @@
         dfr: "Création de voiles avec la technique du cyanotype puis traversée des gabarres sur la Loire. (en équipe)",
         den: "Sails made with the cyanotype process, then a crossing on the Loire river boats. (team project)",
         blocks: [
-          { type: "text", role: "lead", fr: "Des voiles imprimées au cyanotype, qui représentent des renouées du Japon, une espèce invasive dans la Nièvre et Nevers en particulier. Qui ont ensuite été mises à l'épreuve de l'eau sur la Loire.", en: "" },
-          { type: "image", src: "images/GRAPHISM/workshop_01.jpg", fr: "Impression des voiles", en: "Printing the sails" },
-          { type: "image", src: "images/GRAPHISM/workshop_02.jpg", fr: "Détail cyanotype", en: "Cyanotype detail" },
-          { type: "image", src: "images/GRAPHISM/workshop_03.jpg", fr: "Sur la Loire", en: "On the Loire" },
-          { type: "video", src: "images/GRAPHISM/workshop_video.mp4", fr: "Traversée des gabarres", en: "Crossing on the gabarres" }
+          { type: "text", role: "lead", fr: "Après avoir fait des essais avec la technique du tamponage, nous avons fait des voiles imprimées au cyanotype, qui représentent des cordages mais aussi des renouées du Japon, une espèce invasive dans la Nièvre et Nevers en particulier. Qui ont ensuite été mises à l'épreuve de l'eau sur la Loire.", en: "" },
+          { type: "image", src: "workshopvoiles01.webp",  },
+          { type: "image", src: "workshopvoiles02.webp",  },
+          { type: "image", src: "workshopvoiles03.webp",  },
+          { type: "image", src: "workshopvoiles04.webp",  },
+          { type: "image", src: "workshopvoiles05.webp",  },
+          { type: "image", src: "workshopvoiles06.webp",  },
+          { type: "image", src: "workshopvoiles07.webp",  },
+          { type: "image", src: "workshopvoiles08.webp",  },
+          { type: "image", src: "workshopvoiles09.webp",  },
+          { type: "image", src: "workshopvoiles10.webp",  },
+          { type: "image", src: "workshopvoiles11.webp",  },
+          { type: "image", src: "workshopvoiles12.webp",  },
+          { type: "image", src: "workshopvoiles13.webp",  },
+          { type: "image", src: "workshopvoiles14.webp",  },
+          { type: "image", src: "workshopvoiles15.webp",  },
+          { type: "image", src: "workshopvoiles16.webp",  },
+          { type: "image", src: "workshopvoiles17.webp",  },
+          { type: "image", src: "workshopvoiles18.webp",  },
+          { type: "image", src: "workshopvoiles19.webp",  },
+          { type: "image", src: "workshopvoiles20.webp",  },
+          { type: "image", src: "workshopvoiles21.webp",  },
+          { type: "image", src: "workshopvoiles22.webp",  },
+          { type: "image", src: "workshopvoiles23.webp",  },
+          { type: "image", src: "workshopvoiles24.webp",  },
+          { type: "image", src: "workshopvoiles25.webp",  },
+          { type: "image", src: "workshopvoiles26.webp",  },
+          { type: "image", src: "workshopvoiles27.webp",  },
+          { type: "image", src: "workshopvoiles29.webp",  },
+          { type: "image", src: "workshopvoiles30.webp",  },
+          { type: "image", src: "workshopvoiles31.webp",  },
+         
+         { type: "video", src: "",  }
         ]
       }
     ];
@@ -2621,9 +2642,10 @@
       const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
 
       /* Masthead façon PARADE */
+          /* Masthead façon PARADE */
       const head = pEl("header", "proj-head");
-      head.appendChild(pEl("span", "proj-num", String(PROJECTS.indexOf(p) + 1).padStart(2, "0")));
       if (p.kicker) head.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
+
       head.appendChild(pEl("h2", "proj-h", p[L]));
       head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(head);
