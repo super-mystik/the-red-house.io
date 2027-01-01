@@ -1430,14 +1430,6 @@
   #win-projects .proj-cinema .pb-lead { max-width: 46ch; }
 
    /* 02 · PLATES — mosaïque de photos */
-  #win-projects .proj-plates .pb-image:first-of-type { margin: 0 -36px; }
-  #win-projects .proj-plates .pb-image:first-of-type img { border-radius: 0; }
-  #win-projects .proj-plates .pb-image:first-of-type figcaption { padding: 0 36px; }
-  #win-projects .proj-plates .pb-image:nth-of-type(n+2) { width: calc(50% - 5px); }
-  #win-projects .proj-plates .pb-image:nth-of-type(2) { align-self: flex-start; }
-  #win-projects .proj-plates .pb-image:nth-of-type(3) { align-self: flex-end; margin-top: -12%; }
-  #win-projects .proj-plates .pb-image:nth-of-type(4) { align-self: flex-start; }
-  #win-projects .proj-plates .pb-caption { max-width: 40ch; }
 
   /* 03 · SPLIT — texte à gauche, vidéo verticale à droite */
   #win-projects .proj-split {
@@ -1503,12 +1495,11 @@
 
     /* 05 · SPREAD — photos + vidéo, grille asymétrique */
   #win-projects .proj-spread {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    column-gap: 14px;
-    row-gap: 14px;
-    align-items: start;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
   #win-projects .proj-spread .proj-head,
   #win-projects .proj-spread .pb-lead,
   #win-projects .proj-spread .pb-video { grid-column: 1 / -1; }
@@ -1519,6 +1510,66 @@
   #win-projects .proj-spread .pb-image:nth-of-type(2) img,
   #win-projects .proj-spread .pb-image:nth-of-type(3) img { aspect-ratio: 1 / 1; object-fit: cover; }
   #win-projects .proj-spread .pb-video video { aspect-ratio: 16 / 9; object-fit: cover; }
+}
+/* ===== PARADE : texte pleine largeur + numéros alignés ===== */
+.parade-deck,
+.parade-lead,
+.parade-caption,
+.parade-pull { max-width: none; }
+
+.parade-feature-head { align-items: baseline; }
+.parade-feature-head > div { min-width: 0; }
+.parade-num { line-height: 1; font-size: clamp(30px, 4.2vw, 46px); }
+
+/* ===== PROJECTS : même point de départ pour le texte ===== */
+#win-projects .proj-head {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: baseline;
+}
+#win-projects .proj-num { grid-row: span 2; line-height: 1; }
+#win-projects .proj-deck,
+#win-projects .pb-text,
+#win-projects .pb-lead,
+#win-projects .pb-pull { max-width: none; }
+
+/* le corps du texte part aussi du même point que le titre */
+#win-projects .proj-layout > .pb { margin-left: 60px; }
+#win-projects .proj-launch > .pb { margin-left: 0; }
+
+/* ===== Mosaïque façon archive pour Playground et Voiles ===== */
+#win-projects .project-grid.mosaic {
+  display: block;
+  position: relative;
+  margin: 0;
+}
+#win-projects .project-grid.mosaic figure {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  cursor: pointer;
+}
+#win-projects .project-grid.mosaic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+#win-projects .project-grid.mosaic figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 8px;
+  font-size: 11px;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
 }
 
 </style>
@@ -2617,9 +2668,34 @@
       }
 
 
-      body.appendChild(wrap);
-      openWin("win-projects");
+            body.appendChild(wrap);
+
+      /* Mosaïque pour Playground (plates) et Voiles (spread) */
+      if (p.layout === "plates" || p.layout === "spread") {
+        const figs = Array.from(wrap.querySelectorAll(".pb-image"));
+        if (figs.length) {
+          const grid = pEl("div", "project-grid mosaic");
+          figs.forEach(function (f) { grid.appendChild(f); });
+
+          const lead = wrap.querySelector(".pb-lead");
+          if (lead && lead.nextSibling) {
+            wrap.insertBefore(grid, lead.nextSibling);
+          } else {
+            wrap.appendChild(grid);
+          }
+
+          openWin("win-projects");
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { layoutMosaic(grid); });
+          });
+        } else {
+          openWin("win-projects");
+        }
+      } else {
+        openWin("win-projects");
+      }
     }
+
 
 
 
@@ -2728,10 +2804,15 @@
     img.addEventListener("error", schedule, { once: true });
   });
 
-  if (window.ResizeObserver) new ResizeObserver(schedule).observe(grid);
+    if (window.ResizeObserver) {
+    if (grid._ro) grid._ro.disconnect();
+    grid._ro = new ResizeObserver(schedule);
+    grid._ro.observe(grid);
+  }
   window.addEventListener("resize", schedule);
   schedule();
 }
+
 
     /* ================= Formulaire contact ================= */
     const form = document.getElementById("contact-form");
