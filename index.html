@@ -1332,6 +1332,201 @@
     background: transparent;
   }
 
+  /* ---------- Projets : layouts ---------- */
+  #win-projects .proj-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  #win-projects .proj-layout img,
+  #win-projects .proj-layout video { margin-bottom: 0; }
+
+  #win-projects .proj-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: baseline;
+  }
+  #win-projects .proj-num {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--modal-muted);
+    grid-row: span 2;
+  }
+  #win-projects .proj-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--modal-muted);
+    margin: 0;
+  }
+  #win-projects .proj-h {
+    grid-column: 2;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: .95;
+    letter-spacing: -.035em;
+    font-weight: 700;
+    color: var(--modal-heading);
+    margin: 0;
+  }
+  #win-projects .proj-deck {
+    grid-column: 2;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--modal-muted);
+    max-width: 54ch;
+    margin: 8px 0 0;
+  }
+
+  #win-projects .pb { margin: 0; }
+  #win-projects .pb-text { font-size: 14px; line-height: 1.65; color: var(--modal-text); max-width: 62ch; }
+  #win-projects .pb-lead { font-size: 17px; line-height: 1.5; letter-spacing: -.01em; }
+  #win-projects .pb-pull {
+    font-size: clamp(22px, 3.4vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    font-weight: 600;
+    color: var(--modal-heading);
+    max-width: 22ch;
+  }
+  #win-projects .pb-credits {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--modal-muted);
+  }
+  #win-projects .pb-caption { font-size: 12px; color: var(--modal-muted); }
+  #win-projects .pb-image img,
+  #win-projects .pb-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background: var(--modal-img-bg);
+  }
+  #win-projects .pb-video video { background: #000; }
+  #win-projects .pb-image figcaption,
+  #win-projects .pb-video figcaption {
+    font-size: 12px;
+    color: var(--modal-muted);
+    margin-top: 8px;
+  }
+
+  /* 01 · CINEMA — vidéo plein cadre, texte dessous */
+  #win-projects .proj-cinema .pb-video {
+    margin: 0 -36px;
+  }
+  #win-projects .proj-cinema .pb-video video {
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  #win-projects .proj-cinema .pb-video figcaption { padding: 0 36px; }
+  #win-projects .proj-cinema .pb-lead { max-width: 46ch; }
+
+  /* 02 · PLATES — mosaïque de photos */
+  #win-projects .proj-plates .pb-image:first-of-type { margin: 0 -36px; }
+  #win-projects .proj-plates .pb-image:first-of-type img { border-radius: 0; }
+  #win-projects .proj-plates .pb-image:first-of-type figcaption { padding: 0 36px; }
+  #win-projects .proj-plates .pb-image:nth-of-type(n+2) { width: calc(50% - 6px); }
+  #win-projects .proj-plates .pb-image:nth-of-type(2) { align-self: flex-start; }
+  #win-projects .proj-plates .pb-image:nth-of-type(3) { align-self: flex-end; margin-top: -18%; }
+  #win-projects .proj-plates .pb-image:nth-of-type(4) { align-self: flex-start; }
+  #win-projects .proj-plates .pb-caption { max-width: 40ch; }
+
+  /* 03 · SPLIT — texte à gauche, vidéo verticale à droite */
+  #win-projects .proj-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    row-gap: 22px;
+    align-items: start;
+  }
+  #win-projects .proj-split .proj-head { grid-column: 1 / -1; }
+  #win-projects .proj-split .pb-lead { grid-column: 1; }
+  #win-projects .proj-split .pb-video { grid-column: 2; grid-row: 2 / span 3; }
+  #win-projects .proj-split .pb-video video {
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+  #win-projects .proj-split .pb-pull { grid-column: 1; }
+  #win-projects .proj-split .pb-credits { grid-column: 1; }
+
+  /* 04 · LAUNCH — carte centrée + bouton */
+  #win-projects .proj-launch {
+    align-items: center;
+    text-align: center;
+    padding: 28px 0 8px;
+  }
+  #win-projects .proj-launch .proj-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  #win-projects .proj-launch .proj-num { grid-row: auto; }
+  #win-projects .proj-launch .proj-deck { text-align: center; }
+  #win-projects .proj-launch .pb-lead { text-align: center; max-width: 44ch; }
+  #win-projects .proj-launch .proj-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(180deg, #ff5a4f 0%, #ff3b30 100%);
+    box-shadow: 0 1px 2px rgba(255, 59, 48, .35),
+                0 8px 22px rgba(255, 59, 48, .3),
+                inset 0 1px 0 rgba(255, 255, 255, .25);
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  #win-projects .proj-launch .proj-launch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(255, 59, 48, .35),
+                0 12px 30px rgba(255, 59, 48, .38),
+                inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+  #win-projects .proj-launch .proj-launch:active { transform: scale(.98); }
+  #win-projects .proj-launch-arrow { font-size: 13px; opacity: .9; }
+
+  /* 05 · SPREAD — photos + vidéo, grille asymétrique */
+  #win-projects .proj-spread {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 14px;
+    row-gap: 14px;
+    align-items: start;
+  }
+  #win-projects .proj-spread .proj-head,
+  #win-projects .proj-spread .pb-lead,
+  #win-projects .proj-spread .pb-video { grid-column: 1 / -1; }
+  #win-projects .proj-spread .pb-image:nth-of-type(1) { grid-column: 1; grid-row: span 2; }
+  #win-projects .proj-spread .pb-image:nth-of-type(2) { grid-column: 2; }
+  #win-projects .proj-spread .pb-image:nth-of-type(3) { grid-column: 2; }
+  #win-projects .proj-spread .pb-image:nth-of-type(1) img { aspect-ratio: 3 / 4; object-fit: cover; }
+  #win-projects .proj-spread .pb-video video { aspect-ratio: 16 / 9; object-fit: cover; }
+
+  @media (max-width: 680px) {
+    #win-projects .proj-split,
+    #win-projects .proj-spread { grid-template-columns: 1fr; }
+    #win-projects .proj-split .pb-video,
+    #win-projects .proj-split .pb-lead,
+    #win-projects .proj-split .pb-pull,
+    #win-projects .proj-split .pb-credits,
+    #win-projects .proj-spread .pb-image:nth-of-type(1),
+    #win-projects .proj-spread .pb-image:nth-of-type(2),
+    #win-projects .proj-spread .pb-image:nth-of-type(3) { grid-column: 1; grid-row: auto; }
+    #win-projects .proj-plates .pb-image:nth-of-type(n+2) { width: 100%; margin-top: 0; }
+  }
 
 </style>
 </head>
@@ -1356,8 +1551,6 @@
       © 2026 <b>Super.mystik</b> welcome aboard guys &lt;3
     </div>
   </div>
-
-
 
   <div class="window">
     <div class="menubar">
@@ -1739,7 +1932,7 @@
   </dialog>
 
 
-     <!-- Fenêtre PARADE -->
+       <!-- Fenêtre PARADE -->
   <dialog id="win-parade" class="mac-window" aria-labelledby="t-parade">
     <div class="titlebar">
       <span class="dots" aria-hidden="true">
@@ -1751,16 +1944,13 @@
     </div>
     <div class="win-body">
 
-      <div class="parade-marquee" aria-hidden="true">
-        <div class="parade-marquee-track">
-          <span>PARADE ✦ FERAL MAGAZINE ✦ TRAME-PATTERN ✦ MÉMOIRE GRAOUH ✦ SUPER.MYSTIK ✦ N°01 ✦ 2027 ✦</span>
-          <span>PARADE ✦ FERAL MAGAZINE ✦ TRAME-PATTERN ✦ MÉMOIRE GRAOUH ✦ SUPER.MYSTIK ✦ N°01 ✦ 2027 ✦</span>
-        </div>
+      <div class="parade-strip">
+        <span>Super.mystik — Direction artistique</span>
+        <span>N°01 · 2027</span>
+        <span>Nevers, FR</span>
       </div>
-      <div class="parade-print" aria-hidden="true"></div>
 
       <header class="parade-masthead">
-        <span class="parade-sticker">N°01 · 2027</span>
         <h2 class="parade-title">PARADE</h2>
         <p class="parade-deck">Découvrir les motifs animaliers à travers l'œil du design graphique.</p>
         <figure class="parade-cover">
@@ -1791,7 +1981,7 @@
           </figure>
           <div class="parade-duo">
             <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
-            <img src="afficheferal03.webp" alt="Affiche 3" loading="lazy">
+            <img class="drop" src="afficheferal03.webp" alt="Affiche 3" loading="lazy">
           </div>
           <div class="parade-trio">
             <video src="magferal01.webp" autoplay loop muted playsinline preload="metadata"></video>
@@ -1858,6 +2048,7 @@
 
     </div>
   </dialog>
+
 
 
 
@@ -2275,145 +2466,149 @@
       });
     }
 
-    /* ================= Projets ================= */
-        const PROJECTS = [
+        /* ================= Projets ================= */
+    const PROJECTS = [
       {
-        id: "p1",
-        img: "jeuserieux_ecoute_logo.webp",
-        fr: "serious game", en: "serious game",
-        dfr: "Création d'un jeu vidéo sérieux pour le conseil départemental de la Nièvre, pour permettre aux jeunes de découvrir les aides auxquelles ils peuvent prétendre : ici l'aide à l'écoute. (en équipe)",
-        den: "",
-        blocks: [
-          { type: "text", fr: "Texte d'intro du projet — remplace-moi.", en: "Project intro text — replace me." },
-          { type: "image", src: "images/GRAPHISM/p1_img1.jpg", fr: "Légende image 1", en: "Image 1 caption" },
-          { type: "image", src: "images/GRAPHISM/p1_img2.jpg", fr: "Légende image 2", en: "Image 2 caption" },
-          { type: "video", src: "images/GRAPHISM/p1_video.mp4", fr: "Légende vidéo", en: "Video caption" },
-          { type: "text", fr: "Texte de conclusion — remplace-moi.", en: "Closing text — replace me." }
-        ]
-      },
-      {
-        id: "p2",
-        img: "festivaldesirdesirs_logo.webp",
-        fr: "teaser de festival", en: "festival teaser",
-        dfr: "Réalisation d'un teaser vidéo pour un festival LGBTQIA+. (en équipe)",
-        den: "",
-        blocks: [
-          { type: "text", fr: "Texte du projet 2.", en: "Project 2 text." },
-          { type: "image", src: "images/GRAPHISM/p2_img1.jpg", fr: "Légende", en: "Caption" }
-        ]
-      },
-      {
-        id: "p3",
-        img: "filmsuede_obsession_logo.webp",
-        fr: "bande-annonce suédée", en: "sweeded teaser",
+        id: "p1", layout: "cinema",
+        img: "images/GRAPHISM/AFFICHEOBSES.JPG",
+        fr: "Obsession", en: "Obsession",
+        kicker: { fr: "Bande-annonce · 2026", en: "Teaser · 2026" },
         dfr: "Reproduction d'une bande annonce de film : ici Obsession, sorti en 2026. (en équipe)",
-        den: "",
+        den: "Reproduction of a movie trailer: Obsession, released in 2026. (team project)",
         blocks: [
-          { type: "text", fr: "Texte du projet 3.", en: "Project 3 text." }
+          { type: "video", src: "images/GRAPHISM/obsession_video.mp4", fr: "Bande-annonce — Obsession", en: "Teaser — Obsession" },
+          { type: "text", role: "lead", fr: "Un exercice de montage : reprendre les codes de la bande-annonce hollywoodienne et les plier à un film qui n'existe pas encore.", en: "An editing exercise: take the codes of the Hollywood trailer and bend them to a film that doesn't exist yet." },
+          { type: "text", role: "credits", fr: "Montage · Étalonnage · Sound design — 2026", en: "Editing · Grading · Sound design — 2026" }
         ]
       },
       {
-        id: "p4",
-        img: "SIMKA_kussikussi_logo.webp",
-        fr: "aire de jeux pour enfants", en: "playground area",
-        dfr: "Imagination et réalisation d'une aire de jeux sur le thème de kussi kussi metsa, un poème Suédois",
-        den: "",
+        id: "p2", layout: "plates",
+        img: "images/GRAPHISM/SIMKA_kussikussi_logo.png",
+        fr: "Playground", en: "Playground",
+        kicker: { fr: "Aire de jeux · Kussi Kussi Metsä", en: "Playground · Kussi Kussi Metsä" },
+        dfr: "Imagination et réalisation d'une aire de jeux sur le thème de kussi kussi metsa, un poème suédois.",
+        den: "Design and build of a playground based on Kussi Kussi Metsä, a Swedish poem.",
         blocks: [
-          { type: "text", fr: "Texte du projet 4.", en: "Project 4 text." }
+          { type: "text", role: "lead", fr: "Une aire de jeux pensée comme une page : le poème suédois devient un parcours, chaque module répond à une strophe.", en: "A playground designed like a page: the Swedish poem becomes a path, each module answers a stanza." },
+          { type: "image", src: "images/GRAPHISM/playground_01.jpg", fr: "Vue d'ensemble", en: "Overview" },
+          { type: "image", src: "images/GRAPHISM/playground_02.jpg", fr: "Module central", en: "Central module" },
+          { type: "image", src: "images/GRAPHISM/playground_03.jpg", fr: "Détail des jeux", en: "Play detail" },
+          { type: "image", src: "images/GRAPHISM/playground_04.jpg", fr: "Plan et implantation", en: "Plan and layout" },
+          { type: "text", role: "caption", fr: "Quatre vues du projet — croquis, plans, rendus.", en: "Four views of the project — sketches, plans, renders." }
         ]
       },
       {
-        id: "p5",
-        img: "workshop_voiles_logo.webp",
-        fr: "voiles de gabarres", en: "rafts sails",
+        id: "p3", layout: "split",
+        img: "images/GRAPHISM/festivaldesirdesirs_logo.png",
+        fr: "Désirdésirs", en: "Désirdésirs",
+        kicker: { fr: "Teaser de festival", en: "Festival teaser" },
+        dfr: "Réalisation d'un teaser vidéo pour un festival LGBTQIA+. (en équipe)",
+        den: "Direction of a video teaser for an LGBTQIA+ festival. (team project)",
+        blocks: [
+          { type: "text", role: "lead", fr: "Un teaser vertical, pensé pour les réseaux, qui met le désir au centre du cadre.", en: "A vertical teaser, made for social feeds, putting desire at the centre of the frame." },
+          { type: "video", src: "images/GRAPHISM/desirdesirs_video.mp4", fr: "Teaser — Festival des Désirs", en: "Teaser — Festival des Désirs" },
+          { type: "text", role: "pull", fr: "« Le désir n'a pas de format. »", en: "“Desire has no format.”" },
+          { type: "text", role: "credits", fr: "Réalisation · Montage — 2026", en: "Direction · Editing — 2026" }
+        ]
+      },
+      {
+        id: "p4", layout: "launch",
+        img: "images/GRAPHISM/jeuserieux_ecoute_logo.png",
+        fr: "Serious Game", en: "Serious Game",
+        kicker: { fr: "Jeu sérieux · Conseil départemental de la Nièvre", en: "Serious game · Nièvre department council" },
+        dfr: "Création d'un jeu sérieux pour le conseil départemental de la Nièvre, pour permettre aux jeunes de découvrir les aides auxquelles ils peuvent prétendre : ici l'aide à l'écoute. (en équipe)",
+        den: "Creation of a serious game for the Nièvre department council, helping young people discover the support they are entitled to: here, listening support. (team project)",
+        link: "https://ton-lien-vers-le-jeu.fr",
+        linkLabel: { fr: "Lancer le jeu", en: "Play the game" },
+        blocks: [
+          { type: "text", role: "lead", fr: "Un jeu pour découvrir les aides auxquelles les jeunes ont droit — à commencer par l'aide à l'écoute.", en: "A game to discover the support young people are entitled to — starting with listening support." }
+        ]
+      },
+      {
+        id: "p5", layout: "spread",
+        img: "images/GRAPHISM/workshop_voiles_logo.png",
+        fr: "Workshop — Voiles", en: "Workshop — Sails",
+        kicker: { fr: "Cyanotype · Loire", en: "Cyanotype · Loire" },
         dfr: "Création de voiles avec la technique du cyanotype puis traversée des gabarres sur la Loire. (en équipe)",
-        den: "",
+        den: "Sails made with the cyanotype process, then a crossing on the Loire river boats. (team project)",
         blocks: [
-          { type: "text", fr: "Texte du projet 5.", en: "Project 5 text." }
+          { type: "text", role: "lead", fr: "Des voiles imprimées au cyanotype, puis mises à l'épreuve de l'eau sur la Loire.", en: "Sails printed with cyanotype, then put to the test on the Loire." },
+          { type: "image", src: "images/GRAPHISM/workshop_01.jpg", fr: "Impression des voiles", en: "Printing the sails" },
+          { type: "image", src: "images/GRAPHISM/workshop_02.jpg", fr: "Détail cyanotype", en: "Cyanotype detail" },
+          { type: "image", src: "images/GRAPHISM/workshop_03.jpg", fr: "Sur la Loire", en: "On the Loire" },
+          { type: "video", src: "images/GRAPHISM/workshop_video.mp4", fr: "Traversée des gabarres", en: "Crossing on the gabarres" }
         ]
       }
     ];
 
-
-    function renderProjects() {
-      const grid = document.getElementById("proj-grid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      PROJECTS.forEach(function (p) {
-        const fig = document.createElement("figure");
-        fig.className = "proj-card";
-        fig.style.cursor = "pointer";
-        const img = document.createElement("img");
-        img.src = p.img;
-        img.alt = p[lang];
-        img.loading = "lazy";
-        const cap = document.createElement("figcaption");
-        cap.textContent = p[lang];
-        fig.appendChild(img);
-        fig.appendChild(cap);
-        fig.addEventListener("click", function () { openProject(p); });
-        grid.appendChild(fig);
-      });
+    function pEl(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
     }
 
-        function openProject(p) {
+    function openProject(p) {
       const body = document.getElementById("proj-body");
       const title = document.getElementById("proj-title");
       if (title) title.textContent = p[lang];
       if (!body) return;
       body.innerHTML = "";
 
-      const meta = document.createElement("p");
-      meta.className = "proj-meta";
-      meta.textContent = "Projet " + (PROJECTS.indexOf(p) + 1);
-      body.appendChild(meta);
+      const L = lang === "fr" ? "fr" : "en";
+      const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
 
-      const hero = document.createElement("img");
-      hero.src = p.img;
-      hero.alt = p[lang];
-      body.appendChild(hero);
+      /* Masthead façon PARADE */
+      const head = pEl("header", "proj-head");
+      head.appendChild(pEl("span", "proj-num", String(PROJECTS.indexOf(p) + 1).padStart(2, "0")));
+      if (p.kicker) head.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
+      head.appendChild(pEl("h2", "proj-h", p[L]));
+      head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
+      wrap.appendChild(head);
 
-      const intro = document.createElement("p");
-      intro.textContent = lang === "fr" ? p.dfr : p.den;
-      body.appendChild(intro);
-
+      /* Blocs */
       (p.blocks || []).forEach(function (b) {
         if (b.type === "text") {
-          const t = document.createElement("p");
-          t.textContent = lang === "fr" ? b.fr : b.en;
-          body.appendChild(t);
+          wrap.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
         } else if (b.type === "image") {
-          const wrap = document.createElement("figure");
-          wrap.className = "proj-block";
-          const im = document.createElement("img");
+          const fig = pEl("figure", "pb pb-image");
+          const im = pEl("img");
           im.src = b.src;
-          im.alt = lang === "fr" ? b.fr : b.en;
+          im.alt = b[L] || "";
           im.loading = "lazy";
-          const cap = document.createElement("figcaption");
-          cap.textContent = lang === "fr" ? b.fr : b.en;
-          wrap.appendChild(im);
-          wrap.appendChild(cap);
-          body.appendChild(wrap);
+          fig.appendChild(im);
+          if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
+          wrap.appendChild(fig);
         } else if (b.type === "video") {
-          const wrap = document.createElement("figure");
-          wrap.className = "proj-block";
-          const v = document.createElement("video");
+          const fig = pEl("figure", "pb pb-video");
+          const v = pEl("video");
           v.src = b.src;
           v.autoplay = true;
           v.loop = true;
           v.muted = true;
           v.playsInline = true;
           v.preload = "metadata";
-          const cap = document.createElement("figcaption");
-          cap.textContent = lang === "fr" ? b.fr : b.en;
-          wrap.appendChild(v);
-          wrap.appendChild(cap);
-          body.appendChild(wrap);
+          fig.appendChild(v);
+          if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
+          wrap.appendChild(fig);
         }
       });
 
+      /* Bouton de lancement (Serious Game) */
+      if (p.link) {
+        const a = pEl("a", "proj-launch");
+        a.href = p.link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.appendChild(pEl("span", null, (p.linkLabel && p.linkLabel[L]) || "Lancer"));
+        a.appendChild(pEl("span", "proj-launch-arrow", "↗"));
+        wrap.appendChild(a);
+      }
+
+      body.appendChild(wrap);
       openWin("win-projects");
     }
+
 
 
     /* ================= Galerie : clic sur une photo ================= */
