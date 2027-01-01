@@ -1457,7 +1457,7 @@
   #win-projects .proj-split .pb-credits { grid-column: 1; }
 
   /* 04 · LAUNCH — carte centrée + bouton */
-  #win-projects .proj-launch {
+    #win-projects .proj-layout.proj-launch {
     align-items: center;
     text-align: center;
     padding: 28px 0 8px;
@@ -1471,7 +1471,7 @@
   #win-projects .proj-launch .proj-num { grid-row: auto; }
   #win-projects .proj-launch .proj-deck { text-align: center; }
   #win-projects .proj-launch .pb-lead { text-align: center; max-width: 44ch; }
-  #win-projects .proj-launch .proj-launch {
+  #win-projects .proj-cta {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -1489,14 +1489,15 @@
                 inset 0 1px 0 rgba(255, 255, 255, .25);
     transition: transform .15s ease, box-shadow .2s ease;
   }
-  #win-projects .proj-launch .proj-launch:hover {
+  #win-projects .proj-cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 2px 4px rgba(255, 59, 48, .35),
                 0 12px 30px rgba(255, 59, 48, .38),
                 inset 0 1px 0 rgba(255, 255, 255, .25);
   }
-  #win-projects .proj-launch .proj-launch:active { transform: scale(.98); }
-  #win-projects .proj-launch-arrow { font-size: 13px; opacity: .9; }
+  #win-projects .proj-cta:active { transform: scale(.98); }
+  #win-projects .proj-cta-arrow { font-size: 13px; opacity: .9; }
+
 
   /* 05 · SPREAD — photos + vidéo, grille asymétrique */
   #win-projects .proj-spread {
@@ -2547,6 +2548,23 @@
       if (text != null) n.textContent = text;
       return n;
     }
+    function renderProjects() {
+      const grid = document.getElementById("proj-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      PROJECTS.forEach(function (p) {
+        const card = pEl("button", "proj-card");
+        card.type = "button";
+        const im = pEl("img");
+        im.src = p.img;
+        im.alt = p[lang];
+        im.loading = "lazy";
+        card.appendChild(im);
+        card.appendChild(pEl("span", null, p[lang]));
+        card.addEventListener("click", function () { openProject(p); });
+        grid.appendChild(card);
+      });
+    }
 
     function openProject(p) {
       const body = document.getElementById("proj-body");
@@ -2596,14 +2614,15 @@
 
       /* Bouton de lancement (Serious Game) */
       if (p.link) {
-        const a = pEl("a", "proj-launch");
+        const a = pEl("a", "proj-cta");
         a.href = p.link;
         a.target = "_blank";
         a.rel = "noopener";
         a.appendChild(pEl("span", null, (p.linkLabel && p.linkLabel[L]) || "Lancer"));
-        a.appendChild(pEl("span", "proj-launch-arrow", "↗"));
+        a.appendChild(pEl("span", "proj-cta-arrow", "↗"));
         wrap.appendChild(a);
       }
+
 
       body.appendChild(wrap);
       openWin("win-projects");
