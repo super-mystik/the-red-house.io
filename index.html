@@ -970,85 +970,146 @@
     line-height: 1.55;
     color: var(--modal-text);
   }
-  /* ---------- PARADE ---------- */
-  #win-parade { width: min(920px, 94vw); }
-  #win-parade .win-body { padding: 32px 36px 44px; }
+ /* ---------- PARADE : mise en page magazine ---------- */
+#win-parade { width: min(1040px, 96vw); }
+#win-parade .win-body { padding: 0 0 64px; background: var(--modal-bg); }
 
-  .parade-hero {
-    margin-bottom: 36px;
-  }
-  .parade-hero h2 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    color: var(--modal-heading);
-    margin-bottom: 8px;
-  }
-  .parade-hero p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--modal-muted);
-    max-width: 62ch;
-  }
+.parade-strip {
+  display: flex; justify-content: space-between; gap: 18px;
+  padding: 11px 40px;
+  border-bottom: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--modal-muted);
+  white-space: nowrap; overflow: hidden;
+}
+.parade-strip span:nth-child(2) { flex: 0 0 auto; }
 
-  .parade-section { margin-bottom: 44px; }
-  .parade-section:last-child { margin-bottom: 0; }
+.parade-masthead { padding: 30px 40px 0; }
+.parade-title {
+  font-size: clamp(58px, 11.5vw, 132px);
+  font-weight: 800; line-height: .82; letter-spacing: -.06em;
+  text-transform: uppercase; color: var(--modal-heading);
+  margin: 0 0 -0.06em; overflow-wrap: anywhere;
+}
+.parade-deck {
+  font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -.015em;
+  color: var(--modal-text); max-width: 40ch; margin: 18px 0 26px;
+}
+.parade-cover { margin: 0; }
+.parade-cover img {
+  display: block; width: 100%; height: auto;
+  border-radius: 0; background: var(--modal-img-bg); box-shadow: none;
+}
 
-  .parade-section > h3 {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--modal-muted);
-    margin-bottom: 6px;
-  }
-  .parade-section > .parade-lead {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--modal-text);
-    margin-bottom: 18px;
-    max-width: 68ch;
-  }
+.parade-index {
+  margin: 26px 40px 0;
+  border-top: 1px solid var(--modal-separator);
+  border-bottom: 1px solid var(--modal-separator);
+}
+.parade-index a {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 11px 0; text-decoration: none; color: var(--modal-text);
+  font-size: 13px; font-weight: 600; letter-spacing: -.01em;
+  border-bottom: 1px solid var(--modal-separator);
+  transition: opacity .15s ease;
+}
+.parade-index a:last-child { border-bottom: 0; }
+.parade-index a:hover { opacity: .55; }
+.parade-index a:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+.parade-index .num {
+  flex: 0 0 auto; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  color: var(--modal-muted); font-variant-numeric: tabular-nums;
+}
+.parade-index .dots { flex: 1 1 auto; border-bottom: 1px dotted var(--modal-border); transform: translateY(-3px); }
+.parade-index .tag {
+  flex: 0 0 auto; font-size: 10px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--modal-muted);
+}
 
-  .parade-media {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .parade-media img,
-  .parade-media video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    background: var(--modal-img-bg);
-    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
-  }
-  .parade-media video { background: #000; }
+.parade-feature { padding: 0 40px; margin-top: 56px; scroll-margin-top: 16px; }
+.parade-feature-head {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding-top: 14px; border-top: 2px solid var(--modal-heading);
+}
+.parade-num {
+  flex: 0 0 auto; font-size: clamp(34px, 5vw, 54px); font-weight: 800;
+  line-height: .8; letter-spacing: -.05em; color: var(--modal-heading);
+  font-variant-numeric: tabular-nums;
+}
+.parade-kicker {
+  font-size: 10px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--modal-muted); margin: 0 0 4px;
+}
+.parade-h {
+  font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; line-height: .95;
+  letter-spacing: -.04em; text-transform: uppercase;
+  color: var(--modal-heading); margin: 0;
+}
+.parade-lead {
+  font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -.015em;
+  color: var(--modal-text); max-width: 52ch; margin: 22px 0 30px;
+}
 
-  .parade-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 14px;
-  }
-  .parade-row img,
-  .parade-row video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    background: var(--modal-img-bg);
-    box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14);
-  }
-  .parade-row video { background: #000; }
+.parade-plates { display: flex; flex-direction: column; gap: 10px; }
+.parade-plates img,
+.parade-plates video {
+  display: block; width: 100%; height: auto;
+  border-radius: 0; background: var(--modal-img-bg); box-shadow: none;
+}
+.parade-plates video { background: #000; }
 
-  .parade-caption {
-    font-size: 12px;
-    line-height: 1.55;
-    color: var(--modal-muted);
-    margin-top: 10px;
-  }
+.parade-bleed { margin-left: -40px; margin-right: -40px; }
+
+.parade-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.parade-duo > * { min-width: 0; }
+.parade-duo .drop { margin-top: 44px; }
+
+.parade-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: start; }
+.parade-trio > * { min-width: 0; }
+.parade-trio > :nth-child(2) { margin-top: 34px; }
+
+.parade-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: start; }
+.parade-quad > * { min-width: 0; }
+.parade-quad > :nth-child(even) { margin-top: 30px; }
+
+.parade-caption {
+  display: flex; gap: 10px; padding-top: 8px; margin-top: 12px;
+  border-top: 1px solid var(--modal-separator);
+  font-size: 11px; line-height: 1.5; letter-spacing: .01em;
+  color: var(--modal-muted); max-width: 62ch;
+}
+.parade-caption b {
+  flex: 0 0 auto; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--modal-text);
+}
+
+.parade-pull {
+  margin: 34px 0 0; padding: 0 0 0 18px;
+  border-left: 2px solid var(--modal-heading);
+  font-size: clamp(18px, 2.4vw, 26px); font-weight: 700; line-height: 1.2;
+  letter-spacing: -.03em; color: var(--modal-heading); max-width: 34ch;
+}
+
+.parade-colophon {
+  display: flex; justify-content: space-between; gap: 18px;
+  margin: 64px 40px 0; padding-top: 12px;
+  border-top: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--modal-muted);
+}
+
+@media (max-width: 720px) {
+  .parade-strip { padding: 10px 20px; font-size: 9px; letter-spacing: .12em; }
+  .parade-strip span:first-child { display: none; }
+  .parade-masthead { padding: 22px 20px 0; }
+  .parade-index { margin: 22px 20px 0; }
+  .parade-feature { padding: 0 20px; margin-top: 44px; }
+  .parade-bleed { margin-left: -20px; margin-right: -20px; }
+  .parade-trio, .parade-quad { grid-template-columns: 1fr 1fr; }
+  .parade-trio > :nth-child(2), .parade-quad > :nth-child(even) { margin-top: 0; }
+  .parade-duo .drop { margin-top: 24px; }
+  .parade-colophon { margin: 44px 20px 0; }
+}
 
   /* ---------- Formulaire de contact ---------- */
   .contact-form {
@@ -1657,7 +1718,7 @@
   </dialog>
 
 
-  <!-- Fenêtre PARADE -->
+   <!-- Fenêtre PARADE -->
   <dialog id="win-parade" class="mac-window" aria-labelledby="t-parade">
     <div class="titlebar">
       <span class="dots" aria-hidden="true">
@@ -1669,64 +1730,111 @@
     </div>
     <div class="win-body">
 
-      <div class="parade-hero">
-        <h2></h2>
-        <img src="parade_memoire_logo.webp" alt="" loading="lazy">
-        <p>Découvrir les motifs animaliers à travers l'oeil du design graphique.</p>
+      <div class="parade-strip">
+        <span>Super.mystik — Direction artistique</span>
+        <span>N°01 · 2027</span>
+        <span>Nevers, FR</span>
       </div>
 
-      <!-- PROJET PRINCIPAL -->
-      <section class="parade-section">
-        <h3>FERAL MAGAZINE</h3>
-        <p class="parade-lead">Création d'une collection de vêtements au travers de trois motifs différents. Ils ont été créé en reprenant des pelages déjà existants mais en s'inspirant de l'estétique des années 2000 (aéro frutiger & y2k).
-        </p>
+      <header class="parade-masthead">
+        <h2 class="parade-title">PARADE</h2>
+        <p class="parade-deck">Découvrir les motifs animaliers à travers l'œil du design graphique.</p>
+        <figure class="parade-cover">
+          <img src="parade_memoire_logo.webp" alt="PARADE" loading="lazy">
+        </figure>
+      </header>
 
-        <div class="parade-media">
-          <img src="afficheferal01.webp" alt="Affiche 1" loading="lazy">
-          <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
-          <img src="afficheferal03.webp" alt="Affiche 3" loading="lazy">
-        </div>
-        <p class="parade-caption"></p>
+      <nav class="parade-index" aria-label="Sommaire">
+        <a href="#p-feral"><span class="num">01</span> Feral Magazine <span class="dots"></span> <span class="tag">Collection</span></a>
+        <a href="#p-trame"><span class="num">02</span> Trame-Pattern <span class="dots"></span> <span class="tag">Affiches</span></a>
+        <a href="#p-memoire"><span class="num">03</span> Mémoire Graouh <span class="dots"></span> <span class="tag">Étude</span></a>
+      </nav>
 
-        <div class="parade-row">
-          <video src="magferal01.webp" autoplay loop muted playsinline preload="metadata"></video>
-          <video src="magferal02.webp" autoplay loop muted playsinline preload="metadata"></video>
-          <video src="magferal03.webp" autoplay loop muted playsinline preload="metadata"></video>
+      <section class="parade-feature" id="p-feral">
+        <div class="parade-feature-head">
+          <span class="parade-num">01</span>
+          <div>
+            <p class="parade-kicker">Projet principal</p>
+            <h3 class="parade-h">Feral Magazine</h3>
+          </div>
         </div>
-        <p class="parade-caption">Covers</p>
+
+        <p class="parade-lead">Création d'une collection de vêtements au travers de trois motifs différents. Ils ont été créés en reprenant des pelages déjà existants mais en s'inspirant de l'esthétique des années 2000 (aéro frutiger &amp; y2k).</p>
+
+        <div class="parade-plates">
+          <figure class="parade-bleed">
+            <img src="afficheferal01.webp" alt="Affiche 1" loading="lazy">
+          </figure>
+          <div class="parade-duo">
+            <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
+            <img class="drop" src="afficheferal03.webp" alt="Affiche 3" loading="lazy">
+          </div>
+          <div class="parade-trio">
+            <video src="magferal01.webp" autoplay loop muted playsinline preload="metadata"></video>
+            <video src="magferal02.webp" autoplay loop muted playsinline preload="metadata"></video>
+            <video src="magferal03.webp" autoplay loop muted playsinline preload="metadata"></video>
+          </div>
+          <p class="parade-caption"><b>Covers</b> Trois couvertures, trois pelages.</p>
+        </div>
       </section>
 
-      <!-- COLLECTION D'AFFICHES -->
-      <section class="parade-section">
-        <h3>TRAME-PATTERN</h3>
-        <p class="parade-lead">Avec cette série, je voulais mettre en lumière le travail de la liste rouge et de l'IUCN. Les pelages mis en avant ici montrent des espèces en danger d'extinction. Le but était de reprendre les code de la mode, en cousant les expliquations relatives à chaque affiche sous forme d'étiquette, c'est une critique de la fast fashion.</p>
-
-        <div class="parade-row">
-          <img src="affichetrame01.webp" alt="Affiche collection 1" loading="lazy">
-          <img src="affichetrame02.webp" alt="Affiche collection 2" loading="lazy">
-          <img src="affichetrame03.webp" alt="Affiche collection 3" loading="lazy">
-          <img src="affichetrame04.webp" alt="Affiche collection 4" loading="lazy">
+      <section class="parade-feature" id="p-trame">
+        <div class="parade-feature-head">
+          <span class="parade-num">02</span>
+          <div>
+            <p class="parade-kicker">Série d'affiches</p>
+            <h3 class="parade-h">Trame-Pattern</h3>
+          </div>
         </div>
-        <p class="parade-caption">Le jaguar, la panthère des neiges, la panthère nébuleuse et le léopard de l'amour font parti des félins les plus en danger en 2026.</p>
+
+        <p class="parade-lead">Avec cette série, je voulais mettre en lumière le travail de la liste rouge et de l'IUCN. Les pelages mis en avant ici montrent des espèces en danger d'extinction. Le but était de reprendre les codes de la mode, en cousant les explications relatives à chaque affiche sous forme d'étiquette : c'est une critique de la fast fashion.</p>
+
+        <div class="parade-plates">
+          <div class="parade-quad">
+            <img src="affichetrame01.webp" alt="Affiche collection 1" loading="lazy">
+            <img src="affichetrame02.webp" alt="Affiche collection 2" loading="lazy">
+            <img src="affichetrame03.webp" alt="Affiche collection 3" loading="lazy">
+            <img src="affichetrame04.webp" alt="Affiche collection 4" loading="lazy">
+          </div>
+          <p class="parade-caption"><b>Liste rouge</b> Le jaguar, la panthère des neiges, la panthère nébuleuse et le léopard de l'amour font partie des félins les plus en danger en 2026.</p>
+        </div>
       </section>
 
-      <!-- LIVRE MÉMOIRE -->
-      <section class="parade-section">
-        <h3>MEMOIRE GRAOUH</h3>
-        <p class="parade-lead">C'est ici que les recherches ont commencé. Cette étude m'a permit d'en découvrir d'avantage sur les principes de mimétisme dont ont usé les être humains à l'égard des animaux, des autres êtres humains et comment ils ont retourné certaines histoires à leur avantage.</p>
-
-        <div class="parade-media">
-          <img src="parade_memoire_01.webp" alt="Livre mémoire" loading="lazy">
-          <img src="parade_memoire_02.webp" alt="Livre mémoire" loading="lazy">
-          <img src="parade_memoire_03.webp" alt="Livre mémoire" loading="lazy">
-          <img src="parade_memoire_04.webp" alt="Livre mémoire" loading="lazy">
+      <section class="parade-feature" id="p-memoire">
+        <div class="parade-feature-head">
+          <span class="parade-num">03</span>
+          <div>
+            <p class="parade-kicker">Livre mémoire</p>
+            <h3 class="parade-h">Mémoire Graouh</h3>
+          </div>
         </div>
-        <p class="parade-caption">Du peuple maori en Polynésie jusqu’au royaume de Kuba en Afrique, la colonisation a frappé sur des terres qui pensaient l’animal comme une entité divine finalement. Pourquoi l’Europe a-t-elle instrumentalisé et hiérarchisé ces motifs pour s’en faire une garde robe ? Sexualiser des choses simplement pour en garder le contrôle total ? Le monde de la mode ?
-Protéger le monde animal demeure aujourd’hui plus important que jamais, 7 extinctions de masses plus tard peut être avons-nous compris ? Et la fast-fashion alors ?</p>
+
+        <p class="parade-lead">C'est ici que les recherches ont commencé. Cette étude m'a permis d'en découvrir davantage sur les principes de mimétisme dont ont usé les êtres humains à l'égard des animaux, des autres êtres humains, et comment ils ont retourné certaines histoires à leur avantage.</p>
+
+        <div class="parade-plates">
+          <figure class="parade-bleed">
+            <img src="parade_memoire_01.webp" alt="Livre mémoire" loading="lazy">
+          </figure>
+          <div class="parade-trio">
+            <img src="parade_memoire_02.webp" alt="Livre mémoire" loading="lazy">
+            <img src="parade_memoire_03.webp" alt="Livre mémoire" loading="lazy">
+            <img src="parade_memoire_04.webp" alt="Livre mémoire" loading="lazy">
+          </div>
+        </div>
+
+        <blockquote class="parade-pull">Pourquoi l'Europe a-t-elle instrumentalisé et hiérarchisé ces motifs pour s'en faire une garde-robe ?</blockquote>
+
+        <p class="parade-caption"><b>Mémoire</b> Du peuple maori en Polynésie jusqu'au royaume de Kuba en Afrique, la colonisation a frappé sur des terres qui pensaient l'animal comme une entité divine finalement. Sexualiser des choses simplement pour en garder le contrôle total ? Le monde de la mode ? Protéger le monde animal demeure aujourd'hui plus important que jamais, 7 extinctions de masses plus tard peut-être avons-nous compris ? Et la fast-fashion alors ?</p>
       </section>
+
+      <div class="parade-colophon">
+        <span>PARADE - 2027</span>
+        <span>Super.mystik</span>
+      </div>
 
     </div>
   </dialog>
+
 
 
   <!-- Fenêtre liste des projets -->
