@@ -476,7 +476,7 @@
   .avatar {
     position: absolute;
     z-index: 3;
-    top: 8%;
+    top: 4%;
     right: 4%;
     width: 120px;
     height: 120px;
@@ -544,7 +544,7 @@
   .i-projects   { top: 59%; left: 39%; }
   .i-parade     { top: 45%; left: 72%; }
   .i-instagram  { top: 69%; left: 19%; }
-  .i-youtube    { top: 82%; left: 23%; }
+  .i-youtube    { top: 91%; left: 9%; }
   .i-contact    { top: 75%; left: 59%; }
 
   .i-news       { top: 39%; right: 4%; }
@@ -1482,10 +1482,14 @@
   #win-projects .proj-spread .pb-image:nth-of-type(2) img,
   #win-projects .proj-spread .pb-image:nth-of-type(3) img { aspect-ratio: 1 / 1; object-fit: cover; }
   #win-projects .proj-spread .pb-video video { aspect-ratio: 16 / 9; object-fit: cover; }
-}
+
 /* ===== PARADE : texte pleine largeur + numéros alignés ===== */
 .parade-deck,
-.parade-lead,
+.parade-lead {
+  font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -.015em;
+  color: var(--modal-text); max-width: none; margin: 22px 0 30px;
+}
+
 .parade-caption,
 .parade-pull { max-width: none; }
 
@@ -1531,6 +1535,85 @@
   color: #fff;
   text-align: left;
   background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
+}
+/* ===== PROJECTS : même style que PARADE ===== */
+#win-projects .proj-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 2px solid var(--modal-heading);
+}
+#win-projects .proj-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--modal-muted);
+  margin: 0 0 4px;
+}
+#win-projects .proj-h {
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  color: var(--modal-heading);
+  margin: 0;
+}
+#win-projects .proj-deck {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  color: var(--modal-text);
+  max-width: none;
+  margin: 18px 0 26px;
+}
+#win-projects .pb-text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  color: var(--modal-text);
+  max-width: none;
+  margin: 0 0 22px;
+}
+#win-projects .pb-lead {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  color: var(--modal-text);
+  max-width: none;
+  margin: 22px 0 30px;
+}
+#win-projects .pb-pull {
+  margin: 34px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--modal-heading);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  color: var(--modal-heading);
+  max-width: none;
+}
+#win-projects .pb-credits {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--modal-muted);
+  margin: 0 0 22px;
+}
+#win-projects .pb-caption {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: var(--modal-muted);
+  max-width: none;
 }
 
 </style>
@@ -1756,7 +1839,6 @@
         <figure><img src="post04.webp" alt="Visuel de la galerie" loading="lazy"></figure>
         <figure><img src="post05.webp" alt="Visuel de la galerie" loading="lazy"></figure>
         <figure><img src="post06.webp" alt="Visuel de la galerie" loading="lazy"></figure>
-        <figure><img src="post37.webp" alt="Visuel de la galerie" loading="lazy"></figure>
        <figure><img src="post07.webp" alt="Visuel de la galerie" loading="lazy"></figure>
         <figure><img src="post08.webp" alt="Visuel de la galerie" loading="lazy"></figure>
         <figure><img src="post09.webp" alt="Visuel de la galerie" loading="lazy"></figure>
@@ -1933,16 +2015,16 @@
         <figure data-cat="graphism"><img src="maisonpoincaré_03.webp" alt="" loading="lazy"></figure>
         <figure data-cat="graphism"><img src="maisonpoincaré_04.webp" alt="" loading="lazy"></figure>
         <figure data-cat="graphism"><img src="maisonpoincaré_05.png" alt="" loading="lazy"></figure>
-        <figure data-cat=plastic"><img src="serigraphieespace01.webp" alt="" loading="lazy"></figure>
-        <figure data-cat=plastic"><img src="serigraphieespace02.webp" alt="" loading="lazy"></figure>
-         <figure data-cat="graphism"><img src="LOISELTYPO.jpg" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="serigraphieespace01.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="plastic"><img src="serigraphieespace02.webp" alt="" loading="lazy"></figure>
+         
       </div>
 
       <h3 class="archive-year" data-year="2023">2023</h3>
       <div class="project-grid mosaic" data-archive>
-       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1.webp" alt="" loading="lazy"></figure>
-       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1_01.webp" alt="" loading="lazy"></figure>
-       <figure data-cat="graphism"data-cat="plastic"><img src="fuse1_02.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="all"><img src="fuse1.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="all"><img src="fuse1_01.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="all"><img src="fuse1_02.webp" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
@@ -1952,10 +2034,11 @@
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.01.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.02.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE03.03.jpg" alt="" loading="lazy"></figure>
-       <figure data-cat=plastic"><img src="linogravure_serpentbanane.webp" alt="" loading="lazy"></figure>
-       <figure data-cat=plastic"><img src="pointyfique02.webp" alt="" loading="lazy"></figure>
-       <figure data-cat=plastic"><img src="pointyfique01.webp" alt="" loading="lazy"></figure>
-       <figure data-cat=plastic"><img src="lycéeproject_noir.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="LOISELTYPO.jpg" alt="" loading="lazy"></figure>
+       <figure data-cat="plastic"><img src="linogravure_serpentbanane.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="plastic"><img src="pointyfique02.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="plastic"><img src="pointyfique01.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="plastic"><img src="lycéeproject_noir.webp" alt="" loading="lazy"></figure>
       </div>
     </div>
   </dialog>
@@ -2002,7 +2085,7 @@
           </div>
         </div>
 
-        <p class="parade-lead">Création d'une collection de vêtements au travers de trois motifs différents. </p>
+        <p class="parade-lead">Création d'une collection de vêtements au travers de trois motifs différents dans trois éditions de magazines. Feral est un terme anglophone qui désigne la sauvagerie, l'affranchissement des règles établies. </p>
 
         <div class="parade-plates">
           <figure class="parade-bleed">
@@ -2012,14 +2095,14 @@
             <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
             <img src="afficheferal01.webp" alt="Affiche 3" loading="lazy">
           </div>
-            <img src="parade-tissus01.webp" alt="Motif 1" loading="lazy">
-            <img src="parade-tissus02.webp" alt="Motif 2" loading="lazy">
-            <img src="parade-tissus03.webp" alt="Motif 3" loading="lazy">
+            <img src="parad_tissus01.webp" alt="Motif 1" loading="lazy">
+            <img src="parade_tissus02.webp" alt="Motif 2" loading="lazy">
+            <img src="parade_tissus03.webp" alt="Motif 3" loading="lazy">
           
           <div class="parade-trio">
-            <video src="magferal01.webp" autoplay loop muted playsinline preload="metadata"></video>
-            <video src="magferal02.webp" autoplay loop muted playsinline preload="metadata"></video>
-            <video src="magferal03.webp" autoplay loop muted playsinline preload="metadata"></video>
+            <img src="magferal01.webp" alt="Couverture 1" loading="lazy">
+            <img src="magferal02.webp" alt="Couverture 2" loading="lazy">
+            <img src="magferal03.webp" alt="Couverture 3" loading="lazy">
           </div>
           <p class="parade-caption"><b>Covers</b>Les motifs ont été créés en reprenant des pelages déjà existants mais en s'inspirant de l'esthétique des années 2000 et ayant eu recours aux émojis (aéro frutiger &amp; y2k).</p>
         </div>
@@ -2051,7 +2134,7 @@
         <div class="parade-feature-head">
           <span class="parade-num">03</span>
           <div>
-            <p class="parade-kicker">Livre mémoire</p>
+            <p class="parade-kicker">Edition</p>
             <h3 class="parade-h">Mémoire Graouh</h3>
           </div>
         </div>
@@ -2505,13 +2588,13 @@
         id: "p3", layout: "cinema",
         img: "filmsuede_obsession_logo.webp",
         fr: "Obsession", en: "Obsession",
-        kicker: { fr: "Bande-annonce · 2026", en: "Teaser · 2026" },
+        kicker: { fr: "Bande-annonce", en: "Teaser" },
         dfr: "Reproduction d'une bande annonce de film : ici Obsession, sorti en 2026. (en équipe)",
         den: "Reproduction of a movie trailer: Obsession, released in 2026. (team project)",
         blocks: [
           { type: "video", src: "obsessionteaser.mp4.mp4", fr: "Bande-annonce · Obsession", en: "Teaser · Obsession" },
-          { type: "text", role: "lead", fr: "Cet exercice avait pour but de reproduire toutes les scènes de la bande-annonce avec les moyens les plus modestes possible.", en: "" },
-          { type: "text", role: "credits", fr: "2026", en: "2026" }
+          { type: "text", role: "lead", fr: "Cet exercice avait pour but de reproduire toutes les scènes de la bande-annonce avec les moyens les plus modestes possible. Merci à EMMA BORE, CARLA CROCE et SANA EL YAHYAOUI pour la réalisation de ce travail.", en: "" },
+          { type: "text", role: "credits", fr: "super.mystik · 2026", en: "super.mystik · 2026" }
         ]
       },
       {
@@ -2534,7 +2617,7 @@
         
           { type: "image", src: "SIMKA_kussikussi01.png",  },
           { type: "image", src: "SIMKA_kussikussi02.png",  },
-          
+          { type: "text", role: "credits", fr: "SIMKA & super.mystik · 2025", en: "SIMKA & super.mystik · 2025" }
         ]
       },
       {
@@ -2548,7 +2631,7 @@
           { type: "text", role: "lead", fr: "Le festival Désir... désirs est un événement qui promeut des valeurs inclusives et de représentations des personnes queers.", en: "" },
           { type: "video", src: "bande-annonce-desirdesirs-esaab-1.mp4.mp4", fr: "34e édition · Festival Désir... désirs", en: "" },
           { type: "text", role: "pull", fr: "Au court de ce projet, j'ai personnellement été à la réalisation typographique du teaser vidéo en compagnie de SANA EL YAHYAOUI. J'ai aussi pu faire les recherches de casting, recherches de lieux et ai pu jouer en tant qu'acteur.", en: "" },
-          { type: "text", role: "credits", fr: "Directrice artistique: MAYUKO MEYER · 2026", en: "" }
+          { type: "text", role: "credits", fr: "Cinémas studio · Directrice artistique: MAYUKO MEYER · super.mystik · 2026", en: "" }
         ]
       },
       {
@@ -2562,13 +2645,14 @@
         linkLabel: { fr: "Lancer le jeu", en: "Play the game" },
         blocks: [
           { type: "text", role: "lead", fr: "Dans ce jeu, vous incarnez un personnage qui doit aider ses amis à travers des discussions sur téléphone. J'ai été à l'écriture du scénario du jeu. Conception en compagnie de COLOMBE DECLERCQ et de ARIANA SMIRNOVA.", en: "" }
+          { type: "text", role: "credits", fr: "Conseil départemental de la Nièvre · super.mystik · 2026", en: "" }
         ]
       },
       {
         id: "p5", layout: "spread",
         img: "workshop_voiles_logo.webp",
         fr: "Voiles de gabarres", en: "",
-        kicker: { fr: "Cyanotype · Loire", en: "Cyanotype · Loire" },
+        kicker: { fr: "Workshop · Experimentations", en: "" },
         dfr: "Création de voiles avec la technique du cyanotype puis traversée des gabarres sur la Loire. (en équipe)",
         den: "Sails made with the cyanotype process, then a crossing on the Loire river boats. (team project)",
         blocks: [
@@ -2605,6 +2689,7 @@
           { type: "image", src: "workshopvoiles31.webp",  },
          
          { type: "video", src: "workshopvoiles_video.mp4",  }
+         { type: "text", role: "credits", fr: "Alban-Paul Valmary & super.mystik · 2024", en: "" }
         ]
       }
     ];
