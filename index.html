@@ -1348,11 +1348,10 @@
   row-gap: 4px;
   align-items: baseline;
 }
-#win-projects .proj-num { display: none; }
 #win-projects .proj-kicker { margin: 0; }
 #win-projects .proj-h { grid-column: 1; }
 #win-projects .proj-deck { grid-column: 1; }
-#win-projects .proj-layout > .pb { margin-left: 0; }
+
 
   #win-projects .pb { margin: 0; }
     #win-projects .pb-text { font-size: 14px; line-height: 1.65; color: var(--modal-text); max-width: none; }
@@ -1495,22 +1494,11 @@
 .parade-num { line-height: 1; font-size: clamp(30px, 4.2vw, 46px); }
 
 /* ===== PROJECTS : même point de départ pour le texte ===== */
-#win-projects .proj-head {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  column-gap: 16px;
-  row-gap: 4px;
-  align-items: baseline;
-}
-#win-projects .proj-num { grid-row: span 2; line-height: 1; }
 #win-projects .proj-deck,
 #win-projects .pb-text,
 #win-projects .pb-lead,
 #win-projects .pb-pull { max-width: none; }
 
-/* le corps du texte part aussi du même point que le titre */
-#win-projects .proj-layout > .pb { margin-left: 60px; }
-#win-projects .proj-launch > .pb { margin-left: 0; }
 
 /* ===== Mosaïque façon archive pour Playground et Voiles ===== */
 #win-projects .project-grid.mosaic {
