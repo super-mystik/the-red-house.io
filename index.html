@@ -1345,22 +1345,7 @@
   #win-projects .proj-layout img,
   #win-projects .proj-layout video { margin-bottom: 0; }
 
-    #win-projects .proj-head {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding-top: 0;
-    border-top: 0;
-  }
-  #win-projects .proj-feature-head {
-    display: flex;
-    align-items: baseline;
-    gap: 18px;
-    width: 100%;
-    padding-top: 14px;
-    border-top: 2px solid var(--modal-heading);
-  }
+    
   #win-projects .proj-feature-head > div { min-width: 0; }
   #win-projects .proj-num {
     flex: 0 0 auto;
@@ -1376,11 +1361,7 @@
   font-size: 10px; font-weight: 600; letter-spacing: .18em;
   text-transform: uppercase; color: var(--modal-muted); margin: 0 0 4px;
 }
-#win-projects .proj-h {
-   font-size: clamp(30px, 4.6vw, 52px);
-  letter-spacing: -.04em; text-transform: uppercase;
-  color: var(--modal-heading); margin: 0;
-}
+
 #win-projects .proj-deck,
 #win-projects .pb-text,
 #win-projects .pb-lead {
@@ -2789,9 +2770,9 @@
 
             /* Masthead façon PARADE */
             const head = pEl("header", "proj-head");
-      const fhead = pEl("div", "proj-feature-head");
-      if (p.num) fhead.appendChild(pEl("span", "proj-num", p.num));
+           const fhead = pEl("div", "proj-feature-head");
       const htext = pEl("div");
+
       if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
       htext.appendChild(pEl("h2", "proj-h", p[L]));
       fhead.appendChild(htext);
