@@ -1573,22 +1573,27 @@
   text-align: left;
   background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
 }
-/* ===== PROJECTS : même style que PARADE ===== */
+/* ===== PROJECTS : en-tête aligné comme PARADE, sans numéro ===== */
 #win-projects .proj-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+#win-projects .proj-feature-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
   padding-top: 14px;
   border-top: 2px solid var(--modal-heading);
 }
-#win-projects .proj-feature-head {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  width: 100%;
-}
+
 #win-projects .proj-feature-head > div { min-width: 0; }
+
 #win-projects .proj-kicker {
   font-size: 10px;
   font-weight: 600;
@@ -1597,6 +1602,7 @@
   color: var(--modal-muted);
   margin: 0 0 4px;
 }
+
 #win-projects .proj-h {
   font-size: clamp(24px, 3.4vw, 38px);
   font-weight: 800;
@@ -1606,6 +1612,7 @@
   color: var(--modal-heading);
   margin: 0;
 }
+
 #win-projects .proj-deck {
   font-size: 15px;
   font-weight: 500;
@@ -1615,6 +1622,7 @@
   max-width: none;
   margin: 18px 0 26px;
 }
+
 #win-projects .pb-text {
   font-size: 16px;
   font-weight: 500;
