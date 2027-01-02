@@ -1345,16 +1345,39 @@
   #win-projects .proj-layout img,
   #win-projects .proj-layout video { margin-bottom: 0; }
 
-  #win-projects .proj-head {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-  padding-top: 14px; border-top: 2px solid var(--modal-heading);
-}
+    #win-projects .proj-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  #win-projects .proj-feature-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 2px solid var(--modal-heading);
+  }
+  #win-projects .proj-feature-head > div { min-width: 0; }
+  #win-projects .proj-num {
+    flex: 0 0 auto;
+    font-size: clamp(30px, 4.2vw, 46px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.05em;
+    color: var(--modal-heading);
+    font-variant-numeric: tabular-nums;
+  }
+
 #win-projects .proj-kicker {
   font-size: 10px; font-weight: 600; letter-spacing: .18em;
   text-transform: uppercase; color: var(--modal-muted); margin: 0 0 4px;
 }
 #win-projects .proj-h {
-  font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; line-height: .95;
+   font-size: clamp(30px, 4.6vw, 52px);
   letter-spacing: -.04em; text-transform: uppercase;
   color: var(--modal-heading); margin: 0;
 }
@@ -2749,14 +2772,18 @@
       const L = lang === "fr" ? "fr" : "en";
       const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
 
-      /* Masthead façon PARADE */
-          /* Masthead façon PARADE */
+            /* Masthead façon PARADE */
       const head = pEl("header", "proj-head");
-      if (p.kicker) head.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
-
-      head.appendChild(pEl("h2", "proj-h", p[L]));
+      const fhead = pEl("div", "proj-feature-head");
+      fhead.appendChild(pEl("span", "proj-num", p.num || ""));
+      const htext = pEl("div");
+      if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
+      htext.appendChild(pEl("h2", "proj-h", p[L]));
+      fhead.appendChild(htext);
+      head.appendChild(fhead);
       head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(head);
+
 
       /* Blocs */
       (p.blocks || []).forEach(function (b) {
