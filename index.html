@@ -1582,6 +1582,13 @@
   padding-top: 14px;
   border-top: 2px solid var(--modal-heading);
 }
+#win-projects .proj-feature-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+}
+#win-projects .proj-feature-head > div { min-width: 0; }
 #win-projects .proj-kicker {
   font-size: 10px;
   font-weight: 600;
@@ -1646,7 +1653,6 @@
   color: var(--modal-text);
   margin: 0 0 22px;
 }
-
 #win-projects .pb-caption {
   font-size: 11px;
   line-height: 1.5;
@@ -1654,6 +1660,7 @@
   color: var(--modal-muted);
   max-width: none;
 }
+
 
 </style>
 </head>
@@ -2773,9 +2780,9 @@
       const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
 
             /* Masthead façon PARADE */
-      const head = pEl("header", "proj-head");
+            const head = pEl("header", "proj-head");
       const fhead = pEl("div", "proj-feature-head");
-      fhead.appendChild(pEl("span", "proj-num", p.num || ""));
+      if (p.num) fhead.appendChild(pEl("span", "proj-num", p.num));
       const htext = pEl("div");
       if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
       htext.appendChild(pEl("h2", "proj-h", p[L]));
@@ -2783,6 +2790,7 @@
       head.appendChild(fhead);
       head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(head);
+
 
 
       /* Blocs */
