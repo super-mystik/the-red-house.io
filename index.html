@@ -1409,21 +1409,28 @@
 
    /* 02 · PLATES — mosaïque de photos */
 
-  /* 03 · SPLIT — texte à gauche, vidéo verticale à droite */
+   /* 03 · SPLIT — texte, vidéo pleine largeur, texte */
   #win-projects .proj-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
+    grid-template-columns: 1fr;
     row-gap: 22px;
     align-items: start;
   }
   #win-projects .proj-split .proj-head { grid-column: 1 / -1; }
   #win-projects .proj-split .pb-lead { grid-column: 1; }
-  #win-projects .proj-split .pb-video { grid-column: 2; grid-row: 2 / span 3; }
-    #win-projects .proj-split .pb-video video {
+  #win-projects .proj-split .pb-video {
+    grid-column: 1 / -1;
+    margin: 0 -36px;
+  }
+  #win-projects .proj-split .pb-video video {
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    border-radius: 0;
   }
+  #win-projects .proj-split .pb-video figcaption { padding: 0 36px; }
+  #win-projects .proj-split .pb-pull { grid-column: 1; }
+  #win-projects .proj-split .pb-credits { grid-column: 1; }
+
 
   #win-projects .proj-split .pb-pull { grid-column: 1; }
   #win-projects .proj-split .pb-credits { grid-column: 1; }
@@ -1497,7 +1504,8 @@
 }
 
 .parade-caption,
-.parade-pull { max-width: none; }
+.parade-pull { max-width: 50%; }
+
 
 .parade-feature-head { align-items: baseline; }
 .parade-feature-head > div { min-width: 0; }
@@ -1607,13 +1615,15 @@
   max-width: none;
 }
 #win-projects .pb-credits {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--modal-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--modal-text);
   margin: 0 0 22px;
 }
+
 #win-projects .pb-caption {
   font-size: 11px;
   line-height: 1.5;
@@ -2102,7 +2112,7 @@
             <img src="afficheferal01.webp" alt="Affiche 3" loading="lazy">
           </div>
            <div class="parade-tissus">
-  <img src="parad_tissus01.webp" alt="Motif 1" loading="lazy">
+  <img src="parade_tissus01.webp" alt="Motif 1" loading="lazy">
   <img src="parade_tissus02.webp" alt="Motif 2" loading="lazy">
   <img src="parade_tissus03.webp" alt="Motif 3" loading="lazy">
 </div>
@@ -2614,18 +2624,19 @@
         dfr: "Imagination et réalisation d'une aire de jeux sur le thème de kussi kussi metsa, un poème suédois.",
         den: "Design and build of a playground based on Kussi Kussi Metsä, a Swedish poem.",
         blocks: [
-          { type: "text", role: "lead", fr: "Cette aire de jeu est pensée comme une forêt, les enfants peuvent traverser les modules en lisant les vers du poème présents sur les arbres.", en: "" },
+         
           { type: "image", src: "SIMKA_kussikussi_maquette_01.png",  },
           { type: "image", src: "SIMKA_kussikussi_maquette_02.png",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette03.webp",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette04.webp",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette05.webp",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette06.webp",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette07.webp",  },
-          { type: "image", src: "SIMKA_kussikussi_maquette08.webp",  },
+          { type: "image", src: "SIMKA_maquette03.webp",  },
+          { type: "image", src: "SIMKA_maquette04.webp",  },
+          { type: "image", src: "SIMKA_maquette05.webp",  },
+          { type: "image", src: "SIMKA_maquette06.webp",  },
+          { type: "image", src: "SIMKA_maquette07.webp",  },
+          { type: "image", src: "SIMKA_maquette08.webp",  },
         
           { type: "image", src: "SIMKA_kussikussi01.png",  },
           { type: "image", src: "SIMKA_kussikussi02.png",  },
+          { type: "text", role: "lead", fr: "Cette aire de jeu est pensée comme une forêt, les enfants peuvent traverser les modules en lisant les vers du poème présents sur les arbres.", en: "" },
           { type: "text", role: "credits", fr: "SIMKA & super.mystik · 2025", en: "SIMKA & super.mystik · 2025" }
         ]
       },
@@ -2665,7 +2676,7 @@
         dfr: "Création de voiles avec la technique du cyanotype puis traversée des gabarres sur la Loire. (en équipe)",
         den: "Sails made with the cyanotype process, then a crossing on the Loire river boats. (team project)",
         blocks: [
-          { type: "text", role: "lead", fr: "Après avoir fait des essais avec la technique du tamponage, nous avons fait des voiles imprimées au cyanotype, qui représentent des cordages mais aussi des renouées du Japon, une espèce invasive dans la Nièvre et Nevers en particulier. Qui ont ensuite été mises à l'épreuve de l'eau sur la Loire.", en: "" },
+          
           { type: "image", src: "workshopvoiles01.webp",  },
           { type: "image", src: "workshopvoiles02.webp",  },
           { type: "image", src: "workshopvoiles03.webp",  },
@@ -2696,6 +2707,7 @@
           { type: "image", src: "workshopvoiles29.webp",  },
           { type: "image", src: "workshopvoiles30.webp",  },
           { type: "image", src: "workshopvoiles31.webp",  },
+         { type: "text", role: "lead", fr: "Après avoir fait des essais avec la technique du tamponnage, nous avons fait des voiles imprimées au cyanotype, qui représentent des cordages mais aussi des renouées du Japon, une espèce invasive dans la Nièvre et Nevers en particulier. Qui ont ensuite été mises à l'épreuve de l'eau sur la Loire.", en: "" },
          
          { type: "video", src: "workshopvoiles_video.mp4",  },
          { type: "text", role: "credits", fr: "Alban-Paul Valmary & super.mystik · 2024", en: "" }
