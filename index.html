@@ -1001,6 +1001,9 @@
   display: block; width: 100%; height: auto;
   border-radius: 0; background: var(--modal-img-bg); box-shadow: none;
 }
+ .parade-tissus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.parade-tissus img { width: 100%; height: auto; display: block; }
+
 
 .parade-index {
   margin: 26px 40px 0;
@@ -1077,7 +1080,7 @@
   display: flex; gap: 10px; padding-top: 8px; margin-top: 12px;
   border-top: 1px solid var(--modal-separator);
   font-size: 11px; line-height: 1.5; letter-spacing: .01em;
-  color: var(--modal-muted); max-width: 62ch;
+  color: var(--modal-muted); max-width: 50%;
 }
 .parade-caption b {
   flex: 0 0 auto; font-weight: 700; letter-spacing: .14em;
@@ -1343,36 +1346,39 @@
   #win-projects .proj-layout video { margin-bottom: 0; }
 
   #win-projects .proj-head {
-  display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 4px;
-  align-items: baseline;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding-top: 14px; border-top: 2px solid var(--modal-heading);
 }
-#win-projects .proj-kicker { margin: 0; }
-#win-projects .proj-h { grid-column: 1; }
-#win-projects .proj-deck { grid-column: 1; }
+#win-projects .proj-kicker {
+  font-size: 10px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--modal-muted); margin: 0 0 4px;
+}
+#win-projects .proj-h {
+  font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; line-height: .95;
+  letter-spacing: -.04em; text-transform: uppercase;
+  color: var(--modal-heading); margin: 0;
+}
+#win-projects .proj-deck,
+#win-projects .pb-text,
+#win-projects .pb-lead {
+  font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: -.015em;
+  color: var(--modal-text); margin: 22px 0 30px;
+}
+#win-projects .pb-pull {
+  margin: 34px 0 0; padding: 0 0 0 18px;
+  border-left: 2px solid var(--modal-heading);
+  font-size: clamp(18px, 2.4vw, 26px); font-weight: 700; line-height: 1.2;
+  letter-spacing: -.03em; color: var(--modal-heading);
+}
+#win-projects .pb-credits {
+  font-size: 10px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--modal-muted); margin: 0 0 22px;
+}
+#win-projects .pb-caption {
+  font-size: 11px; line-height: 1.5; letter-spacing: .01em;
+  color: var(--modal-muted);
+}
 
-
-  #win-projects .pb { margin: 0; }
-    #win-projects .pb-text { font-size: 14px; line-height: 1.65; color: var(--modal-text); max-width: none; }
-  #win-projects .pb-lead { font-size: 17px; line-height: 1.5; letter-spacing: -.01em; }
-    #win-projects .pb-pull {
-    font-size: clamp(22px, 3.4vw, 34px);
-    line-height: 1.15;
-    letter-spacing: -.03em;
-    font-weight: 600;
-    color: var(--modal-heading);
-    max-width: none;
-  }
-
-  #win-projects .pb-credits {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-    color: var(--modal-muted);
-  }
-  #win-projects .pb-caption { font-size: 12px; color: var(--modal-muted); }
   #win-projects .pb-image img,
   #win-projects .pb-video video {
     display: block;
@@ -1777,7 +1783,7 @@
     </button>
     
     <a class="icon i-youtube" href="https://www.youtube.com/@super.mystik" target="_blank" rel="noopener" data-i18n-aria="icon.youtube" aria-label="Youtube ↗">
-      <img src="images/LOGOS/pxl_YTB.png" alt="">
+      <img src="pxl_YTB.png" alt="">
       <span data-i18n="icon.youtube">Youtube ↗</span>
     </a>
   </div>
@@ -1985,7 +1991,7 @@
       <div class="project-grid mosaic" data-archive>
         <figure data-cat="plastic"><img src="thetrophy.webp" alt="" loading="lazy"></figure>
         <figure data-cat="graphism"><img src="parade_lookpose.webp" alt="" loading="lazy"></figure>
-        <figure data-cat="graphism"><img src="parade_couv.webpy.webp" alt="" loading="lazy"></figure>
+        <figure data-cat="graphism"><img src="parade_couv.webp" alt="" loading="lazy"></figure>
       </div>
 
      <h3 class="archive-year" data-year="2025">2025</h3>
@@ -2022,9 +2028,9 @@
 
       <h3 class="archive-year" data-year="2023">2023</h3>
       <div class="project-grid mosaic" data-archive>
-       <figure data-cat="all"><img src="fuse1.webp" alt="" loading="lazy"></figure>
-       <figure data-cat="all"><img src="fuse1_01.webp" alt="" loading="lazy"></figure>
-       <figure data-cat="all"><img src="fuse1_02.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="fuse1.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="fuse1_01.webp" alt="" loading="lazy"></figure>
+       <figure data-cat="graphism"><img src="fuse1_02.webp" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.01.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.02.jpg" alt="" loading="lazy"></figure>
        <figure data-cat="graphism"><img src="images/GRAPHISM/SCK/RULE01.03.jpg" alt="" loading="lazy"></figure>
@@ -2095,9 +2101,12 @@
             <img src="afficheferal02.webp" alt="Affiche 2" loading="lazy">
             <img src="afficheferal01.webp" alt="Affiche 3" loading="lazy">
           </div>
-            <img src="parad_tissus01.webp" alt="Motif 1" loading="lazy">
-            <img src="parade_tissus02.webp" alt="Motif 2" loading="lazy">
-            <img src="parade_tissus03.webp" alt="Motif 3" loading="lazy">
+           <div class="parade-tissus">
+  <img src="parad_tissus01.webp" alt="Motif 1" loading="lazy">
+  <img src="parade_tissus02.webp" alt="Motif 2" loading="lazy">
+  <img src="parade_tissus03.webp" alt="Motif 3" loading="lazy">
+</div>
+
           
           <div class="parade-trio">
             <img src="magferal01.webp" alt="Couverture 1" loading="lazy">
